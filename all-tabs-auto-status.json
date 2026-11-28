@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-28T09:03:59.953042+00:00",
+  "checkedAt": "2026-11-28T14:35:06.895403+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "shramik_s58_ongoing": {
@@ -240,23 +240,19 @@
       "resumed": true
     },
     "pmayg": {
-      "success": false,
-      "message": "Command '['/opt/hostedtoolcache/Python/3.11.18/x64/bin/python', '-u', 'scripts_local/update_pmayg.py']' returned non-zero exit status 1.",
-      "errorTail": "\nCOMMAND ['scripts_local/update_pmayg.py']\nFetching MGNREGA FY 2026-27 (all work-start years)\nFAILED PMAY-G; previous snapshot retained: HTTP Error 401: Unauthorized\n",
+      "success": true,
       "files": [
         "data/pmayg-latest.json"
       ],
       "attempts": 1
     },
     "ek_bagiya_payment": {
-      "success": false,
-      "message": "Command '['/opt/hostedtoolcache/Python/3.11.18/x64/bin/python', '-u', 'scripts_local/update_ek_bagiya_payment.py']' returned non-zero exit status 1.",
-      "errorTail": "\nCOMMAND ['scripts_local/update_ek_bagiya_payment.py']\nTraceback (most recent call last):\n  File \"/tmp/SRDM_DAILY_0mi88_u7/report/scripts_local/update_ek_bagiya_payment.py\", line 136, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/tmp/SRDM_DAILY_0mi88_u7/report/scripts_local/update_ek_bagiya_payment.py\", line 119, in main\n    vbg,vd=fetch(urls['VBGRAMG'],fy='ALL');print('VBGRAMG source fetched (all work-start FYs)',flush=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/SRDM_DAILY_0mi88_u7/report/scripts_local/update_ek_bagiya_payment.py\", line 34, in fetch\n    try:return fetch_once(url,block,fy)\n               ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/SRDM_DAILY_0mi88_u7/report/scripts_local/update_ek_bagiya_payment.py\", line 16, in fetch_once\n    source,base=mis.open_text(opener,url,timeout=90)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/SRDM_DAILY_0mi88_u7/report/scripts_local/update_mis_612_work_details.py\", line 61, in open_text\n    with opener.open(req,timeout=timeout) as r:return r.read().decode('utf-8','ignore'),r.geturl()\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/SRDM_DAILY_0mi88_u7/report/scripts_local/vbgram_access.py\", line 44, in open\n    return self._opener.open(request, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py\", line 525, in open\n    response = meth(req, response)\n               ^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py\", line 634, in http_response\n    response = self.parent.error(\n               ^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py\", line 563, in error\n    return self._call_chain(*args)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py\", line 496, in _call_chain\n    result = func(*args)\n             ^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py\", line 643, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 401: Unauthorized\n",
+      "success": true,
       "files": [
         "data/ek-bagiya-payment-latest.json"
       ],
       "attempts": 1
     }
   },
-  "success": false
+  "success": true
 }
