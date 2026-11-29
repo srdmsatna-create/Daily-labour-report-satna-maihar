@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-29T05:56:35.223154+00:00",
+  "checkedAt": "2026-11-29T06:25:26.112352+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "shramik_s58_ongoing": {
@@ -7,14 +7,16 @@
       "files": [
         "shramik-s58-ongoing.js"
       ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
     "shramik_r511_persondays": {
       "success": true,
       "files": [
         "shramik-r511-persondays.js"
       ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
     "shramik_complete": {
       "success": true,
@@ -33,21 +35,24 @@
       "r69GpSourceDate": "28-11-2026",
       "r69GpRetrievedDate": "29-11-2026",
       "r69GpCurrent": false,
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
     "r42_emuster_wagelist": {
       "success": true,
       "files": [
         "data/r42-emuster-wagelist.json"
       ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
     "muster_emb": {
       "success": true,
       "files": [
         "muster-emb-data.js"
       ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
     "pending_mr_fto": {
       "success": true,
@@ -55,28 +60,32 @@
         "data/pending-mr-fto.json",
         "data/pending-mr-fto-details.json.gz"
       ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
     "emb_pending": {
       "success": true,
       "files": [
         "data/emb-pending-latest.json"
       ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
     "yuktdhara_state": {
       "success": true,
       "files": [
         "data/yuktdhara-state-latest.json"
       ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
     "yuktdhara_bhuvan": {
       "success": true,
       "files": [
         "yuktdhara-data.js"
       ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
     "yuktdhara": {
       "success": true,
@@ -84,51 +93,48 @@
         "yuktdhara-official-data.js",
         "yuktdhara-received-data.js"
       ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
     "pending_wage_payment": {
       "success": true,
       "files": [
         "data/pending-wage-payment-latest.json"
       ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
     "timely_payment": {
       "success": true,
       "files": [
         "data/timely-payment-latest.json"
       ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
     "delayed_compensation": {
       "success": true,
       "files": [
         "data/delayed-compensation-latest.json"
       ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
     "block_statistics": {
       "success": true,
       "files": [
         "vbg-block-stats.js"
       ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
     "statistics_ekyc_material": {
       "success": true,
       "files": [
         "data/statistics-ekyc-material-latest.json"
       ],
-      "attempts": 1
-    },
-    "material_rejected": {
-      "success": false,
-      "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_material_rejected.py']' returned non-zero exit status 1.",
-      "errorTail": "\nCOMMAND ['scripts_local/update_material_rejected.py']\nFAILED: Material Rejected source not refreshed; previous verified snapshot retained: MGNREGA Rejected tab returned no identifiable rows\r\n",
-      "files": [
-        "data/material-rejected-latest.json"
-      ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
     "mis_612": {
       "success": true,
@@ -139,49 +145,56 @@
         "ongoing-details.json.gz",
         "r612-yd-convergence.js"
       ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
     "pmay_janpad_summary": {
       "success": true,
       "files": [
         "pmay-janpad-summary-data.js"
       ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
     "yuktdhara_mr_labour_history": {
       "success": true,
       "files": [
         "data/yuktdhara-mr-labour-history.json"
       ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
     "pmayg_physical": {
       "success": true,
       "files": [
         "data/pmayg-physical-latest.json"
       ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
     "pmayg": {
       "success": true,
       "files": [
         "data/pmayg-latest.json"
       ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
     "above75": {
       "success": true,
       "files": [
         "data/above75-latest.json"
       ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
     "planner": {
       "success": true,
       "files": [
         "planner-portal-data.js"
       ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
     "secure_ts": {
       "success": true,
@@ -190,28 +203,32 @@
         "secure-ts-yuktadhara-data.js",
         "data/secure-ts-yuktadhara-fy2026-27.json"
       ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
     "r37_secure_register": {
       "success": true,
       "files": [
         "data/r37-secure-register.json"
       ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
     "secure_yd_as": {
       "success": true,
       "files": [
         "data/secure-as-yuktdhara.json"
       ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
     "r617_secure_bhuvan": {
       "success": true,
       "files": [
         "data/r617-secure-bhuvan.json"
       ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
     "as_geotag_before": {
       "success": true,
@@ -219,19 +236,31 @@
         "data/as-geotag-before-latest.json",
         "as-geotag-before-data.js"
       ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
     "ek_bagiya_payment": {
       "success": true,
       "files": [
         "data/ek-bagiya-payment-latest.json"
       ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
     "rejected_wage": {
       "success": true,
       "files": [
         "data/rejected-wage-latest.json"
+      ],
+      "attempts": 1,
+      "resumed": true
+    },
+    "material_rejected": {
+      "success": false,
+      "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_material_rejected.py']' returned non-zero exit status 1.",
+      "errorTail": "\nCOMMAND ['scripts_local/update_material_rejected.py']\nFAILED: Material Rejected source not refreshed; previous verified snapshot retained: MGNREGA Rejected tab returned no identifiable rows\r\n",
+      "files": [
+        "data/material-rejected-latest.json"
       ],
       "attempts": 1
     }
