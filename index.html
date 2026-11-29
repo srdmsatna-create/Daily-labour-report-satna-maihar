@@ -2369,6 +2369,7 @@ window.ONGOING_DETAILS=window.ONGOING_DETAILS||[];
   if(!tab||(Array.isArray(window.ONGOING_DETAILS)&&window.ONGOING_DETAILS.length>1000))return;
   if(tab.dataset.srdmWorkBypass==='1'){delete tab.dataset.srdmWorkBypass;return;}
   if(tab.dataset.srdmWorkBypass==='1'){delete tab.dataset.srdmWorkBypass;return;}
+  if(tab.dataset.srdmWorkBypass==='1'){delete tab.dataset.srdmWorkBypass;return;}
   if(tab.dataset.srdmWorkReplay==='1'){event.preventDefault();event.stopImmediatePropagation();return;}
   event.preventDefault();event.stopImmediatePropagation();
   const busyMark=document.createElement('span');busyMark.className='srdm-work-data-loading';busyMark.textContent=' Work details लोड हो रहे हैं…';
