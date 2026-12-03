@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T19:05:18.317191+00:00",
+  "checkedAt": "2026-12-03T19:06:09.782235+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "shramik_s58_ongoing": {
@@ -120,9 +120,16 @@
         "data/statistics-ekyc-material-latest.json"
       ],
       "attempts": 1
+    },
+    "material_rejected": {
+      "success": true,
+      "files": [
+        "data/material-rejected-latest.json"
+      ],
+      "attempts": 1
     }
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "statistics_ekyc_material"
+  "lastPublishedGroup": "material_rejected"
 }
