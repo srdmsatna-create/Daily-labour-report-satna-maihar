@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T18:38:26.254102+00:00",
+  "checkedAt": "2026-12-03T18:38:57.993738+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "shramik_s58_ongoing": {
@@ -8,9 +8,16 @@
         "shramik-s58-ongoing.js"
       ],
       "attempts": 1
+    },
+    "shramik_r511_persondays": {
+      "success": true,
+      "files": [
+        "shramik-r511-persondays.js"
+      ],
+      "attempts": 1
     }
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "shramik_s58_ongoing"
+  "lastPublishedGroup": "shramik_r511_persondays"
 }
