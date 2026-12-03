@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T09:18:39.968674+00:00",
+  "checkedAt": "2026-12-03T09:19:10.381087+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "yuktdhara_bhuvan": {
@@ -50,9 +50,16 @@
       "r69GpRetrievedDate": "03-12-2026",
       "r69GpCurrent": false,
       "attempts": 1
+    },
+    "r42_emuster_wagelist": {
+      "success": true,
+      "files": [
+        "data/r42-emuster-wagelist.json"
+      ],
+      "attempts": 1
     }
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "shramik_complete"
+  "lastPublishedGroup": "r42_emuster_wagelist"
 }
