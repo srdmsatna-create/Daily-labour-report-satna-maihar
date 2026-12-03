@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T18:02:42.143920+00:00",
+  "checkedAt": "2026-12-03T18:02:14.903604+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "shramik_s58_ongoing": {
@@ -264,7 +264,5 @@
       "attempts": 1
     }
   },
-  "success": false,
-  "inProgress": true,
-  "lastPublishedGroup": "R3.8 YUKTDHARA SANCTION SUMMARY"
+  "success": false
 }
