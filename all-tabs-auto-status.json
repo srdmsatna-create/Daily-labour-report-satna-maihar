@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T10:17:12.957410+00:00",
+  "checkedAt": "2026-12-03T10:18:49.081336+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "yuktdhara_bhuvan": {
@@ -231,9 +231,16 @@
         "data/ek-bagiya-payment-latest.json"
       ],
       "attempts": 1
+    },
+    "rejected_wage": {
+      "success": true,
+      "files": [
+        "data/rejected-wage-latest.json"
+      ],
+      "attempts": 1
     }
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "ek_bagiya_payment"
+  "lastPublishedGroup": "rejected_wage"
 }
