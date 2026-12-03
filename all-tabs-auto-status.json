@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T19:41:48.046169+00:00",
+  "checkedAt": "2026-12-03T19:42:23.775923+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "shramik_s58_ongoing": {
@@ -189,9 +189,16 @@
         "data/secure-ts-yuktadhara-fy2026-27.json"
       ],
       "attempts": 1
+    },
+    "r37_secure_register": {
+      "success": true,
+      "files": [
+        "data/r37-secure-register.json"
+      ],
+      "attempts": 1
     }
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "secure_ts"
+  "lastPublishedGroup": "r37_secure_register"
 }
