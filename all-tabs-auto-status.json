@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T18:48:32.789459+00:00",
+  "checkedAt": "2026-12-03T18:48:59.486308+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "shramik_s58_ongoing": {
@@ -56,9 +56,16 @@
         "data/pending-mr-fto-details.json.gz"
       ],
       "attempts": 1
+    },
+    "emb_pending": {
+      "success": true,
+      "files": [
+        "data/emb-pending-latest.json"
+      ],
+      "attempts": 1
     }
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "pending_mr_fto"
+  "lastPublishedGroup": "emb_pending"
 }
