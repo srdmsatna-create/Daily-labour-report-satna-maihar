@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T19:03:37.589230+00:00",
+  "checkedAt": "2026-12-03T19:04:06.357772+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "shramik_s58_ongoing": {
@@ -99,9 +99,16 @@
         "data/timely-payment-latest.json"
       ],
       "attempts": 1
+    },
+    "delayed_compensation": {
+      "success": true,
+      "files": [
+        "data/delayed-compensation-latest.json"
+      ],
+      "attempts": 1
     }
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "timely_payment"
+  "lastPublishedGroup": "delayed_compensation"
 }
