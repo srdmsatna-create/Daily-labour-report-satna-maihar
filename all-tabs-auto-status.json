@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T10:32:29.772111+00:00",
+  "checkedAt": "2026-12-03T10:49:58.569606+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "shramik_s58_ongoing": {
@@ -196,6 +196,16 @@
       "attempts": 1,
       "resumed": true
     },
+    "secure_ts": {
+      "success": true,
+      "files": [
+        "secure-ts-data.js",
+        "secure-ts-yuktadhara-data.js",
+        "data/secure-ts-yuktadhara-fy2026-27.json"
+      ],
+      "attempts": 1,
+      "resumed": true
+    },
     "r37_secure_register": {
       "success": true,
       "files": [
@@ -251,15 +261,6 @@
       "errorTail": "\nCOMMAND ['scripts_local/update_material_rejected.py']\nFAILED: Material Rejected source not refreshed; previous verified snapshot retained: VB-GRAM G Rejected tab returned no identifiable rows\r\n",
       "files": [
         "data/material-rejected-latest.json"
-      ],
-      "attempts": 1
-    },
-    "secure_ts": {
-      "success": true,
-      "files": [
-        "secure-ts-data.js",
-        "secure-ts-yuktadhara-data.js",
-        "data/secure-ts-yuktadhara-fy2026-27.json"
       ],
       "attempts": 1
     }
