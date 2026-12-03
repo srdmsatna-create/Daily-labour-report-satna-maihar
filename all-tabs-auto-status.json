@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T09:45:03.161125+00:00",
+  "checkedAt": "2026-12-03T09:46:47.866648+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "yuktdhara_bhuvan": {
@@ -170,9 +170,16 @@
         "data/pmayg-latest.json"
       ],
       "attempts": 1
+    },
+    "above75": {
+      "success": true,
+      "files": [
+        "data/above75-latest.json"
+      ],
+      "attempts": 1
     }
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "pmayg"
+  "lastPublishedGroup": "above75"
 }
