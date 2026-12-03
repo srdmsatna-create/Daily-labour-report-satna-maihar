@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T19:13:54.348993+00:00",
+  "checkedAt": "2026-12-03T19:23:28.932226+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "shramik_s58_ongoing": {
@@ -152,9 +152,16 @@
         "data/yuktdhara-mr-labour-history.json"
       ],
       "attempts": 1
+    },
+    "pmayg_physical": {
+      "success": true,
+      "files": [
+        "data/pmayg-physical-latest.json"
+      ],
+      "attempts": 1
     }
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "yuktdhara_mr_labour_history"
+  "lastPublishedGroup": "pmayg_physical"
 }
