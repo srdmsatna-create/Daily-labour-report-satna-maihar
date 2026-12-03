@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T17:26:56.951411+00:00",
+  "checkedAt": "2026-12-03T17:27:22.660936+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "shramik_s58_ongoing": {
@@ -266,5 +266,5 @@
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "mis_612"
+  "lastPublishedGroup": "R6.1 OLD SHRAMIK FORMAT"
 }
