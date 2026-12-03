@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T17:43:47.319368+00:00",
+  "checkedAt": "2026-12-03T18:01:54.203762+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "shramik_s58_ongoing": {
@@ -246,7 +246,7 @@
     "material_rejected": {
       "success": false,
       "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_material_rejected.py']' returned non-zero exit status 1.",
-      "errorTail": "\nCOMMAND ['scripts_local/update_material_rejected.py']\nFAILED: Material Rejected source not refreshed; previous verified snapshot retained: VB-GRAM G returned fewer than seven fresh Janpad rows; missing: AMARPATAN, MAIHAR, MAJHGAWAN, NAGOD, RAMNAGAR, RAMPUR BAGHELAN, SOHAWAL, UNCHEHARA\r\n",
+      "errorTail": "\nCOMMAND ['scripts_local/update_material_rejected.py']\nFAILED: Material Rejected source not refreshed; previous verified snapshot retained: VB-GRAM G missing Janpad rows with no previous verified fallback: AMARPATAN, MAIHAR, MAJHGAWAN, NAGOD, RAMNAGAR, RAMPUR BAGHELAN, SOHAWAL, UNCHEHARA\r\n",
       "files": [
         "data/material-rejected-latest.json"
       ],
@@ -264,5 +264,7 @@
       "attempts": 1
     }
   },
-  "success": false
+  "success": false,
+  "inProgress": true,
+  "lastPublishedGroup": "mis_612"
 }
