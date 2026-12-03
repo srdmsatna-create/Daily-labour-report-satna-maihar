@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T09:34:26.463176+00:00",
+  "checkedAt": "2026-12-03T09:34:53.951014+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "yuktdhara_bhuvan": {
@@ -101,9 +101,16 @@
         "data/pending-wage-payment-latest.json"
       ],
       "attempts": 1
+    },
+    "timely_payment": {
+      "success": true,
+      "files": [
+        "data/timely-payment-latest.json"
+      ],
+      "attempts": 1
     }
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "pending_wage_payment"
+  "lastPublishedGroup": "timely_payment"
 }
