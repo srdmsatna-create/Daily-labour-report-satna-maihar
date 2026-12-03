@@ -2036,6 +2036,8 @@ body[data-report-view="ekbagiya"] table.ek-all-work-table td {font-weight:500!im
 <a class="srdm-app-card srdm-portal-card" data-report="final-r104-to-r8" data-report-code-fixed="10.4" href="work-demand-details.html" style="text-decoration:none;--app-accent:#9a3412"><span class="srdm-app-icon">R10.4</span><span class="srdm-app-copy"><strong>R-10.4 • कार्य मांग विवरण</strong><span>R-8 समूह • जिला / जनपद / उपयंत्री / GP</span></span></a>
 <a class="srdm-app-card srdm-portal-card" data-report="final-r106-to-r3" data-report-code-fixed="3.8" href="yuktdhara-new-work.html" style="text-decoration:none;--app-accent:#166534"><span class="srdm-app-icon">YD</span><span class="srdm-app-copy"><strong>Yuktdhara New Work</strong><span>/YD/ only • 01-10-2026 से • Ongoing / Approved • वित्तीय एवं मानव दिवस</span></span><span class="srdm-app-new">New</span></a>
 <a class="srdm-app-card srdm-portal-card" data-report="final-material-rejected" data-report-code-fixed="10.5" href="material-rejected-combined.html" style="text-decoration:none;--app-accent:#a21caf"><span class="srdm-app-icon">₹</span><span class="srdm-app-copy"><strong>संयुक्त Material Rejected / Reprocessed रिपोर्ट</strong><span>MGNREGA + VB-GRAM G • Janpad / transaction detail • Ek Bagiya exact work mapping</span></span><span class="srdm-app-new">New</span></a>
+<a class="srdm-app-card srdm-portal-card" data-report="final-r6-demand" data-report-code-fixed="10.4" href="work-demand-details.html" style="text-decoration:none;--app-accent:#9a3412"><span class="srdm-app-icon">R10.4</span><span class="srdm-app-copy"><strong>R-10.4 • कार्य मांग विवरण</strong><span>R-8 समूह • जिला / जनपद / उपयंत्री / GP</span></span></a>
+<a class="srdm-app-card srdm-portal-card" data-report="final-r38-yuktdhara" data-report-code-fixed="3.8" href="yuktdhara-new-work.html" style="text-decoration:none;--app-accent:#166534"><span class="srdm-app-icon">YD</span><span class="srdm-app-copy"><strong>Yuktdhara New Work</strong><span>/YD/ only • 01-10-2026 से • Ongoing / Approved • वित्तीय एवं मानव दिवस</span></span><span class="srdm-app-new">New</span></a>
 <button type="button" class="srdm-app-card" data-srdm-view="mandaysgen">      <span class="srdm-app-icon">◉</span><span class="srdm-app-copy"><strong>VB-G RAM G Daily Monitoring</strong><span>Mandays generation &amp; daily progress</span></span>
     </button>
     <button type="button" class="srdm-app-card" data-srdm-view="category">
@@ -2371,6 +2373,7 @@ window.ONGOING_DETAILS=window.ONGOING_DETAILS||[];
    return;
   }
   if(!tab||(Array.isArray(window.ONGOING_DETAILS)&&window.ONGOING_DETAILS.length>1000))return;
+  if(tab.dataset.srdmWorkBypass==='1'){delete tab.dataset.srdmWorkBypass;return;}
   if(tab.dataset.srdmWorkBypass==='1'){delete tab.dataset.srdmWorkBypass;return;}
   if(tab.dataset.srdmWorkBypass==='1'){delete tab.dataset.srdmWorkBypass;return;}
   if(tab.dataset.srdmWorkBypass==='1'){delete tab.dataset.srdmWorkBypass;return;}
