@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T16:53:32.771545+00:00",
+  "checkedAt": "2026-12-03T17:08:50.435945+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "shramik_s58_ongoing": {
@@ -136,6 +136,18 @@
       "attempts": 1,
       "resumed": true
     },
+    "mis_612": {
+      "success": true,
+      "files": [
+        "data/Ongoing_Works_dynamic_work_details_latest.csv",
+        "data/mis-6.12-status.json",
+        "ongoing-details.js",
+        "ongoing-details.json.gz",
+        "r612-yd-convergence.js"
+      ],
+      "attempts": 1,
+      "resumed": true
+    },
     "pmay_janpad_summary": {
       "success": true,
       "files": [
@@ -246,23 +258,14 @@
     "material_rejected": {
       "success": false,
       "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_material_rejected.py']' returned non-zero exit status 1.",
-      "errorTail": "\nCOMMAND ['scripts_local/update_material_rejected.py']\nFAILED: Material Rejected source not refreshed; previous verified snapshot retained: MGNREGA missing Janpad rows with no previous verified fallback: SOHAWAL\r\n",
+      "errorTail": "\nCOMMAND ['scripts_local/update_material_rejected.py']\nFAILED: Material Rejected source not refreshed; previous verified snapshot retained: VB-GRAM G returned fewer than seven fresh Janpad rows; missing: AMARPATAN, MAIHAR, MAJHGAWAN, NAGOD, RAMNAGAR, RAMPUR BAGHELAN, SOHAWAL, UNCHEHARA\r\n",
       "files": [
         "data/material-rejected-latest.json"
       ],
       "attempts": 1
-    },
-    "mis_612": {
-      "success": true,
-      "files": [
-        "data/Ongoing_Works_dynamic_work_details_latest.csv",
-        "data/mis-6.12-status.json",
-        "ongoing-details.js",
-        "ongoing-details.json.gz",
-        "r612-yd-convergence.js"
-      ],
-      "attempts": 1
     }
   },
-  "success": false
+  "success": false,
+  "inProgress": true,
+  "lastPublishedGroup": "R6.1 OLD SHRAMIK FORMAT"
 }
