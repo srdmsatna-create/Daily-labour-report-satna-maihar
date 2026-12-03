@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T09:35:22.466849+00:00",
+  "checkedAt": "2026-12-03T09:36:00.669239+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "yuktdhara_bhuvan": {
@@ -115,9 +115,16 @@
         "data/delayed-compensation-latest.json"
       ],
       "attempts": 1
+    },
+    "block_statistics": {
+      "success": true,
+      "files": [
+        "vbg-block-stats.js"
+      ],
+      "attempts": 1
     }
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "delayed_compensation"
+  "lastPublishedGroup": "block_statistics"
 }
