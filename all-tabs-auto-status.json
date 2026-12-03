@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T18:50:35.565772+00:00",
+  "checkedAt": "2026-12-03T19:02:27.458593+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "shramik_s58_ongoing": {
@@ -77,9 +77,17 @@
         "yuktdhara-data.js"
       ],
       "attempts": 1
+    },
+    "yuktdhara": {
+      "success": true,
+      "files": [
+        "yuktdhara-official-data.js",
+        "yuktdhara-received-data.js"
+      ],
+      "attempts": 1
     }
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "yuktdhara_bhuvan"
+  "lastPublishedGroup": "yuktdhara"
 }
