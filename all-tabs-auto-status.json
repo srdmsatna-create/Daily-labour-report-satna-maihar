@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T09:36:30.883542+00:00",
+  "checkedAt": "2026-12-03T09:39:08.703714+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "yuktdhara_bhuvan": {
@@ -129,9 +129,29 @@
         "data/statistics-ekyc-material-latest.json"
       ],
       "attempts": 1
+    },
+    "material_rejected": {
+      "success": false,
+      "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_material_rejected.py']' returned non-zero exit status 1.",
+      "errorTail": "\nCOMMAND ['scripts_local/update_material_rejected.py']\nFAILED: Material Rejected source not refreshed; previous verified snapshot retained: VB-GRAM G Rejected tab returned no identifiable rows\r\n",
+      "files": [
+        "data/material-rejected-latest.json"
+      ],
+      "attempts": 1
+    },
+    "mis_612": {
+      "success": true,
+      "files": [
+        "data/Ongoing_Works_dynamic_work_details_latest.csv",
+        "data/mis-6.12-status.json",
+        "ongoing-details.js",
+        "ongoing-details.json.gz",
+        "r612-yd-convergence.js"
+      ],
+      "attempts": 1
     }
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "statistics_ekyc_material"
+  "lastPublishedGroup": "mis_612"
 }
