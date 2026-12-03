@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T09:36:00.669239+00:00",
+  "checkedAt": "2026-12-03T09:36:30.883542+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "yuktdhara_bhuvan": {
@@ -122,9 +122,16 @@
         "vbg-block-stats.js"
       ],
       "attempts": 1
+    },
+    "statistics_ekyc_material": {
+      "success": true,
+      "files": [
+        "data/statistics-ekyc-material-latest.json"
+      ],
+      "attempts": 1
     }
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "block_statistics"
+  "lastPublishedGroup": "statistics_ekyc_material"
 }
