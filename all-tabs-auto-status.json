@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-04T09:39:50.371329+00:00",
+  "checkedAt": "2026-12-04T09:40:18.848065+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "emb_pending": {
@@ -66,9 +66,16 @@
       "r69GpRetrievedDate": "04-12-2026",
       "r69GpCurrent": false,
       "attempts": 1
+    },
+    "r42_emuster_wagelist": {
+      "success": true,
+      "files": [
+        "data/r42-emuster-wagelist.json"
+      ],
+      "attempts": 1
     }
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "shramik_complete"
+  "lastPublishedGroup": "r42_emuster_wagelist"
 }
