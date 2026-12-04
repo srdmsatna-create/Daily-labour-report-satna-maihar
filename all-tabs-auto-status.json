@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-04T10:29:00.293407+00:00",
+  "checkedAt": "2026-12-04T10:32:22.785042+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "emb_pending": {
@@ -170,9 +170,16 @@
         "data/pmayg-latest.json"
       ],
       "attempts": 1
+    },
+    "above75": {
+      "success": true,
+      "files": [
+        "data/above75-latest.json"
+      ],
+      "attempts": 1
     }
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "pmayg"
+  "lastPublishedGroup": "above75"
 }
