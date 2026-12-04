@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-04T11:32:11.575158+00:00",
+  "checkedAt": "2026-12-04T11:31:12.462039+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "emb_pending": {
@@ -240,7 +240,5 @@
       "attempts": 1
     }
   },
-  "success": false,
-  "inProgress": true,
-  "lastPublishedGroup": "R6.1 OLD SHRAMIK SNAPSHOT"
+  "success": false
 }
