@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-04T10:00:23.168225+00:00",
+  "checkedAt": "2026-12-04T10:00:51.355550+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "emb_pending": {
@@ -110,9 +110,16 @@
         "data/pending-wage-payment-latest.json"
       ],
       "attempts": 1
+    },
+    "timely_payment": {
+      "success": true,
+      "files": [
+        "data/timely-payment-latest.json"
+      ],
+      "attempts": 1
     }
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "pending_wage_payment"
+  "lastPublishedGroup": "timely_payment"
 }
