@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-04T10:11:11.311777+00:00",
+  "checkedAt": "2026-12-04T10:24:29.350029+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "emb_pending": {
@@ -156,9 +156,16 @@
         "r612-yd-convergence.js"
       ],
       "attempts": 1
+    },
+    "pmayg_physical": {
+      "success": true,
+      "files": [
+        "data/pmayg-physical-latest.json"
+      ],
+      "attempts": 1
     }
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "mis_612"
+  "lastPublishedGroup": "pmayg_physical"
 }
