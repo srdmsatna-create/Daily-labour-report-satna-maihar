@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-04T11:31:19.671158+00:00",
+  "checkedAt": "2026-12-04T11:31:43.476944+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "emb_pending": {
@@ -242,5 +242,5 @@
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "R6.1 OLD SHRAMIK FORMAT"
+  "lastPublishedGroup": "R3.8 YUKTDHARA SANCTION SUMMARY"
 }
