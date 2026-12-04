@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-04T10:39:56.081020+00:00",
+  "checkedAt": "2026-12-04T10:40:53.020466+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "emb_pending": {
@@ -207,9 +207,16 @@
         "data/secure-as-yuktdhara.json"
       ],
       "attempts": 1
+    },
+    "r617_secure_bhuvan": {
+      "success": true,
+      "files": [
+        "data/r617-secure-bhuvan.json"
+      ],
+      "attempts": 1
     }
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "secure_yd_as"
+  "lastPublishedGroup": "r617_secure_bhuvan"
 }
