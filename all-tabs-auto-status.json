@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-04T11:28:54.413558+00:00",
+  "checkedAt": "2026-12-04T11:30:44.093014+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "emb_pending": {
@@ -231,9 +231,16 @@
         "data/ek-bagiya-payment-latest.json"
       ],
       "attempts": 1
+    },
+    "rejected_wage": {
+      "success": true,
+      "files": [
+        "data/rejected-wage-latest.json"
+      ],
+      "attempts": 1
     }
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "ek_bagiya_payment"
+  "lastPublishedGroup": "rejected_wage"
 }
