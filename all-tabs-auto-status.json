@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-04T10:02:28.369715+00:00",
+  "checkedAt": "2026-12-04T10:02:58.243439+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "emb_pending": {
@@ -131,9 +131,16 @@
         "vbg-block-stats.js"
       ],
       "attempts": 1
+    },
+    "statistics_ekyc_material": {
+      "success": true,
+      "files": [
+        "data/statistics-ekyc-material-latest.json"
+      ],
+      "attempts": 1
     }
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "block_statistics"
+  "lastPublishedGroup": "statistics_ekyc_material"
 }
