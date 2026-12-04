@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-04T10:00:51.355550+00:00",
+  "checkedAt": "2026-12-04T10:01:24.429521+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "emb_pending": {
@@ -117,9 +117,16 @@
         "data/timely-payment-latest.json"
       ],
       "attempts": 1
+    },
+    "delayed_compensation": {
+      "success": true,
+      "files": [
+        "data/delayed-compensation-latest.json"
+      ],
+      "attempts": 1
     }
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "timely_payment"
+  "lastPublishedGroup": "delayed_compensation"
 }
