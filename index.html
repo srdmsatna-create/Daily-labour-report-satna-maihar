@@ -2011,7 +2011,8 @@ body[data-report-view="ekbagiya"] table.ek-all-work-table td {font-weight:500!im
     <a class="srdm-app-card srdm-portal-card srdm-portal-jgsa" href="https://jgsa.nregsmp.org/" target="_blank" rel="noopener noreferrer" style="text-decoration:none">
       <span class="srdm-app-icon">💧</span><span class="srdm-app-copy"><strong>Dashboard - Jal Ganga Sanvardhan Abhiyan 2026</strong><span>Official JGSA portal</span></span><span class="srdm-app-new">New</span>
     </a>
-<a class="srdm-app-card srdm-portal-card" data-report="final-jgsa-3" href="jgsa-3.html" style="text-decoration:none;--app-accent:#0f766e"><span class="srdm-app-icon">💧</span><span class="srdm-app-copy"><strong>JGSA 3.0 — जल गंगा संवर्धन अभियान</strong><span>Satna 5 + Maihar 3 Janpad • जिला / जनपद / उपयंत्री Ranking एवं Score</span></span><span class="srdm-app-new">New</span></a>
+
+<a class="srdm-app-card srdm-portal-card" data-report="final-jgsa-3" href="jgsa-3.html" style="text-decoration:none;--app-accent:#0f766e"><span class="srdm-app-icon">💧</span><span class="srdm-app-copy"><strong>जल गंगा 3.0</strong><span>नया Tab • Satna 5 + Maihar 3 Janpad • जिला / जनपद / उपयंत्री Ranking एवं Score</span></span><span class="srdm-app-new">New</span></a>
 <a class="srdm-app-card srdm-portal-card" href="jgsa-reports.html?report=summary" style="text-decoration:none;--app-accent:#195889"><span class="srdm-app-icon">💧</span><span class="srdm-app-copy"><strong>JGSA स्थिति एवं वित्तीय सारांश</strong><span>जिला • जनपद • उपयंत्री / क्लस्टर • व्यय एवं शेष</span></span></a>
 <a class="srdm-app-card srdm-portal-card" href="jgsa-reports.html?report=ranking" style="text-decoration:none;--app-accent:#195889"><span class="srdm-app-icon">💧</span><span class="srdm-app-copy"><strong>JGSA उपयंत्री / क्लस्टर रैंकिंग</strong><span>समान JGSA पैरामीटर • जिला / जनपद / उपयंत्री रैंक</span></span></a>
 <a class="srdm-app-card srdm-portal-card" href="jgsa-reports.html?report=works" style="text-decoration:none;--app-accent:#195889"><span class="srdm-app-icon">💧</span><span class="srdm-app-copy"><strong>JGSA श्रेणी एवं कार्यवार विवरण</strong><span>Ongoing • Completed • Physically Completed</span></span></a>
@@ -2374,6 +2375,7 @@ window.ONGOING_DETAILS=window.ONGOING_DETAILS||[];
    return;
   }
   if(!tab||(Array.isArray(window.ONGOING_DETAILS)&&window.ONGOING_DETAILS.length>1000))return;
+  if(tab.dataset.srdmWorkBypass==='1'){delete tab.dataset.srdmWorkBypass;return;}
   if(tab.dataset.srdmWorkBypass==='1'){delete tab.dataset.srdmWorkBypass;return;}
   if(tab.dataset.srdmWorkBypass==='1'){delete tab.dataset.srdmWorkBypass;return;}
   if(tab.dataset.srdmWorkBypass==='1'){delete tab.dataset.srdmWorkBypass;return;}
