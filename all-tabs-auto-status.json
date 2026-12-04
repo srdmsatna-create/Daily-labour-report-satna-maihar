@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-04T10:03:41.693967+00:00",
+  "checkedAt": "2026-12-04T10:11:11.311777+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "emb_pending": {
@@ -145,9 +145,20 @@
         "data/material-rejected-latest.json"
       ],
       "attempts": 1
+    },
+    "mis_612": {
+      "success": true,
+      "files": [
+        "data/Ongoing_Works_dynamic_work_details_latest.csv",
+        "data/mis-6.12-status.json",
+        "ongoing-details.js",
+        "ongoing-details.json.gz",
+        "r612-yd-convergence.js"
+      ],
+      "attempts": 1
     }
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "material_rejected"
+  "lastPublishedGroup": "mis_612"
 }
