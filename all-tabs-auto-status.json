@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-05T03:58:41.800353+00:00",
+  "checkedAt": "2026-12-05T03:59:19.609551+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "shramik_s58_ongoing": {
@@ -85,9 +85,16 @@
         "yuktdhara-received-data.js"
       ],
       "attempts": 1
+    },
+    "pending_wage_payment": {
+      "success": true,
+      "files": [
+        "data/pending-wage-payment-latest.json"
+      ],
+      "attempts": 1
     }
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "yuktdhara"
+  "lastPublishedGroup": "pending_wage_payment"
 }
