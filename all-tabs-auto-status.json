@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-05T06:07:58.747799+00:00",
+  "checkedAt": "2026-12-05T06:08:25.802421+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "shramik_s58_ongoing": {
@@ -244,5 +244,5 @@
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "rejected_wage"
+  "lastPublishedGroup": "R6.1 OLD SHRAMIK FORMAT"
 }
