@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-05T05:25:48.330624+00:00",
+  "checkedAt": "2026-12-05T05:26:56.553913+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "shramik_s58_ongoing": {
@@ -211,9 +211,16 @@
         "data/secure-as-yuktdhara.json"
       ],
       "attempts": 1
+    },
+    "r617_secure_bhuvan": {
+      "success": true,
+      "files": [
+        "data/r617-secure-bhuvan.json"
+      ],
+      "attempts": 1
     }
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "secure_yd_as"
+  "lastPublishedGroup": "r617_secure_bhuvan"
 }
