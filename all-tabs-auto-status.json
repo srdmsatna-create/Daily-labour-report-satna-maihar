@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-05T06:47:19.949817+00:00",
+  "checkedAt": "2026-12-05T06:54:03.570317+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "shramik_s58_ongoing": {
@@ -227,9 +227,16 @@
         "r612-yd-convergence.js"
       ],
       "attempts": 1
+    },
+    "above75": {
+      "success": true,
+      "files": [
+        "data/above75-latest.json"
+      ],
+      "attempts": 1
     }
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "mis_612"
+  "lastPublishedGroup": "above75"
 }
