@@ -1,7 +1,68 @@
 {
-  "checkedAt": "2026-12-05T13:16:33.667228+00:00",
+  "checkedAt": "2026-12-05T14:56:56.476072+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
+    "shramik_s58_ongoing": {
+      "success": true,
+      "files": [
+        "shramik-s58-ongoing.js"
+      ],
+      "attempts": 1,
+      "resumed": true
+    },
+    "shramik_r511_persondays": {
+      "success": true,
+      "files": [
+        "shramik-r511-persondays.js"
+      ],
+      "attempts": 1,
+      "resumed": true
+    },
+    "shramik_complete": {
+      "success": true,
+      "files": [
+        "auto-data.js",
+        "auto-status.js",
+        "data/official-summary.csv",
+        "data/fetch-status.json",
+        "shramik-gp-progress-data.js",
+        "gp-emuster-data.js",
+        "shramik-niyojan-data.js",
+        "shramik-district-reports.js",
+        "shramik-state-refresh-status.js",
+        "shramik-refresh-status.js"
+      ],
+      "r69GpSourceDate": "04-12-2026",
+      "r69GpRetrievedDate": "05-12-2026",
+      "r69GpCurrent": false,
+      "attempts": 1,
+      "resumed": true
+    },
+    "r42_emuster_wagelist": {
+      "success": true,
+      "files": [
+        "data/r42-emuster-wagelist.json"
+      ],
+      "attempts": 1,
+      "resumed": true
+    },
+    "muster_emb": {
+      "success": true,
+      "files": [
+        "muster-emb-data.js"
+      ],
+      "attempts": 1,
+      "resumed": true
+    },
+    "pending_mr_fto": {
+      "success": true,
+      "files": [
+        "data/pending-mr-fto.json",
+        "data/pending-mr-fto-details.json.gz"
+      ],
+      "attempts": 1,
+      "resumed": true
+    },
     "emb_pending": {
       "success": true,
       "files": [
@@ -10,10 +71,75 @@
       "attempts": 1,
       "resumed": true
     },
+    "yuktdhara_state": {
+      "success": true,
+      "files": [
+        "data/yuktdhara-state-latest.json"
+      ],
+      "attempts": 1,
+      "resumed": true
+    },
     "yuktdhara_bhuvan": {
       "success": true,
       "files": [
         "yuktdhara-data.js"
+      ],
+      "attempts": 1,
+      "resumed": true
+    },
+    "yuktdhara": {
+      "success": true,
+      "files": [
+        "yuktdhara-official-data.js",
+        "yuktdhara-received-data.js"
+      ],
+      "attempts": 1,
+      "resumed": true
+    },
+    "pending_wage_payment": {
+      "success": true,
+      "files": [
+        "data/pending-wage-payment-latest.json"
+      ],
+      "attempts": 1,
+      "resumed": true
+    },
+    "timely_payment": {
+      "success": true,
+      "files": [
+        "data/timely-payment-latest.json"
+      ],
+      "attempts": 1,
+      "resumed": true
+    },
+    "delayed_compensation": {
+      "success": true,
+      "files": [
+        "data/delayed-compensation-latest.json"
+      ],
+      "attempts": 1,
+      "resumed": true
+    },
+    "block_statistics": {
+      "success": true,
+      "files": [
+        "vbg-block-stats.js"
+      ],
+      "attempts": 1,
+      "resumed": true
+    },
+    "statistics_ekyc_material": {
+      "success": true,
+      "files": [
+        "data/statistics-ekyc-material-latest.json"
+      ],
+      "attempts": 1,
+      "resumed": true
+    },
+    "material_rejected": {
+      "success": true,
+      "files": [
+        "data/material-rejected-latest.json"
       ],
       "attempts": 1,
       "resumed": true
@@ -34,117 +160,87 @@
       "attempts": 1,
       "resumed": true
     },
-    "shramik_s58_ongoing": {
+    "pmayg_physical": {
       "success": true,
       "files": [
-        "shramik-s58-ongoing.js"
+        "data/pmayg-physical-latest.json"
       ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
-    "shramik_r511_persondays": {
+    "pmayg": {
       "success": true,
       "files": [
-        "shramik-r511-persondays.js"
+        "data/pmayg-latest.json"
       ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
-    "shramik_complete": {
+    "above75": {
       "success": true,
       "files": [
-        "auto-data.js",
-        "auto-status.js",
-        "data/official-summary.csv",
-        "data/fetch-status.json",
-        "shramik-gp-progress-data.js",
-        "gp-emuster-data.js",
-        "shramik-niyojan-data.js",
-        "shramik-district-reports.js",
-        "shramik-state-refresh-status.js",
-        "shramik-refresh-status.js"
+        "data/above75-latest.json"
       ],
-      "r69GpSourceDate": "04-12-2026",
-      "r69GpRetrievedDate": "05-12-2026",
-      "r69GpCurrent": false,
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
-    "r42_emuster_wagelist": {
+    "planner": {
       "success": true,
       "files": [
-        "data/r42-emuster-wagelist.json"
+        "planner-portal-data.js"
       ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
-    "muster_emb": {
+    "secure_ts": {
       "success": true,
       "files": [
-        "muster-emb-data.js"
+        "secure-ts-data.js",
+        "secure-ts-yuktadhara-data.js",
+        "data/secure-ts-yuktadhara-fy2026-27.json"
       ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
-    "pending_mr_fto": {
+    "r37_secure_register": {
       "success": true,
       "files": [
-        "data/pending-mr-fto.json",
-        "data/pending-mr-fto-details.json.gz"
+        "data/r37-secure-register.json"
       ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
-    "yuktdhara_state": {
+    "secure_yd_as": {
       "success": true,
       "files": [
-        "data/yuktdhara-state-latest.json"
+        "data/secure-as-yuktdhara.json"
       ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
-    "yuktdhara": {
+    "r617_secure_bhuvan": {
       "success": true,
       "files": [
-        "yuktdhara-official-data.js",
-        "yuktdhara-received-data.js"
+        "data/r617-secure-bhuvan.json"
       ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
-    "pending_wage_payment": {
+    "ek_bagiya_payment": {
       "success": true,
       "files": [
-        "data/pending-wage-payment-latest.json"
+        "data/ek-bagiya-payment-latest.json"
       ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
-    "timely_payment": {
+    "rejected_wage": {
       "success": true,
       "files": [
-        "data/timely-payment-latest.json"
+        "data/rejected-wage-latest.json"
       ],
-      "attempts": 1
-    },
-    "delayed_compensation": {
-      "success": true,
-      "files": [
-        "data/delayed-compensation-latest.json"
-      ],
-      "attempts": 1
-    },
-    "block_statistics": {
-      "success": true,
-      "files": [
-        "vbg-block-stats.js"
-      ],
-      "attempts": 1
-    },
-    "statistics_ekyc_material": {
-      "success": true,
-      "files": [
-        "data/statistics-ekyc-material-latest.json"
-      ],
-      "attempts": 1
-    },
-    "material_rejected": {
-      "success": true,
-      "files": [
-        "data/material-rejected-latest.json"
-      ],
-      "attempts": 1
+      "attempts": 1,
+      "resumed": true
     },
     "mis_612": {
       "success": true,
@@ -157,88 +253,14 @@
       ],
       "attempts": 1
     },
-    "pmayg_physical": {
-      "success": true,
-      "files": [
-        "data/pmayg-physical-latest.json"
-      ],
-      "attempts": 1
-    },
-    "pmayg": {
-      "success": true,
-      "files": [
-        "data/pmayg-latest.json"
-      ],
-      "attempts": 1
-    },
-    "above75": {
-      "success": true,
-      "files": [
-        "data/above75-latest.json"
-      ],
-      "attempts": 1
-    },
-    "planner": {
-      "success": true,
-      "files": [
-        "planner-portal-data.js"
-      ],
-      "attempts": 1
-    },
-    "secure_ts": {
-      "success": true,
-      "files": [
-        "secure-ts-data.js",
-        "secure-ts-yuktadhara-data.js",
-        "data/secure-ts-yuktadhara-fy2026-27.json"
-      ],
-      "attempts": 1
-    },
-    "r37_secure_register": {
-      "success": true,
-      "files": [
-        "data/r37-secure-register.json"
-      ],
-      "attempts": 1
-    },
-    "secure_yd_as": {
-      "success": true,
-      "files": [
-        "data/secure-as-yuktdhara.json"
-      ],
-      "attempts": 1
-    },
-    "r617_secure_bhuvan": {
-      "success": true,
-      "files": [
-        "data/r617-secure-bhuvan.json"
-      ],
-      "attempts": 1
-    },
     "as_geotag_before": {
-      "success": false,
-      "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_as_geotag_before.py']' timed out after 1800 seconds",
-      "errorTail": "\nCOMMAND ['scripts_local/update_as_geotag_before.py']\nSearch AMARPATAN\r\n  official rows: 534\r\n  checked YD candidates: 20\r\n  checked YD candidates: 40\r\n  checked YD candidates: 60\r\n  checked YD candidates: 80\r\n  checked YD candidates: 100\r\nSearch MAIHAR\r\n  official rows: 906\r\n  checked YD candidates: 120\r\n  checked YD candidates: 140\r\n  checked YD candidates: 160\r\n  checked YD candidates: 180\r\n  checked YD candidates: 200\r\n  checked YD candidates: 220\r\n  checked YD candidates: 240\r\n  checked YD candidates: 260\r\n  checked YD candidates: 280\r\n  checked YD candidates: 300\r\n  checked YD candidates: 320\r\n  checked YD candidates: 340\r\n  checked YD candidates: 360\r\n  checked YD candidates: 380\r\nSearch MAJHGAWAN\r\n  official rows: 798\r\n  checked YD candidates: 400\r\n  checked YD candidates: 420\r\n  checked YD candidates: 440\r\n  checked YD candidates: 460\r\n  checked YD candidates: 480\r\n  checked YD candidates: 500\r\n  checked YD candidates: 520\r\n  checked YD candidates: 540\r\n  checked YD candidates: 560\r\n  checked YD candidates: 580\r\nSearch NAGOD\r\n  official rows: 1253\r\n  checked YD candidates: 600\r\n  checked YD candidates: 620\r\n  checked YD candidates: 640\r\n  checked YD candidates: 660\r\n  checked YD candidates: 680\r\n  checked YD candidates: 700\r\nSearch RAMNAGAR\r\n  official rows: 691\r\n  checked YD candidates: 720\r\n  checked YD candidates: 740\r\n  checked YD candidates: 760\r\n  checked YD candidates: 780\r\n  checked YD candidates: 800\r\n  checked YD candidates: 820\r\n  checked YD candidates: 840\r\n  checked YD candidates: 860\r\n  checked YD candidates: 880\r\nSearch RAMPUR BAGHELAN\r\n  official rows: 1558\r\n  checked YD candidates: 900\r\n  checked YD candidates: 920\r\n  checked YD candidates: 940\r\n  checked YD candidates: 960\r\n  checked YD candidates: 980\r\nSearch SATNA\r\n  official rows: 540\r\n  checked YD candidates: 1000\r\n  checked YD candidates: 1020\r\n  checked YD candidates: 1040\r\n  checked YD candidates: 1060\r\n  checked YD candidates: 1080\r\n  checked YD candidates: 1100\r\nSearch UNCHAHARA\r\n  official rows: 479\r\n",
+      "success": true,
       "files": [
         "data/as-geotag-before-latest.json",
         "as-geotag-before-data.js"
       ],
       "attempts": 1
-    },
-    "ek_bagiya_payment": {
-      "success": true,
-      "files": [
-        "data/ek-bagiya-payment-latest.json"
-      ],
-      "attempts": 1
-    },
-    "rejected_wage": {
-      "success": true,
-      "files": [
-        "data/rejected-wage-latest.json"
-      ],
-      "attempts": 1
     }
   },
-  "success": false
+  "success": true
 }
