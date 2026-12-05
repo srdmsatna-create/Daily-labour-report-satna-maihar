@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-05T04:29:40.933986+00:00",
+  "checkedAt": "2026-12-05T05:25:48.330624+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "shramik_s58_ongoing": {
@@ -166,9 +166,54 @@
         "data/pmayg-latest.json"
       ],
       "attempts": 1
+    },
+    "above75": {
+      "success": false,
+      "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_above75.py']' returned non-zero exit status 1.",
+      "errorTail": "\nCOMMAND ['scripts_local/update_above75.py']\nFetching Ongoing / ALL\r\nWaiting for official portal response: 15 sec (attempt 1/3)\r\nWaiting for official portal response: 30 sec (attempt 1/3)\r\nWaiting for official portal response: 45 sec (attempt 1/3)\r\nWaiting for official portal response: 60 sec (attempt 1/3)\r\nWaiting for official portal response: 75 sec (attempt 1/3)\r\nWaiting for official portal response: 90 sec (attempt 1/3)\r\nWaiting for official portal response: 105 sec (attempt 1/3)\r\nFAILED: [WinError 10054] An existing connection was forcibly closed by the remote host\r\n",
+      "files": [
+        "data/above75-latest.json"
+      ],
+      "attempts": 1
+    },
+    "planner": {
+      "success": false,
+      "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts/fetch_planner_portal_summary.py']' timed out after 900 seconds",
+      "errorTail": "\nCOMMAND ['scripts/fetch_planner_portal_summary.py']\n",
+      "files": [
+        "planner-portal-data.js"
+      ],
+      "attempts": 1
+    },
+    "secure_ts": {
+      "success": false,
+      "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_secure_ts.py']' returned non-zero exit status 1.",
+      "errorTail": "\nCOMMAND ['scripts_local/update_secure_ts.py']\nTraceback (most recent call last):\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 1320, in do_open\r\n    h.request(req.get_method(), req.selector, req.data, headers,\r\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n              encode_chunked=req.has_header('Transfer-encoding'))\r\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\http\\client.py\", line 1386, in request\r\n    self._send_request(method, url, body, headers, encode_chunked)\r\n    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\http\\client.py\", line 1432, in _send_request\r\n    self.endheaders(body, encode_chunked=encode_chunked)\r\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\http\\client.py\", line 1381, in endheaders\r\n    self._send_output(message_body, encode_chunked=encode_chunked)\r\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\http\\client.py\", line 1141, in _send_output\r\n    self.send(msg)\r\n    ~~~~~~~~~^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\http\\client.py\", line 1085, in send\r\n    self.connect()\r\n    ~~~~~~~~~~~~^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\http\\client.py\", line 1520, in connect\r\n    super().connect()\r\n    ~~~~~~~~~~~~~~~^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\http\\client.py\", line 1051, in connect\r\n    self.sock = self._create_connection(\r\n                ~~~~~~~~~~~~~~~~~~~~~~~^\r\n        (self.host,self.port), self.timeout, self.source_address)\r\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\socket.py\", line 850, in create_connection\r\n    for res in getaddrinfo(host, port, 0, SOCK_STREAM):\r\n               ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\socket.py\", line 989, in getaddrinfo\r\n    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):\r\n               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nsocket.gaierror: [Errno 11001] getaddrinfo failed\r\n\r\nDuring handling of the above exception, another exception occurred:\r\n\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Temp\\SRDM_DAILY_w9hm4hu5\\report\\scripts_local\\update_secure_ts.py\", line 327, in <module>\r\n    fetch(workers=args.workers)\r\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Temp\\SRDM_DAILY_w9hm4hu5\\report\\scripts_local\\update_secure_ts.py\", line 191, in fetch\r\n    client = Client()\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Temp\\SRDM_DAILY_w9hm4hu5\\report\\scripts_local\\update_secure_ts.py\", line 57, in __init__\r\n    with self.opener.open(BASE + 'tsregister?mvsl=69', timeout=45) as r:\r\n         ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 487, in open\r\n    response = self._open(req, data)\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 504, in _open\r\n    result = self._call_chain(self.handle_open, protocol, protocol +\r\n                              '_open', req)\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 464, in _call_chain\r\n    result = func(*args)\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 1368, in https_open\r\n    return self.do_open(http.client.HTTPSConnection, req,\r\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n                        context=self._context)\r\n                        ^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 1323, in do_open\r\n    raise URLError(err)\r\nurllib.error.URLError: <urlopen error [Errno 11001] getaddrinfo failed>\r\n",
+      "files": [
+        "secure-ts-data.js",
+        "secure-ts-yuktadhara-data.js",
+        "data/secure-ts-yuktadhara-fy2026-27.json"
+      ],
+      "attempts": 1
+    },
+    "r37_secure_register": {
+      "success": false,
+      "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_r37_secure_register.py']' returned non-zero exit status 1.",
+      "errorTail": "\nCOMMAND ['scripts_local/update_r37_secure_register.py']\nTraceback (most recent call last):\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 1320, in do_open\r\n    h.request(req.get_method(), req.selector, req.data, headers,\r\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n              encode_chunked=req.has_header('Transfer-encoding'))\r\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\http\\client.py\", line 1386, in request\r\n    self._send_request(method, url, body, headers, encode_chunked)\r\n    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\http\\client.py\", line 1432, in _send_request\r\n    self.endheaders(body, encode_chunked=encode_chunked)\r\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\http\\client.py\", line 1381, in endheaders\r\n    self._send_output(message_body, encode_chunked=encode_chunked)\r\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\http\\client.py\", line 1141, in _send_output\r\n    self.send(msg)\r\n    ~~~~~~~~~^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\http\\client.py\", line 1085, in send\r\n    self.connect()\r\n    ~~~~~~~~~~~~^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\http\\client.py\", line 1520, in connect\r\n    super().connect()\r\n    ~~~~~~~~~~~~~~~^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\http\\client.py\", line 1051, in connect\r\n    self.sock = self._create_connection(\r\n                ~~~~~~~~~~~~~~~~~~~~~~~^\r\n        (self.host,self.port), self.timeout, self.source_address)\r\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\socket.py\", line 850, in create_connection\r\n    for res in getaddrinfo(host, port, 0, SOCK_STREAM):\r\n               ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\socket.py\", line 989, in getaddrinfo\r\n    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):\r\n               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nsocket.gaierror: [Errno 11001] getaddrinfo failed\r\n\r\nDuring handling of the above exception, another exception occurred:\r\n\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Temp\\SRDM_DAILY_w9hm4hu5\\report\\scripts_local\\update_r37_secure_register.py\", line 51, in <module>\r\n    data = collect()\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Temp\\SRDM_DAILY_w9hm4hu5\\report\\scripts_local\\update_r37_secure_register.py\", line 37, in collect\r\n    ts = collect_register('ts')\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Temp\\SRDM_DAILY_w9hm4hu5\\report\\scripts_local\\update_r37_secure_register.py\", line 14, in collect_register\r\n    client = Client()\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Temp\\SRDM_DAILY_w9hm4hu5\\report\\scripts_local\\update_secure_ts.py\", line 57, in __init__\r\n    with self.opener.open(BASE + 'tsregister?mvsl=69', timeout=45) as r:\r\n         ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 487, in open\r\n    response = self._open(req, data)\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 504, in _open\r\n    result = self._call_chain(self.handle_open, protocol, protocol +\r\n                              '_open', req)\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 464, in _call_chain\r\n    result = func(*args)\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 1368, in https_open\r\n    return self.do_open(http.client.HTTPSConnection, req,\r\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n                        context=self._context)\r\n                        ^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 1323, in do_open\r\n    raise URLError(err)\r\nurllib.error.URLError: <urlopen error [Errno 11001] getaddrinfo failed>\r\n",
+      "files": [
+        "data/r37-secure-register.json"
+      ],
+      "attempts": 1
+    },
+    "secure_yd_as": {
+      "success": true,
+      "files": [
+        "data/secure-as-yuktdhara.json"
+      ],
+      "attempts": 1
     }
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "pmayg"
+  "lastPublishedGroup": "secure_yd_as"
 }
