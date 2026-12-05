@@ -6,6 +6,7 @@ from zoneinfo import ZoneInfo
 ROOT=Path(__file__).resolve().parent.parent
 GP_URL=os.environ.get('VBGRAM_DAILY_REPORT_URL','').strip() or runpy.run_path(str(ROOT/'scripts_local/local_auto_update.py'),run_name='source_config')['REPORT_URL']
 GROUPS=[
+ ('jgsa3_rankings',[['scripts_local/update_jgsa3_rankings.py']],['data/jgsa3-rankings.json']),
  ('shramik_s58_ongoing',[['scripts_local/update_shramik_s58.py']],['shramik-s58-ongoing.js']),
  ('shramik_r511_persondays',[['scripts_local/update_shramik_persondays.py']],['shramik-r511-persondays.js']),
  ('shramik_complete',[
@@ -47,7 +48,10 @@ def data(path):
  s=path.read_text(encoding='utf-8-sig').strip()
  return json.loads(s.split('=',1)[1].strip().rstrip(';') if path.suffix=='.js' else s)
 def validate(group,root):
- if group=='r37_secure_register':
+ if group=='jgsa3_rankings':
+  snapshot=data(root/'data/jgsa3-rankings.json')['current']
+  runpy.run_path(str(root/'scripts_local/update_jgsa3_rankings.py'))['validate_snapshot'](snapshot)
+ elif group=='r37_secure_register':
   d=data(root/'data/r37-secure-register.json'); gps=d['gps']
   if len(gps)!=695 or len({r['code'] for r in gps})!=695:raise ValueError('R-3.7 SECURE GP register incomplete')
  elif group=='secure_yd_as':

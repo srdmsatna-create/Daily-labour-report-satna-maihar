@@ -139,7 +139,7 @@ def report_inventory(root=ROOT):
         print(str(index) + '. ' + group + ': ' + ', '.join(c[0] for c in commands), flush=True)
         missing.extend(c[0] for c in commands if not (root / c[0]).is_file())
     print('SOURCE FILE / SEPARATE UPDATER REQUIRED: SIPRI Planning Summary Excel import; '
-          'R10.3 Work Demand; Phase-II After Geotag; JGSA; AwaasPlus installments. '
+          'R10.3 Work Demand; Phase-II After Geotag; AwaasPlus installments. '
           'These are not marked refreshed by this daily run.', flush=True)
     if missing:
         raise RuntimeError('Missing updater scripts: ' + ', '.join(sorted(set(missing))))

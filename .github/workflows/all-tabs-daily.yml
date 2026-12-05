@@ -4,10 +4,13 @@ on:
   schedule:
     - cron: '30 1 * * *'
   push:
+    branches: [main]
     paths:
       - '.github/workflows/all-tabs-daily.yml'
       - 'scripts_local/run_daily_unified.py'
       - 'scripts_local/update_all_tabs.py'
+      - 'scripts_local/update_jgsa3_rankings.py'
+      - 'scripts_local/test_jgsa3_rankings.py'
       - 'scripts_local/update_mis_612_work_details.py'
       - 'scripts_local/update_as_geotag_before.py'
       - 'scripts_local/update_secure_ts.py'
@@ -42,6 +45,7 @@ jobs:
         run: |
           python scripts_local/test_vbgram_access.py
           python scripts_local/test_unified_daily.py
+          python scripts_local/test_jgsa3_rankings.py
           python scripts_local/test_secure_ts.py
       - name: Refresh, reconcile and publish complete reports together
         env:
