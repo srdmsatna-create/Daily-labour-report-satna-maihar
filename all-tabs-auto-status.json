@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-05T04:02:12.228767+00:00",
+  "checkedAt": "2026-12-05T04:10:14.342656+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "shramik_s58_ongoing": {
@@ -127,9 +127,20 @@
         "data/material-rejected-latest.json"
       ],
       "attempts": 1
+    },
+    "mis_612": {
+      "success": true,
+      "files": [
+        "data/Ongoing_Works_dynamic_work_details_latest.csv",
+        "data/mis-6.12-status.json",
+        "ongoing-details.js",
+        "ongoing-details.json.gz",
+        "r612-yd-convergence.js"
+      ],
+      "attempts": 1
     }
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "material_rejected"
+  "lastPublishedGroup": "mis_612"
 }
