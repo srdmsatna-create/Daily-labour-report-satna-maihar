@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-05T03:43:38.024254+00:00",
+  "checkedAt": "2026-12-05T03:44:04.734434+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "shramik_s58_ongoing": {
@@ -63,9 +63,16 @@
         "data/emb-pending-latest.json"
       ],
       "attempts": 1
+    },
+    "yuktdhara_state": {
+      "success": true,
+      "files": [
+        "data/yuktdhara-state-latest.json"
+      ],
+      "attempts": 1
     }
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "emb_pending"
+  "lastPublishedGroup": "yuktdhara_state"
 }
