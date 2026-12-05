@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-05T06:06:16.840621+00:00",
+  "checkedAt": "2026-12-05T06:07:58.747799+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "shramik_s58_ongoing": {
@@ -233,9 +233,16 @@
         "data/ek-bagiya-payment-latest.json"
       ],
       "attempts": 1
+    },
+    "rejected_wage": {
+      "success": true,
+      "files": [
+        "data/rejected-wage-latest.json"
+      ],
+      "attempts": 1
     }
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "ek_bagiya_payment"
+  "lastPublishedGroup": "rejected_wage"
 }
