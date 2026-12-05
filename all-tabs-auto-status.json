@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-05T05:26:56.553913+00:00",
+  "checkedAt": "2026-12-05T05:54:03.920408+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "shramik_s58_ongoing": {
@@ -218,9 +218,17 @@
         "data/r617-secure-bhuvan.json"
       ],
       "attempts": 1
+    },
+    "as_geotag_before": {
+      "success": true,
+      "files": [
+        "data/as-geotag-before-latest.json",
+        "as-geotag-before-data.js"
+      ],
+      "attempts": 1
     }
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "r617_secure_bhuvan"
+  "lastPublishedGroup": "as_geotag_before"
 }
