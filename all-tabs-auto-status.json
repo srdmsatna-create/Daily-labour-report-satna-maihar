@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-05T06:54:37.532103+00:00",
+  "checkedAt": "2026-12-05T06:58:21.985852+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "shramik_s58_ongoing": {
@@ -241,9 +241,18 @@
         "planner-portal-data.js"
       ],
       "attempts": 1
+    },
+    "secure_ts": {
+      "success": true,
+      "files": [
+        "secure-ts-data.js",
+        "secure-ts-yuktadhara-data.js",
+        "data/secure-ts-yuktadhara-fy2026-27.json"
+      ],
+      "attempts": 1
     }
   },
   "success": false,
   "inProgress": true,
-  "lastPublishedGroup": "planner"
+  "lastPublishedGroup": "secure_ts"
 }
