@@ -1,20 +1,22 @@
 """Refresh each dashboard data feed independently; roll back failed partial writes."""
 import csv,gzip,json,os,subprocess,sys,runpy,time,codecs
 from pathlib import Path
-from datetime import datetime,timezone
-from zoneinfo import ZoneInfo
+from datetime import datetime,timezone,timedelta
+IST=timezone(timedelta(hours=5,minutes=30))
 ROOT=Path(__file__).resolve().parent.parent
 GP_URL=os.environ.get('VBGRAM_DAILY_REPORT_URL','').strip() or runpy.run_path(str(ROOT/'scripts_local/local_auto_update.py'),run_name='source_config')['REPORT_URL']
 GROUPS=[
+ ('jgsa3_official',[['scripts_local/update_jgsa3_official.py']],['jgsa3-live-data.js']),
  ('shramik_s58_ongoing',[['scripts_local/update_shramik_s58.py']],['shramik-s58-ongoing.js']),
  ('shramik_r511_persondays',[['scripts_local/update_shramik_persondays.py']],['shramik-r511-persondays.js']),
  ('shramik_complete',[
   ['scripts_local/local_auto_update.py'],['scripts/merge_official_summary.py'],
   ['scripts_local/update_gp_emuster.py','--url',GP_URL],
-  ['scripts_local/update_shramik_niyojan.py'],['scripts_local/update_shramik_state.py']
+  ['scripts_local/update_shramik_niyojan.py'],['scripts_local/update_shramik_state.py'],
+  ['scripts_local/update_shramik_approved.py']
  ],['auto-data.js','auto-status.js','data/official-summary.csv','data/fetch-status.json',
     'shramik-gp-progress-data.js','gp-emuster-data.js','shramik-niyojan-data.js','shramik-district-reports.js',
-    'shramik-state-refresh-status.js','shramik-refresh-status.js']),
+    'shramik-state-refresh-status.js','shramik-refresh-status.js','shramik-approved-live.js']),
  ('r42_emuster_wagelist',[['scripts_local/update_r42_emuster_wagelist.py']],['data/r42-emuster-wagelist.json']),
  ('muster_emb',[['scripts_local/update_muster_emb_monitoring.py','--update-only']],['muster-emb-data.js']),
  ('pending_mr_fto',[['scripts_local/update_pending_mr_fto.py']],['data/pending-mr-fto.json','data/pending-mr-fto-details.json.gz']),
@@ -47,6 +49,9 @@ def data(path):
  s=path.read_text(encoding='utf-8-sig').strip()
  return json.loads(s.split('=',1)[1].strip().rstrip(';') if path.suffix=='.js' else s)
 def validate(group,root):
+ if group=='jgsa3_official':
+  d=data(root/'jgsa3-live-data.js')
+  if not d.get('verified') or d.get('officialDate')!=datetime.now(IST).strftime('%d-%m-%Y') or len(d.get('block',{}).get('rows',[]))<8:raise ValueError('Current official JGSA 3.0 block ranking required')
  if group=='r37_secure_register':
   d=data(root/'data/r37-secure-register.json'); gps=d['gps']
   if len(gps)!=695 or len({r['code'] for r in gps})!=695:raise ValueError('R-3.7 SECURE GP register incomplete')
@@ -58,7 +63,7 @@ def validate(group,root):
   d=data(root/'data/r617-secure-bhuvan.json');rows=d.get('blocks',[]);total=d.get('totals',{})
   janpads={'AMARPATAN','MAIHAR','MAJHGAWAN','NAGOD','RAMNAGAR','RAMPUR BAGHELAN','SATNA','UNCHAHARA'}
   fields=('sentSecure','consumedSecure','sentBhuvan','receivedBhuvan')
-  if d.get('officialDate')!=datetime.now(ZoneInfo('Asia/Kolkata')).strftime('%d/%m/%Y'):raise ValueError('Current R6.17 official date required')
+  if d.get('officialDate')!=datetime.now(IST).strftime('%d/%m/%Y'):raise ValueError('Current R6.17 official date required')
   if len(rows)!=8 or {r.get('janpad') for r in rows}!=janpads or any(int(total.get(k,-1))!=sum(int(r.get(k,-1)) for r in rows) for k in fields):raise ValueError('R6.17 Janpad totals incomplete or unreconciled')
   if not d.get('gps') or not all(r.get('gpDetailReconciled') is True for r in rows):raise ValueError('R6.17 GP drill-down is incomplete')
  elif group=='shramik_s58_ongoing':
@@ -75,12 +80,12 @@ def validate(group,root):
  elif group=='pending_mr_fto':
   d=data(root/'data/pending-mr-fto.json')
   runpy.run_path(str(root/'scripts_local/update_pending_mr_fto.py'))['validate'](d)
-  if any(datetime.fromisoformat(r['fetchedAt']).astimezone(ZoneInfo('Asia/Kolkata')).date()!=datetime.now(ZoneInfo('Asia/Kolkata')).date() for r in d['reports'].values()):raise ValueError('Current pending MR/FTO snapshot required')
+  if any(datetime.fromisoformat(r['fetchedAt']).astimezone(IST).date()!=datetime.now(IST).date() for r in d['reports'].values()):raise ValueError('Current pending MR/FTO snapshot required')
  elif group=='emb_pending':
   d=data(root/'data/emb-pending-latest.json')
   runpy.run_path(str(root/'scripts_local/update_emb_pending.py'))['validate'](d)
   if d.get('failedGP',0):raise ValueError(f"Incomplete e-MB coverage: {d['failedGP']} unread GPs; not a fully verified report")
-  if datetime.fromisoformat(d['fetchedAt']).astimezone(ZoneInfo('Asia/Kolkata')).date()!=datetime.now(ZoneInfo('Asia/Kolkata')).date():raise ValueError('Current pending e-MB detail required')
+  if datetime.fromisoformat(d['fetchedAt']).astimezone(IST).date()!=datetime.now(IST).date():raise ValueError('Current pending e-MB detail required')
  elif group=='r42_emuster_wagelist':
   d=data(root/'data/r42-emuster-wagelist.json')
   runpy.run_path(str(root/'scripts_local/update_r42_emuster_wagelist.py'))['validate'](d)
@@ -96,17 +101,17 @@ def validate(group,root):
   expected={(fy,j) for fy in ('2024-25','2025-26','2026-27') for j in janpads}
   actual={(r.get('fy'),norm(r.get('janpad'))) for r in rows}
   if len(rows)!=24 or actual!=expected:raise ValueError('Expected 24 unique rejected wage Janpad/FY records: 8 Janpads for each of 3 years')
-  if d.get('date')!=datetime.now(ZoneInfo('Asia/Kolkata')).date().isoformat() or not d.get('combined'):raise ValueError('Current combined rejected wage snapshot required')
+  if d.get('date')!=datetime.now(IST).date().isoformat() or not d.get('combined'):raise ValueError('Current combined rejected wage snapshot required')
  elif group=='ek_bagiya_payment':
   d=data(root/'data/ek-bagiya-payment-latest.json')
-  if d.get('logicVersion')!='sabhi-reports-logic-v1' or len(d.get('rows',[]))!=8 or d.get('retrievedDate')!=datetime.now(ZoneInfo('Asia/Kolkata')).strftime('%d/%m/%Y') or not d.get('sourceDates') or not d.get('works'):raise ValueError('Current complete payment source required')
+  if d.get('logicVersion')!='sabhi-reports-logic-v1' or len(d.get('rows',[]))!=8 or d.get('retrievedDate')!=datetime.now(IST).strftime('%d/%m/%Y') or not d.get('sourceDates') or not d.get('works'):raise ValueError('Current complete payment source required')
  elif group=='yuktdhara_mr_labour_history':
   d=data(root/'data/yuktdhara-mr-labour-history.json')
-  today=datetime.now(ZoneInfo('Asia/Kolkata')).date()
+  today=datetime.now(IST).date()
   snapshots=d.get('snapshots',[])
   s=snapshots[-1] if snapshots else {}
   if s.get('snapshotDate')!=today.isoformat() or len(s.get('rows',[]))!=8:raise ValueError('Current R33.1/MR work-code history snapshot required')
-  if datetime.fromisoformat(s.get('mis612UpdatedAt','')).astimezone(ZoneInfo('Asia/Kolkata')).date()!=today:raise ValueError('Current-day MIS 6.12 source required')
+  if datetime.fromisoformat(s.get('mis612UpdatedAt','')).astimezone(IST).date()!=today:raise ValueError('Current-day MIS 6.12 source required')
   expected=today.strftime('%d-%m-%Y')
   source_dates={'R33.1':s.get('yuktdharaDataDate'),'e-Muster':s.get('emusterDataDate'),'workers':s.get('workersDataDate')}
   stale=[f'{name}={value or "missing"}' for name,value in source_dates.items() if str(value or '').replace('/','-')!=expected]
@@ -129,7 +134,7 @@ def validate(group,root):
  elif group=='above75':
   d=data(root/'data/above75-latest.json');rr=d.get('rows',[])
   if d.get('schemaVersion')!=3 or d.get('basis')!='r613-paid-validated' or not rr or d.get('detailedCount')!=len(rr):raise ValueError('Above75 R6.13 snapshot incomplete')
-  if datetime.fromisoformat(d['fetchedAt']).astimezone(ZoneInfo('Asia/Kolkata')).date()!=datetime.now(ZoneInfo('Asia/Kolkata')).date():raise ValueError('Current Above75 snapshot required')
+  if datetime.fromisoformat(d['fetchedAt']).astimezone(IST).date()!=datetime.now(IST).date():raise ValueError('Current Above75 snapshot required')
   if len({r['code'] for r in rr})!=len(rr):raise ValueError('Duplicate Above75 work codes')
   import math
   key=lambda value: norm(value).replace(' ','').replace('SATNA','SOHAWAL')
@@ -161,7 +166,7 @@ def validate(group,root):
   d=data(root/'data/yuktdhara-state-latest.json');rr=d.get('rows',[])
   if len(rr)!=52 or len({r['district'] for r in rr})!=52:raise ValueError('52 unique Yuktdhara districts required')
   if any(sum(r[k] for r in rr)!=v for k,v in d['totals'].items()):raise ValueError('Yuktdhara state totals mismatch')
-  if datetime.fromisoformat(d['fetchedAt']).astimezone(ZoneInfo('Asia/Kolkata')).date()!=datetime.now(ZoneInfo('Asia/Kolkata')).date():raise ValueError('Today verified state snapshot required')
+  if datetime.fromisoformat(d['fetchedAt']).astimezone(IST).date()!=datetime.now(IST).date():raise ValueError('Today verified state snapshot required')
  elif group=='yuktdhara_bhuvan':
   d=data(root/'yuktdhara-data.js');master=d.get('lists',{}).get('master',[])
   if len(master)!=695 or len({(r['janpad'],r['gp']) for r in master})!=695 or len({r['janpad'] for r in master})!=8:
@@ -169,28 +174,29 @@ def validate(group,root):
  elif group=='yuktdhara':
   if len(data(root/'yuktdhara-official-data.js').get('rows',[]))!=8:raise ValueError('Yuktdhara Janpads incomplete')
   received=data(root/'yuktdhara-received-data.js')
-  today=datetime.now(ZoneInfo('Asia/Kolkata')).strftime('%d-%m-%Y')
+  today=datetime.now(IST).strftime('%d-%m-%Y')
   if not received.get('success') or received.get('officialDate','').replace('/','-')!=today or not received.get('rows'):raise ValueError('Current verified Yuktdhara GP/engineer detail required: '+str(received.get('message','stale or empty detail')))
  elif group=='pending_wage_payment':
   d=data(root/'data/pending-wage-payment-latest.json')
   runpy.run_path(str(root/'scripts_local/update_pending_wage_payment.py'))['validate'](d)
-  if datetime.fromisoformat(d['fetchedAt']).astimezone(ZoneInfo('Asia/Kolkata')).date()!=datetime.now(ZoneInfo('Asia/Kolkata')).date():raise ValueError('Today verified pending wage payment required')
+  if datetime.fromisoformat(d['fetchedAt']).astimezone(IST).date()!=datetime.now(IST).date():raise ValueError('Today verified pending wage payment required')
  elif group=='timely_payment':
   d=data(root/'data/timely-payment-latest.json')
   runpy.run_path(str(root/'scripts_local/update_timely_payment.py'))['validate'](d)
-  if datetime.fromisoformat(d['fetchedAt']).astimezone(ZoneInfo('Asia/Kolkata')).date()!=datetime.now(ZoneInfo('Asia/Kolkata')).date():raise ValueError('Today official timely payment snapshot required')
+  if datetime.fromisoformat(d['fetchedAt']).astimezone(IST).date()!=datetime.now(IST).date():raise ValueError('Today official timely payment snapshot required')
  elif group=='delayed_compensation':
   d=data(root/'data/delayed-compensation-latest.json')
   runpy.run_path(str(root/'scripts_local/update_delayed_compensation.py'))['validate'](d)
-  if datetime.fromisoformat(d['fetchedAt']).astimezone(ZoneInfo('Asia/Kolkata')).date()!=datetime.now(ZoneInfo('Asia/Kolkata')).date():raise ValueError('Today official delayed compensation snapshot required')
+  if datetime.fromisoformat(d['fetchedAt']).astimezone(IST).date()!=datetime.now(IST).date():raise ValueError('Today official delayed compensation snapshot required')
  elif group=='block_statistics':
   if len(data(root/'vbg-block-stats.js').get('rows',[]))!=8:raise ValueError('Block statistics incomplete')
 def norm(value):return ' '.join(str(value or '').split()).upper()
 def validate_shramik(root):
- today=datetime.now(ZoneInfo('Asia/Kolkata')).strftime('%d-%m-%Y')
- gp=data(root/'shramik-gp-progress-data.js');sn=data(root/'shramik-niyojan-data.js');state=data(root/'shramik-district-reports.js');auto=data(root/'auto-data.js')
+ today=datetime.now(IST).strftime('%d-%m-%Y')
+ gp=data(root/'shramik-gp-progress-data.js');sn=data(root/'shramik-niyojan-data.js');state=data(root/'shramik-district-reports.js');approved=data(root/'shramik-approved-live.js');auto=data(root/'auto-data.js')
  if gp.get('date')!=today or not gp.get('gpProgressVerified'):raise ValueError('Current verified GP progress snapshot required')
- if sn.get('officialDate','').replace('/','-')!=today or state.get('snapshotDate')!=today:raise ValueError('All Shramik views must use today\'s snapshot')
+ if sn.get('officialDate','').replace('/','-')!=today or state.get('snapshotDate')!=today or approved.get('officialDate')!=today:raise ValueError('All Shramik views must use today\'s snapshot')
+ if set(approved.get('janpads',{}))!={'AMARPATAN','MAIHAR','MAJHGAWAN','NAGOD','RAMNAGAR','RAMPUR BAGHELAN','SOHAWAL','UNCHAHARA'}:raise ValueError('Approved Shramik Ongoing Works must contain all 8 Janpads')
  validate('shramik_59',root);validate('shramik_52',root)
  status=data(root/'shramik-state-refresh-status.js')
  if not all(status.get(k) for k in ('success','persondaysSuccess','labourSuccess','gpSuccess')):raise ValueError('52-district full refresh incomplete')
