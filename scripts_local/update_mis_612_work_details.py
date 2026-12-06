@@ -11,13 +11,13 @@ ROOT=Path(__file__).resolve().parents[1]
 OUT_CSV=ROOT/'data'/'Ongoing_Works_dynamic_work_details_latest.csv'
 URL='https://vbgramgrep.dord.gov.in/VBGRAMG/dynamic_work_details.aspx?payload=YL7LCe001h9FHBoOuTtmr8ihF3GutuJlR4euhIYZiFTTmu6PMGDs2ujZ66S61WQDfKtYFzd8a7KKjiMPSn5GiFkZG3OckIaAvbsxdeh9P6CVed-X0QRKY8-APjlqWillfYqVUCkFRgnKQMEk7QjR7EV9FteCTnyMlAjrob7mf4Gf6B9S3Ld_-yhPIz9Rcd_r'
 STATUSES=[('03','Ongoing'),('05','Completed'),('06','Physically Completed')]
-FIELDS=['District Name','Janpad / Block Name','Panchayat Name','Work Start Fin Year','Work Status','Work Code','Work Name','Work Type','Original Work Category','Total Sanction (Rs)','Booked Since Inception Wages (Rs)','Booked Since Inception Material (Rs)','Total Mandays','Mandays Generated Current FY','Is Secure','Convergence','AS Sanction Date']
+FIELDS=['District Name','Janpad / Block Name','Panchayat Name','Work Start Fin Year','Work Status','Work Code','Work Name','Work Type','Original Work Category','Wage Sanction (Rs)','Material Sanction (Rs)','Total Sanction (Rs)','Booked Since Inception Wages (Rs)','Booked Since Inception Material (Rs)','Total Mandays','Mandays Generated Current FY','Is Secure','Convergence','AS Sanction Date','TS Sanction Date']
 
 def clean(v): return re.sub(r'\s+',' ',html.unescape(str(v or ''))).strip()
 
 class ResultRows(HTMLParser):
     def __init__(self,status):
-        super().__init__(convert_charrefs=True);self.status=status;self.in_cell=False;self.cell=[];self.row=None;self.rows=[];self.row_has_header=False;self.secure_index=None;self.as_date_index=None;self.cell_span=1;self.row_span=0
+        super().__init__(convert_charrefs=True);self.status=status;self.in_cell=False;self.cell=[];self.row=None;self.rows=[];self.row_has_header=False;self.secure_index=None;self.as_date_index=None;self.ts_date_index=None;self.cell_span=1;self.row_span=0
     def handle_starttag(self,tag,attrs):
         tag=tag.lower()
         if tag=='tr':self.row=[];self.row_has_header=False;self.row_span=0
@@ -34,6 +34,7 @@ class ResultRows(HTMLParser):
             field = re.sub(r'[^a-z]','',value.lower())
             if field=='issecure':self.secure_index=self.row_span
             if field in ('assanctiondate','administrativesanctiondate','asapprovaldate'):self.as_date_index=self.row_span
+            if field in ('tssanctiondate','technicalsanctiondate','tsapprovaldate'):self.ts_date_index=self.row_span
             self.row_span+=self.cell_span
         elif tag=='tr' and self.row is not None:
             c=self.row;self.row=None
@@ -42,7 +43,7 @@ class ResultRows(HTMLParser):
                 # current R-6.12 layout Is Secure is data-cell 28 (0-based), before convergence/date/JCN.
                 secure_index=28 if len(c)>=32 and c[28].upper() in ('YES','NO') else (self.secure_index if self.secure_index is not None else -1)
                 if secure_index<0 or secure_index>=len(c):raise RuntimeError('R-6.12 Is Secure column index could not be resolved')
-                self.rows.append({'District Name':c[1],'Janpad / Block Name':c[2],'Panchayat Name':c[3],'Work Start Fin Year':c[4],'Work Status':c[5] or self.status,'Work Code':c[6],'Work Name':c[7],'Original Work Category':c[9],'Work Type':c[11] or c[10],'Total Sanction (Rs)':c[15],'Booked Since Inception Wages (Rs)':c[20],'Booked Since Inception Material (Rs)':c[21],'Total Mandays':c[24],'Mandays Generated Current FY':c[25],'Is Secure':c[secure_index],'Convergence':c[29],'AS Sanction Date':c[self.as_date_index] if self.as_date_index is not None and self.as_date_index<len(c) else ''})
+                self.rows.append({'District Name':c[1],'Janpad / Block Name':c[2],'Panchayat Name':c[3],'Work Start Fin Year':c[4],'Work Status':c[5] or self.status,'Work Code':c[6],'Work Name':c[7],'Original Work Category':c[9],'Work Type':c[11] or c[10],'Wage Sanction (Rs)':c[13],'Material Sanction (Rs)':c[14],'Total Sanction (Rs)':c[15],'Booked Since Inception Wages (Rs)':c[20],'Booked Since Inception Material (Rs)':c[21],'Total Mandays':c[24],'Mandays Generated Current FY':c[25],'Is Secure':c[secure_index],'Convergence':c[29],'AS Sanction Date':c[self.as_date_index] if self.as_date_index is not None and self.as_date_index<len(c) else '','TS Sanction Date':c[self.ts_date_index] if self.ts_date_index is not None and self.ts_date_index<len(c) else ''})
 
 def hidden_fields(src):
     d={}
@@ -146,13 +147,33 @@ def write_ongoing_yd_secure_flags(rows, updated_at, root=ROOT):
     temporary.replace(path)
 
 
+def apply_verified_sanction_dates(rows, root=ROOT):
+    """Overlay explicit official AS/TS dates from the detail crawler; never infer."""
+    path = root/'data'/'yuktdhara-sanction-dates.json'
+    if not path.is_file():
+        return 0
+    source = json.loads(path.read_text(encoding='utf-8'))
+    verified = {clean(x.get('workCode')).upper(): x for x in source.get('rows', [])
+                if clean(x.get('workCode'))}
+    applied = 0
+    for row in rows:
+        item = verified.get(clean(row.get('Work Code')).upper())
+        if not item:
+            continue
+        row['AS Sanction Date'] = clean(item.get('asSanctionDate'))
+        row['TS Sanction Date'] = clean(item.get('tsSanctionDate'))
+        applied += 1
+    return applied
+
+
 def main():
     rows,counts=fetch();OUT_CSV.parent.mkdir(exist_ok=True)
+    sanction_dates_applied=apply_verified_sanction_dates(rows)
     with tempfile.NamedTemporaryFile('w',encoding='utf-8-sig',newline='',delete=False,dir=OUT_CSV.parent,suffix='.tmp') as f:
         w=csv.DictWriter(f,fieldnames=FIELDS);w.writeheader();w.writerows(rows);temp=Path(f.name)
     temp.replace(OUT_CSV)
     subprocess.run([sys.executable,str(ROOT/'scripts'/'update_ongoing_csv.py')],cwd=ROOT,check=True)
-    meta={'source':'Official MIS Report 6.12','officialUrl':URL,'updatedAt':datetime.now(timezone.utc).isoformat(),'rows':len(rows),'statusCounts':counts}
+    meta={'source':'Official MIS Report 6.12','officialUrl':URL,'updatedAt':datetime.now(timezone.utc).isoformat(),'rows':len(rows),'statusCounts':counts,'verifiedSanctionDatesApplied':sanction_dates_applied}
     write_ongoing_yd_secure_flags(rows, meta['updatedAt'])
     (ROOT/'data'/'mis-6.12-status.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2),encoding='utf-8')
     print(f'SUCCESS: MIS 6.12 live work list updated: {len(rows)} rows')

@@ -7,6 +7,7 @@ ROOT=Path(__file__).resolve().parent.parent
 GP_URL=os.environ.get('VBGRAM_DAILY_REPORT_URL','').strip() or runpy.run_path(str(ROOT/'scripts_local/local_auto_update.py'),run_name='source_config')['REPORT_URL']
 GROUPS=[
  ('jgsa3_official',[['scripts_local/update_jgsa3_official.py']],['jgsa3-live-data.js']),
+ ('jgsa3_work_monitor',[['scripts_local/update_jgsa3_work_monitor.py']],['jgsa3-work-monitor-data.js']),
  ('shramik_s58_ongoing',[['scripts_local/update_shramik_s58.py']],['shramik-s58-ongoing.js']),
  ('shramik_r511_persondays',[['scripts_local/update_shramik_persondays.py']],['shramik-r511-persondays.js']),
  ('shramik_complete',[
@@ -40,7 +41,7 @@ GROUPS=[
  ('r37_secure_register',[['scripts_local/update_r37_secure_register.py']],['data/r37-secure-register.json']),
  ('secure_yd_as',[['scripts_local/update_secure_yd_as.py']],['data/secure-as-yuktdhara.json']),
  ('r617_secure_bhuvan',[['scripts_local/update_r617_secure_bhuvan.py']],['data/r617-secure-bhuvan.json']),
- ('as_geotag_before',[['scripts_local/update_as_geotag_before.py'],['scripts_local/apply_secure_ts_counts.py']],['data/as-geotag-before-latest.json','as-geotag-before-data.js']),
+ ('as_geotag_before',[['scripts_local/update_as_geotag_before.py'],['scripts_local/update_mis_612_work_details.py'],['scripts_local/apply_secure_ts_counts.py']],['data/as-geotag-before-latest.json','data/yuktdhara-sanction-dates.json','data/Ongoing_Works_dynamic_work_details_latest.csv','as-geotag-before-data.js']),
  ('ek_bagiya_payment',[['scripts_local/update_ek_bagiya_payment.py']],['data/ek-bagiya-payment-latest.json']),
  ('rejected_wage',[['scripts/update_rejected_wage.py']],['data/rejected-wage-latest.json'])
 ]
@@ -52,6 +53,9 @@ def validate(group,root):
  if group=='jgsa3_official':
   d=data(root/'jgsa3-live-data.js')
   if not d.get('verified') or d.get('officialDate')!=datetime.now(IST).strftime('%d-%m-%Y') or len(d.get('block',{}).get('rows',[]))<8:raise ValueError('Current official JGSA 3.0 block ranking required')
+ elif group=='jgsa3_work_monitor':
+  d=data(root/'jgsa3-work-monitor-data.js')
+  if not d.get('verified') or d.get('officialDate')!=datetime.now(IST).strftime('%d-%m-%Y') or not d.get('rows'):raise ValueError('Current verified official JGSA 3.0 work detail required')
  if group=='r37_secure_register':
   d=data(root/'data/r37-secure-register.json'); gps=d['gps']
   if len(gps)!=695 or len({r['code'] for r in gps})!=695:raise ValueError('R-3.7 SECURE GP register incomplete')
@@ -73,7 +77,8 @@ def validate(group,root):
   validate_shramik(root)
  elif group=='shramik_59':
   d=data(root/'shramik-niyojan-data.js')
-  if len(d.get('engineerRows',[]))!=59 or len(d.get('gpMandaysRows',[]))!=695 or sum(r['target'] for r in d['engineerRows'])!=621552:raise ValueError('Expected verified 59 engineers, 695 GPs and target 621552')
+  if len(d.get('engineerRows',[]))!=59 or len(d.get('gpMandaysRows',[]))!=695:raise ValueError('Expected verified 59 engineers and 695 GPs')
+  if sum(r['target'] for r in d['engineerRows'])!=sum(r['target'] for r in d['rows']):raise ValueError('Sub-Engineer target does not reconcile to Janpad target')
  elif group=='shramik_52':
   d=data(root/'shramik-district-reports.js')
   if len(d.get('districts',{}))!=52:raise ValueError('Expected all 52 districts')

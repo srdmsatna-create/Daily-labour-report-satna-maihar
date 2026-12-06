@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Update the SRDM Shramik Niyojan dashboard from the official Persondays report."""
 
+import calendar
 import html
 import json
 import math
@@ -34,6 +35,8 @@ TARGETS = {
 }
 ORDER = list(TARGETS)
 MAIHAR_BLOCKS = {"AMARPATAN", "MAIHAR", "RAMNAGAR"}
+MONTHS = ("april", "may", "june", "july", "august", "september",
+          "october", "november", "december", "january", "february", "march")
 
 
 def clean(value):
@@ -179,7 +182,7 @@ def fetch_report(page, url, require_all_blocks=True):
     if require_all_blocks and set(blocks) != set(TARGETS):
         raise RuntimeError(f"Persondays report parsed only {len(blocks)}/8 Janpads")
     if require_all_blocks and sum(x["july"] + x["august"] + x["september"] + x["october"] for x in blocks.values()) <= 0:
-        raise RuntimeError("Persondays report returned zero July-October achievement")
+        raise RuntimeError("Persondays report returned zero July-to-current-month achievement")
     gp_rows = {}
     for block, href in links.items():
         detail_url = urllib.parse.urljoin(page.url, href)
@@ -200,17 +203,30 @@ def parse_date(value):
     return date.today()
 
 
-def remaining_october_days(as_on):
+def achievement_months(as_on):
+    """FY 2026-27 achievement from July through the official current month."""
     d = parse_date(as_on)
-    if d < date(2026, 10, 1):
-        return 31
-    if d > date(2026, 10, 31):
-        return 0
-    return max(0, 31 - d.day)
+    months = ("july", "august", "september", "october", "november",
+              "december", "january", "february", "march")
+    fiscal_index = {7: 0, 8: 1, 9: 2, 10: 3, 11: 4, 12: 5,
+                    1: 6, 2: 7, 3: 8}
+    if d.year == 2026 and d.month < 7:
+        return ()
+    if d.year > 2027 or (d.year == 2027 and d.month > 3):
+        return months
+    index = fiscal_index.get(d.month)
+    return months[:index + 1] if index is not None else ()
 
 
-def calc(target, july_to_september, october, days):
-    achievement = july_to_september + october
+def remaining_current_month_days(as_on):
+    d = parse_date(as_on)
+    return max(0, calendar.monthrange(d.year, d.month)[1] - d.day)
+
+
+def calc(target, monthly, months, days):
+    achievement = sum(int(monthly.get(month, 0)) for month in months)
+    july_to_september = sum(int(monthly.get(month, 0)) for month in ("july", "august", "september"))
+    october = int(monthly.get("october", 0))
     difference = max(0, target - achievement)
     daily = math.ceil(difference / days) if days else 0
     return {
@@ -219,6 +235,8 @@ def calc(target, july_to_september, october, days):
         "septemberAchievement": october,
         "julyToSeptemberAchievement": july_to_september,
         "octoberAchievement": october,
+        "achievementMonths": list(months),
+        "achievementThroughMonth": months[-1] if months else "",
         "achievement": achievement,
         "difference": difference,
         "remainingDays": days,
@@ -232,6 +250,9 @@ def main():
     from playwright.sync_api import sync_playwright
 
     mapping = load_mapping()
+    # Verified correction supplied by district team: only KARAHEEKALA in
+    # UNCHAHARA/ICHAUL belongs to Raj Kumar Pandey; JIGANAHAT remains Deepak Singh.
+    mapping[("UNCHAHARA", "KARAHEEKALA")] = {"engineer": "राज कुमार पाण्डेय", "cluster": "ICHAUL"}
     with sync_playwright() as pw:
         browser = pw.chromium.launch(headless=True)
         context = browser.new_context(
@@ -262,7 +283,7 @@ def main():
             saved_baseline = ROOT / "shramik-fy2526-gp-targets.json"
             if saved_baseline.exists():
                 previous_gp = json.loads(saved_baseline.read_text(encoding="utf-8"))
-                previous_blocks = {b: {m: sum(int(g.get(m, 0)) for g in values.values()) for m in ("july", "august", "september", "october")} for b, values in previous_gp.items()}
+                previous_blocks = {b: {m: sum(int(g.get(m, 0)) for g in values.values()) for m in ("july", "august", "september", "october", "november", "december")} for b, values in previous_gp.items()}
             else:
                 previous_blocks, previous_gp, _ = fetch_report(page, previous_url(), require_all_blocks=True)
         except Exception as exc:
@@ -272,41 +293,61 @@ def main():
     if set(previous_blocks) != set(TARGETS):
         previous_warning = "FY 2025-26 GP detail unavailable; fixed verified Janpad baseline retained"
         previous_gp = {}
-    days = remaining_october_days(official_date)
+    months = achievement_months(official_date)
+    days = remaining_current_month_days(official_date)
     janpad_rows = []
     for block in ORDER:
         prev = previous_blocks.get(block, {})
-        baseline = {"AMARPATAN":71072,"MAIHAR":82541,"MAJHGAWAN":43096,"NAGOD":72817,"RAMNAGAR":75686,"RAMPUR BAGHELAN":138970,"SATNA":84825,"UNCHAHARA":52545}[block]
+        baseline = sum(int(prev.get(m, 0)) for m in ("july", "august", "september", "october", "november", "december"))
         cur = current_blocks[block]
         janpad_rows.append({
             "level": "janpad", "district": district(block), "janpad": block,
             "engineer": "", "cluster": "",
-            **calc(baseline, cur["july"] + cur["august"] + cur["september"], cur["october"], days),
+            **calc(baseline, cur, months, days),
         })
 
     # Exact Sub Engineer rows are produced only when both FYs have GP detail.
     engineer_rows = []
     grouped = {}
     all_keys = set()
-    if previous_gp and all(sum(int(previous_gp.get(block, {}).get(gp, {}).get(m, 0)) for gp in previous_gp.get(block, {}) for m in ("july", "august", "september", "october")) == {"AMARPATAN":71072,"MAIHAR":82541,"MAJHGAWAN":43096,"NAGOD":72817,"RAMNAGAR":75686,"RAMPUR BAGHELAN":138970,"SATNA":84825,"UNCHAHARA":52545}[block] for block in ORDER):
+    if previous_gp and all(
+        sum(int(previous_gp.get(block, {}).get(gp, {}).get(m, 0))
+            for gp in previous_gp.get(block, {})
+            for m in ("july", "august", "september", "october", "november", "december"))
+        == sum(int(previous_blocks.get(block, {}).get(m, 0))
+               for m in ("july", "august", "september", "october", "november", "december"))
+        for block in ORDER
+    ):
         for block in ORDER:
             all_keys.update((block, gp) for gp in current_gp.get(block, {}))
             all_keys.update((block, gp) for gp in previous_gp.get(block, {}))
         for block, gp in all_keys:
             owner = mapping.get((block, gp), {"engineer": "Unmapped", "cluster": "Unmapped"})
-            key = (block, owner["engineer"], owner["cluster"])
-            row = grouped.setdefault(key, {"target": 0, "julyToSeptember": 0, "october": 0})
+            # One verified row per Sub Engineer.  The same engineer may own
+            # multiple clusters; those clusters must not inflate the 59-row view.
+            key = (block, owner["engineer"])
+            row = grouped.setdefault(key, {"target": 0, "monthly": {m: 0 for m in MONTHS}, "clusters": set()})
             cur = current_gp.get(block, {}).get(gp, {})
             prev = previous_gp.get(block, {}).get(gp, {})
-            row["julyToSeptember"] += sum(int(cur.get(m, 0)) for m in ("july", "august", "september"))
-            row["october"] += int(cur.get("october", 0))
-            row["target"] += sum(int(prev.get(m, 0)) for m in ("july", "august", "september", "october"))
-    for (block, engineer, cluster), values in sorted(grouped.items()):
+            for month in MONTHS:
+                row["monthly"][month] += int(cur.get(month, 0))
+            row["clusters"].add(owner["cluster"])
+            row["target"] += sum(int(prev.get(m, 0)) for m in ("july", "august", "september", "october", "november", "december"))
+    for (block, engineer), values in sorted(grouped.items()):
         engineer_rows.append({
             "level": "engineer", "district": district(block), "janpad": block,
-            "engineer": engineer, "cluster": cluster,
-            **calc(values["target"], values["julyToSeptember"], values["october"], days),
+            "engineer": engineer, "cluster": ", ".join(sorted(values["clusters"])),
+            **calc(values["target"], values["monthly"], months, days),
         })
+    if len(engineer_rows) != 59 or len({(r["janpad"], r["engineer"]) for r in engineer_rows}) != 59:
+        raise RuntimeError(f"Verified Sub Engineer master must contain exactly 59 unique rows; got {len(engineer_rows)}")
+    target_total = sum(r["target"] for r in engineer_rows)
+    janpad_target_total = sum(r["target"] for r in janpad_rows)
+    if target_total != janpad_target_total:
+        raise RuntimeError(
+            f"Verified Sub-Engineer target {target_total} does not reconcile "
+            f"to Janpad target {janpad_target_total}"
+        )
 
     # One official monthly Persondays record per Janpad + Gram Panchayat.  Ek
     # Bagiya uses this table once per GP, preventing the same GP total from
@@ -331,9 +372,9 @@ def main():
         "officialDate": official_date,
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "source": CURRENT_URL,
-        "remainingOctoberDays": days,
-        "remainingSeptemberDays": days,
-        "periodLabels": {"target": "वित्तीय वर्ष 2025–26 में जुलाई से अक्टूबर तक सृजित मानव दिवस", "period1": "वित्तीय वर्ष 2026–27 जुलाई से सितम्बर", "period2": "वित्तीय वर्ष 2026–27 अक्टूबर माह"},
+        "remainingDays": days,
+        "achievementMonths": list(months),
+        "periodLabels": {"target": "वित्तीय वर्ष 2025–26 जुलाई से दिसम्बर तक सृजित मानव दिवस", "achievement": "वित्तीय वर्ष 2026–27 जुलाई से आधिकारिक वर्तमान माह तक सृजित मानव दिवस"},
         "targetTotal": sum(x["target"] for x in janpad_rows),
         "rows": janpad_rows,
         "engineerRows": engineer_rows,

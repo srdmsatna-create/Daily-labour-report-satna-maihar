@@ -6,11 +6,21 @@ from pathlib import Path
 from datetime import datetime,timezone,timedelta
 IST=timezone(timedelta(hours=5,minutes=30))
 ROOT=Path(__file__).resolve().parent.parent
-PERIOD='2025-26-Jul-Oct_vs_2026-27-Jul-Sep-Oct'
+PERIOD='FY2025-26-Jul-Oct-target_vs_FY2026-27-Jul-current-achievement'
 MONTHLY=os.environ.get('SHRAMIK_STATE_PERSONDAYS_URL') or 'https://vbgramgrep.dord.gov.in/VBGRAMG/demand_emp_demand.aspx?lflag=eng&file1=empprov&page1=s&state_name=MADHYA+PRADESH&state_code=17&fin=2026-2027&fin_year=2026-2027&source=national&Digest=T5jPevIAyKZwnVDL7xdTaQ'
 LABOUR=os.environ.get('SHRAMIK_STATE_LABOUR_URL') or 'https://vbgramgrep.dord.gov.in/VBGRAMG/dpc_sms_new.aspx?payload=pjXZ1SaedD2l9B9KBeJqaVN_RZ3A4xihd5AKgmnsi85zIicpn5VAaJjaVi1eyMSA4Rlaxhzi-y8Nxu99z2MmCuw0B7eyqCRquSyQRCwScdayNxCiEkbk4W8l6QZhleaZxwCujblVHncKsfyQwBtvAUbxByEFyryl_xK6THoQe42vJTXALX5P42nO1Z3TPDar7HRzJswuZMYsV3EdFAU1Ww'
 MONTHS=('april','may','june','july','august','september','october','november','december','january','february','march')
 def norm(v):return re.sub(r'\s+',' ',str(v).strip()).upper().replace('HOSHANGABAD','NARMADAPURAM').replace('ASHOKNAGAR','ASHOK NAGAR')
+def achievement_months(value):
+ for fmt in ('%d-%m-%Y','%d/%m/%Y'):
+  try:d=datetime.strptime(value,fmt);break
+  except ValueError:pass
+ else:d=datetime.now(IST)
+ months=('july','august','september','october','november','december','january','february','march')
+ indexes={7:0,8:1,9:2,10:3,11:4,12:5,1:6,2:7,3:8}
+ if d.year==2026 and d.month<7:return ()
+ if d.year>2027 or (d.year==2027 and d.month>3):return months
+ i=indexes.get(d.month);return months[:i+1] if i is not None else ()
 def number(v):
  s=re.sub(r'[\s,]','',str(v))
  if not re.fullmatch(r'\d+(?:\.0+)?',s):raise ValueError('Non-numeric official monthly cell: '+str(v)[:60])
@@ -145,8 +155,9 @@ def main():
   payload.update(labourSource=LABOUR,labourDate=labour_date,updatedAt=stamp,warnings=warnings)
  else:
   districts={}
+  months=achievement_months(date)
   for name,m in monthly.items():
-   a=sum(m[k] for k in ('july','august','september'));r={'janpad':'जिला योग','target':targets[name],'julyAchievement':m['july'],'augustMonthlyAchievement':m['august'],'septemberMonthlyAchievement':m['september'],'julyToSeptemberAchievement':a,'octoberAchievement':m['october'],'achievement':a+m['october'],'todayLabour':None,'ongoing':None,'mrIssued':None,'incompleteWorks':None}
+   a=sum(m[k] for k in ('july','august','september'));achievement=sum(m[k] for k in months);r={'janpad':'जिला योग','target':targets[name],'julyAchievement':m['july'],'augustMonthlyAchievement':m['august'],'septemberMonthlyAchievement':m['september'],'julyToSeptemberAchievement':a,'octoberAchievement':m['october'],'novemberAchievement':m['november'],'decemberAchievement':m['december'],'achievementMonths':list(months),'achievementThroughMonth':months[-1] if months else '','achievement':achievement,'todayLabour':None,'ongoing':None,'mrIssued':None,'incompleteWorks':None}
    old=previous.get('districts',{}).get(name,{}).get('rows',[{}])[0]
    for field in ('todayLabour','mrIssued','musterRollCount','totalGP','workingGP','ongoing'):
     if old.get(field) is not None:r[field]=old[field]

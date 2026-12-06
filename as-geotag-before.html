@@ -50,7 +50,7 @@ const gpKey=(b,g)=>block(b)+'|'+key(g);
 const fields=['received','created','ts','as','ongoing','non','conv','pending','geo','geoPending','afterGeoMin','afterGeoMax','verifiedAs'];
 const totals=(rows)=>Object.fromEntries(fields.map(k=>[k,rows.length&&rows.every(r=>Number.isInteger(r[k]))?rows.reduce((s,r)=>s+r[k],0):null]));
 const sub=(a,b)=>a==null||b==null||b>a?null:a-b;
-const labels=['युक्तधारा से कुल प्राप्त','कुल वर्क कोड','वर्क कोड बनाना शेष','कुल TS','TS हेतु शेष','कुल AS','AS हेतु शेष','बिना अभिसरण','अभिसरण','कुल Geo Tag','शेष Geo Tag','Geo Tag के बाद अप्रगतिरत','प्रगतिरत कार्य'];
+const labels=['युक्तधारा से कुल प्राप्त','कुल वर्क कोड','वर्क कोड बनाना शेष','कुल TS','TS हेतु शेष','कुल AS','AS हेतु शेष','Non-GAW (बिना अभिसरण)','GAW (अभिसरण)','कुल Geo Tag','शेष Geo Tag','Geo Tag के बाद अप्रगतिरत','प्रगतिरत कार्य'];
 const fmt=x=>x==null?'—':Number(x).toLocaleString('en-IN');
 const range=(min,max)=>min==null||max==null?'—':min===max?fmt(min):fmt(min)+'–'+fmt(max);
 const metricColors=['#0b7180','#6041a6','#bd6a12','#6041a6','#bd6a12','#bd6a12','#b43c34','#16804b','#087d89','#16804b','#b43c34','#087d89','#133e69'];

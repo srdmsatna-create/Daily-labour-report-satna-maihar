@@ -19,6 +19,7 @@ BLOCKS = ["AMARPATAN", "MAIHAR", "MAJHGAWAN", "NAGOD", "RAMNAGAR", "RAMPUR BAGHE
 MAIHAR_BLOCKS = {"AMARPATAN", "MAIHAR", "RAMNAGAR"}
 SOURCE_HOST = "vbgramgrep.dord.gov.in"
 AS_LABEL = "Administrative/ Financial Sanction"
+TS_LABEL = "Technical Sanction"
 GEOTAG_LABEL = "Geotagged Photograph of the Project/Work at three stages-before,during and after"
 
 
@@ -78,6 +79,7 @@ def extract_detail(page):
           if(cells.length>=3){
             const label=cells[1], a=row.querySelector('a[href]');
             if(/Administrative\\/ Financial Sanction/i.test(label)) docs.as={status:a?clean(a.innerText):cells[2],href:a?a.href:''};
+            if(/^Technical Sanction$/i.test(label)) docs.ts={status:a?clean(a.innerText):cells[2],href:a?a.href:''};
             if(/Geotagged Photograph of the Project\\/Work/i.test(label)) docs.geotag={status:a?clean(a.innerText):cells[2],href:a?a.href:''};
           }
         }
@@ -190,7 +192,7 @@ def open_detail_page(page, url):
 def main():
     from playwright.sync_api import sync_playwright
     rows = []
-    excluded = {"notYD": 0, "wrongFY": 0, "detailErrors": 0, "noAS": 0, "beforeCutoff": 0}
+    excluded = {"notYD": 0, "wrongFY": 0, "detailErrors": 0, "noAS": 0, "noTS": 0, "beforeCutoff": 0}
     candidates = 0
     with sync_playwright() as p:
         profile_dir = Path.home() / ".srdm_vbgram_profile"
@@ -240,6 +242,13 @@ def main():
                             sanction_date = parse_date(extract_as_sanction_date(gallery, code))
                             if not sanction_date or sanction_date < DATE_FROM:
                                 excluded["beforeCutoff"] += 1; break
+                            ts_doc = docs.get("ts", {})
+                            ts_date = None
+                            if norm(ts_doc.get("status")) == "available" and ts_doc.get("href"):
+                                open_detail_page(gallery, safe_href(detail.url, ts_doc["href"]))
+                                ts_date = parse_date(extract_as_sanction_date(gallery, code))
+                            if not ts_date:
+                                excluded["noTS"] += 1
                             geo_doc = docs.get("geotag", {})
                             stage_status = "Not Available"
                             if norm(geo_doc.get("status")) == "available" and geo_doc.get("href"):
@@ -257,7 +266,9 @@ def main():
                                 "workStatus": clean(fields.get("Work Status:", work["status"])),
                                 "workStartDate": start_date.isoformat() if start_date else "",
                                 "asSanctionDate": sanction_date.isoformat(),
+                                "tsSanctionDate": ts_date.isoformat() if ts_date else "",
                                 "asStatus": "Available",
+                                "tsStatus": clean(ts_doc.get("status")) or "Unknown",
                                 "beforePhotoStatus": stage_status,
                                 "geotagDocumentStatus": clean(geo_doc.get("status")) or "Unknown",
                                 "source": url,
@@ -292,6 +303,14 @@ def main():
     }
     (ROOT / "data").mkdir(exist_ok=True)
     (ROOT / "data" / "as-geotag-before-latest.json").write_text(json.dumps(data, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
+    sanction_dates = {
+        "fetchedAt": fetched_at,
+        "source": SEARCH_URL,
+        "rows": [{"workCode": r["workCode"], "asSanctionDate": r["asSanctionDate"],
+                  "tsSanctionDate": r.get("tsSanctionDate", "")} for r in rows],
+    }
+    (ROOT / "data" / "yuktdhara-sanction-dates.json").write_text(
+        json.dumps(sanction_dates, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
     (ROOT / "as-geotag-before-data.js").write_text("window.AS_GEOTAG_BEFORE="+json.dumps(data, ensure_ascii=False, separators=(",",":"))+";\n", encoding="utf-8")
     patch_index()
     print("SUCCESS before-stage counts: AS="+str(len(rows))+", available="+str(yes)+", not available="+str(no)+", unknown="+str(data["beforePhotoUnknown"]), flush=True)
