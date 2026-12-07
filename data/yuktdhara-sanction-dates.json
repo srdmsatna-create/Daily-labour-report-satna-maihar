@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-07T11:43:05.357260+00:00",
+  "fetchedAt": "2026-12-07T17:32:11.056893+00:00",
   "source": "https://vbgramgrep.dord.gov.in/vbgramg/specific_work_search_rpt.aspx?payload=O9l6bN6AlHZgNqmUmUbD-_Wlw6J25huImwdkIbmM4uSNTDKRaZbIdLI-cc4ucZ2mr5bWHHTiru9H_pAMTgtJ6SwRjR4hgE7P6n-GOWd4wdVj0rfZ2rxv6aEsaYMEaJ-sHEPzh8QI6VVN-tQY2mMZtEOiK7ITn6wQQgYNPYR1PiYAuOH4zKOOj9_6ueUj57Lp",
   "rows": [
     {
@@ -53,16 +53,6 @@
       "tsSanctionDate": "2026-11-15"
     },
     {
-      "workCode": "1712006005/WC/VB/YD/22012035349142",
-      "asSanctionDate": "2026-12-01",
-      "tsSanctionDate": "2026-11-30"
-    },
-    {
-      "workCode": "1712006005/WC/VB/YD/22012035349147",
-      "asSanctionDate": "2026-12-01",
-      "tsSanctionDate": "2026-11-30"
-    },
-    {
       "workCode": "1712006010/WC/VB/YD/22012035344628",
       "asSanctionDate": "2026-11-17",
       "tsSanctionDate": "2026-11-15"
@@ -113,11 +103,6 @@
       "tsSanctionDate": "2026-11-19"
     },
     {
-      "workCode": "1712006071/WC/VB/YD/22012035350245",
-      "asSanctionDate": "2026-12-01",
-      "tsSanctionDate": "2026-11-30"
-    },
-    {
       "workCode": "1712006004/WC/VB/YD/22012035348405",
       "asSanctionDate": "2026-11-25",
       "tsSanctionDate": "2026-11-22"
@@ -126,16 +111,6 @@
       "workCode": "1712006004/WC/VB/YD/22012035348410",
       "asSanctionDate": "2026-11-25",
       "tsSanctionDate": "2026-11-22"
-    },
-    {
-      "workCode": "1712006019/WC/VB/YD/22012035348697",
-      "asSanctionDate": "2026-12-01",
-      "tsSanctionDate": "2026-11-28"
-    },
-    {
-      "workCode": "1712006067/WC/VB/YD/22012035347515",
-      "asSanctionDate": "2026-11-25",
-      "tsSanctionDate": "2026-11-19"
     },
     {
       "workCode": "1712006026/WC/VB/YD/22012035348384",
@@ -218,11 +193,6 @@
       "tsSanctionDate": "2026-11-28"
     },
     {
-      "workCode": "1712006018/WC/VB/YD/22012035348699",
-      "asSanctionDate": "2026-12-01",
-      "tsSanctionDate": "2026-11-30"
-    },
-    {
       "workCode": "1712006063/WC/VB/YD/22012035348414",
       "asSanctionDate": "2026-11-25",
       "tsSanctionDate": "2026-11-22"
@@ -258,11 +228,6 @@
       "tsSanctionDate": "2026-11-24"
     },
     {
-      "workCode": "1712006029/WC/VB/YD/22012035348118",
-      "asSanctionDate": "2026-12-01",
-      "tsSanctionDate": "2026-11-28"
-    },
-    {
       "workCode": "1712006043/WC/VB/YD/22012035345911",
       "asSanctionDate": "2026-11-16",
       "tsSanctionDate": "2026-11-15"
@@ -271,11 +236,6 @@
       "workCode": "1712006028/WC/VB/YD/22012035348361",
       "asSanctionDate": "2026-11-26",
       "tsSanctionDate": "2026-11-24"
-    },
-    {
-      "workCode": "1712006050/WC/VB/YD/22012035347105",
-      "asSanctionDate": "2026-11-16",
-      "tsSanctionDate": "2026-11-15"
     },
     {
       "workCode": "1712006052/WC/VB/YD/22012035347765",
@@ -288,34 +248,9 @@
       "tsSanctionDate": "2026-11-15"
     },
     {
-      "workCode": "1712006020/WC/VB/YD/22012035348440",
-      "asSanctionDate": "2026-12-01",
-      "tsSanctionDate": "2026-11-28"
-    },
-    {
-      "workCode": "1712006020/WC/VB/YD/22012035348442",
-      "asSanctionDate": "2026-12-01",
-      "tsSanctionDate": "2026-11-28"
-    },
-    {
       "workCode": "1712006062/WC/VB/YD/22012035348419",
       "asSanctionDate": "2026-11-25",
       "tsSanctionDate": "2026-11-24"
-    },
-    {
-      "workCode": "1712006021/WC/VB/YD/22012035350261",
-      "asSanctionDate": "2026-12-03",
-      "tsSanctionDate": "2026-11-30"
-    },
-    {
-      "workCode": "1712006061/WC/VB/YD/22012035348190",
-      "asSanctionDate": "2026-12-01",
-      "tsSanctionDate": "2026-11-28"
-    },
-    {
-      "workCode": "1712006055/WC/VB/YD/22012035349754",
-      "asSanctionDate": "2026-12-03",
-      "tsSanctionDate": "2026-11-30"
     },
     {
       "workCode": "1712006034/WC/VB/YD/22012035347101",
@@ -326,11 +261,6 @@
       "workCode": "1712006036/WC/VB/YD/22012035347779",
       "asSanctionDate": "2026-11-30",
       "tsSanctionDate": "2026-11-28"
-    },
-    {
-      "workCode": "1712006013/WC/VB/YD/22012035349781",
-      "asSanctionDate": "2026-12-01",
-      "tsSanctionDate": "2026-11-30"
     },
     {
       "workCode": "1712006040/WC/VB/YD/22012035347275",
@@ -344,11 +274,6 @@
     },
     {
       "workCode": "1712006060/WC/VB/YD/22012035348156",
-      "asSanctionDate": "2026-11-21",
-      "tsSanctionDate": "2026-11-20"
-    },
-    {
-      "workCode": "1712006060/WC/VB/YD/22012035348159",
       "asSanctionDate": "2026-11-21",
       "tsSanctionDate": "2026-11-20"
     },
@@ -378,11 +303,6 @@
       "tsSanctionDate": "2026-11-15"
     },
     {
-      "workCode": "1712006038/WC/VB/YD/22012035349094",
-      "asSanctionDate": "2026-12-02",
-      "tsSanctionDate": "2026-11-30"
-    },
-    {
       "workCode": "1712006017/WC/VB/YD/22012035348998",
       "asSanctionDate": "2026-11-26",
       "tsSanctionDate": "2026-11-24"
@@ -408,24 +328,9 @@
       "tsSanctionDate": "2026-11-15"
     },
     {
-      "workCode": "1712006037/WC/VB/YD/22012035347846",
-      "asSanctionDate": "2026-11-26",
-      "tsSanctionDate": "2026-11-24"
-    },
-    {
-      "workCode": "1712006037/WC/VB/YD/22012035347848",
-      "asSanctionDate": "2026-11-30",
-      "tsSanctionDate": "2026-11-28"
-    },
-    {
       "workCode": "1712006023/WC/VB/YD/22012035347095",
       "asSanctionDate": "2026-11-19",
       "tsSanctionDate": "2026-11-17"
-    },
-    {
-      "workCode": "1712006057/WC/VB/YD/22012035348116",
-      "asSanctionDate": "2026-11-25",
-      "tsSanctionDate": "2026-11-19"
     },
     {
       "workCode": "1712006057/WC/VB/YD/22012035348119",
@@ -463,11 +368,6 @@
       "tsSanctionDate": "2026-11-30"
     },
     {
-      "workCode": "1712006064/WC/VB/YD/22012035349096",
-      "asSanctionDate": "2026-12-03",
-      "tsSanctionDate": "2026-11-30"
-    },
-    {
       "workCode": "1712006058/WC/VB/YD/22012035336858",
       "asSanctionDate": "2026-10-14",
       "tsSanctionDate": "2026-10-14"
@@ -486,31 +386,6 @@
       "workCode": "1712006001/WC/VB/YD/22012035336259",
       "asSanctionDate": "2026-10-14",
       "tsSanctionDate": "2026-10-14"
-    },
-    {
-      "workCode": "1712006070/WC/VB/YD/22012035350637",
-      "asSanctionDate": "2026-12-03",
-      "tsSanctionDate": "2026-11-30"
-    },
-    {
-      "workCode": "1712006011/WC/VB/YD/22012035350265",
-      "asSanctionDate": "2026-12-01",
-      "tsSanctionDate": "2026-11-30"
-    },
-    {
-      "workCode": "1712006049/WC/VB/YD/22012035347264",
-      "asSanctionDate": "2026-11-26",
-      "tsSanctionDate": "2026-11-19"
-    },
-    {
-      "workCode": "1712008033/WC/VB/YD/22012035344309",
-      "asSanctionDate": "2026-12-04",
-      "tsSanctionDate": "2026-11-29"
-    },
-    {
-      "workCode": "1712008049/WC/VB/YD/22012035344640",
-      "asSanctionDate": "2026-12-04",
-      "tsSanctionDate": "2026-11-12"
     },
     {
       "workCode": "1712008099/WC/VB/YD/22012035343126",
@@ -588,26 +463,6 @@
       "tsSanctionDate": "2026-11-10"
     },
     {
-      "workCode": "1712008118/RS/VB/YD/22012035143238",
-      "asSanctionDate": "2026-12-05",
-      "tsSanctionDate": "2026-11-18"
-    },
-    {
-      "workCode": "1712008118/RS/VB/YD/22012035143239",
-      "asSanctionDate": "2026-12-05",
-      "tsSanctionDate": "2026-11-18"
-    },
-    {
-      "workCode": "1712008061/WC/VB/YD/22012035347737",
-      "asSanctionDate": "2026-12-05",
-      "tsSanctionDate": "2026-11-24"
-    },
-    {
-      "workCode": "1712008060/RS/VB/YD/22012035144358",
-      "asSanctionDate": "2026-10-29",
-      "tsSanctionDate": "2026-10-28"
-    },
-    {
       "workCode": "1712008060/WC/VB/YD/22012035348058",
       "asSanctionDate": "2026-11-30",
       "tsSanctionDate": "2026-11-24"
@@ -683,11 +538,6 @@
       "tsSanctionDate": "2026-11-24"
     },
     {
-      "workCode": "1712008008/WC/VB/YD/22012035338905",
-      "asSanctionDate": "2026-12-04",
-      "tsSanctionDate": "2026-11-04"
-    },
-    {
       "workCode": "1712008106/WC/VB/YD/22012035345188",
       "asSanctionDate": "2026-11-11",
       "tsSanctionDate": "2026-11-11"
@@ -713,16 +563,6 @@
       "tsSanctionDate": "2026-11-16"
     },
     {
-      "workCode": "1712008017/WC/VB/YD/22012035347776",
-      "asSanctionDate": "2026-12-06",
-      "tsSanctionDate": "2026-11-24"
-    },
-    {
-      "workCode": "1712008017/WC/VB/YD/22012035347778",
-      "asSanctionDate": "2026-12-06",
-      "tsSanctionDate": "2026-11-24"
-    },
-    {
       "workCode": "1712008091/WC/VB/YD/22012035345218",
       "asSanctionDate": "2026-11-11",
       "tsSanctionDate": "2026-11-11"
@@ -736,11 +576,6 @@
       "workCode": "1712008091/WC/VB/YD/22012035345225",
       "asSanctionDate": "2026-11-11",
       "tsSanctionDate": "2026-11-11"
-    },
-    {
-      "workCode": "1712008073/WC/VB/YD/22012035341903",
-      "asSanctionDate": "2026-12-05",
-      "tsSanctionDate": "2026-11-18"
     },
     {
       "workCode": "1712008010/AV/VB/YD/22012034671601",
@@ -768,16 +603,6 @@
       "tsSanctionDate": "2026-10-09"
     },
     {
-      "workCode": "1712008110/WC/VB/YD/22012035352776",
-      "asSanctionDate": "2026-12-05",
-      "tsSanctionDate": "2026-12-05"
-    },
-    {
-      "workCode": "1712008110/WC/VB/YD/22012035352781",
-      "asSanctionDate": "2026-12-05",
-      "tsSanctionDate": "2026-12-05"
-    },
-    {
       "workCode": "1712008085/WC/VB/YD/22012035342453",
       "asSanctionDate": "2026-11-22",
       "tsSanctionDate": "2026-11-18"
@@ -791,11 +616,6 @@
       "workCode": "1712008006/WC/VB/YD/22012035343490",
       "asSanctionDate": "2026-11-11",
       "tsSanctionDate": "2026-11-11"
-    },
-    {
-      "workCode": "1712008115/WC/VB/YD/22012035347518",
-      "asSanctionDate": "2026-12-02",
-      "tsSanctionDate": "2026-11-18"
     },
     {
       "workCode": "1712008038/RS/VB/YD/22012035142703",
@@ -823,11 +643,6 @@
       "tsSanctionDate": "2026-11-17"
     },
     {
-      "workCode": "1712008027/WC/VB/YD/22012035343981",
-      "asSanctionDate": "2026-12-02",
-      "tsSanctionDate": "2026-11-30"
-    },
-    {
       "workCode": "1712008001/FP/VB/YD/22012034642700",
       "asSanctionDate": "2026-11-17",
       "tsSanctionDate": "2026-11-17"
@@ -836,11 +651,6 @@
       "workCode": "1712008001/RC/VB/YD/22012034856177",
       "asSanctionDate": "2026-11-02",
       "tsSanctionDate": "2026-11-02"
-    },
-    {
-      "workCode": "1712008001/RC/VB/YD/22012034858332",
-      "asSanctionDate": "2026-12-04",
-      "tsSanctionDate": "2026-12-04"
     },
     {
       "workCode": "1712008001/WC/VB/YD/22012035343217",
@@ -868,21 +678,6 @@
       "tsSanctionDate": "2026-11-09"
     },
     {
-      "workCode": "1712008064/WC/VB/YD/22012035343457",
-      "asSanctionDate": "2026-12-05",
-      "tsSanctionDate": "2026-11-29"
-    },
-    {
-      "workCode": "1712008064/WC/VB/YD/22012035343462",
-      "asSanctionDate": "2026-12-05",
-      "tsSanctionDate": "2026-11-29"
-    },
-    {
-      "workCode": "1712008064/WC/VB/YD/22012035343465",
-      "asSanctionDate": "2026-12-05",
-      "tsSanctionDate": "2026-11-29"
-    },
-    {
       "workCode": "1712008030/AV/VB/YD/22012034671070",
       "asSanctionDate": "2026-11-12",
       "tsSanctionDate": "2026-11-11"
@@ -908,17 +703,7 @@
       "tsSanctionDate": "2026-11-12"
     },
     {
-      "workCode": "1712008058/WC/VB/YD/22012035353195",
-      "asSanctionDate": "2026-12-05",
-      "tsSanctionDate": "2026-12-05"
-    },
-    {
       "workCode": "1712008090/RS/VB/YD/22012035142470",
-      "asSanctionDate": "2026-11-10",
-      "tsSanctionDate": "2026-11-09"
-    },
-    {
-      "workCode": "1712008090/WC/VB/YD/22012035343281",
       "asSanctionDate": "2026-11-10",
       "tsSanctionDate": "2026-11-09"
     },
@@ -993,11 +778,6 @@
       "tsSanctionDate": "2026-11-21"
     },
     {
-      "workCode": "1712008005/WC/VB/YD/22012035345919",
-      "asSanctionDate": "2026-12-05",
-      "tsSanctionDate": "2026-11-14"
-    },
-    {
       "workCode": "1712008042/WC/VB/YD/22012035339347",
       "asSanctionDate": "2026-11-11",
       "tsSanctionDate": "2026-11-11"
@@ -1006,16 +786,6 @@
       "workCode": "1712008042/WC/VB/YD/22012035339359",
       "asSanctionDate": "2026-11-11",
       "tsSanctionDate": "2026-11-11"
-    },
-    {
-      "workCode": "1712008120/RS/VB/YD/22012035142198",
-      "asSanctionDate": "2026-12-03",
-      "tsSanctionDate": "2026-11-09"
-    },
-    {
-      "workCode": "1712008120/WC/VB/YD/22012035341966",
-      "asSanctionDate": "2026-12-03",
-      "tsSanctionDate": "2026-11-09"
     },
     {
       "workCode": "1712008063/WC/VB/YD/22012035337153",
@@ -1028,44 +798,9 @@
       "tsSanctionDate": "2026-11-13"
     },
     {
-      "workCode": "1712008065/WC/VB/YD/22012035351860",
-      "asSanctionDate": "2026-12-06",
-      "tsSanctionDate": "2026-12-04"
-    },
-    {
-      "workCode": "1712008026/WC/VB/YD/22012035349167",
-      "asSanctionDate": "2026-12-05",
-      "tsSanctionDate": "2026-11-30"
-    },
-    {
-      "workCode": "1712008025/WC/VB/YD/22012035348978",
-      "asSanctionDate": "2026-12-05",
-      "tsSanctionDate": "2026-11-29"
-    },
-    {
-      "workCode": "1712008025/WC/VB/YD/22012035348982",
-      "asSanctionDate": "2026-12-05",
-      "tsSanctionDate": "2026-11-29"
-    },
-    {
-      "workCode": "1712008025/WC/VB/YD/22012035348986",
-      "asSanctionDate": "2026-12-05",
-      "tsSanctionDate": "2026-11-30"
-    },
-    {
       "workCode": "1712008094/RS/VB/YD/22012035142512",
       "asSanctionDate": "2026-11-05",
       "tsSanctionDate": "2026-11-04"
-    },
-    {
-      "workCode": "1712008094/WC/VB/YD/22012035348151",
-      "asSanctionDate": "2026-12-02",
-      "tsSanctionDate": "2026-11-29"
-    },
-    {
-      "workCode": "1712008094/WC/VB/YD/22012035348153",
-      "asSanctionDate": "2026-12-02",
-      "tsSanctionDate": "2026-11-29"
     },
     {
       "workCode": "1712008116/WC/VB/YD/22012035344011",
@@ -1073,84 +808,14 @@
       "tsSanctionDate": "2026-11-11"
     },
     {
-      "workCode": "1712008053/WC/VB/YD/22012035351631",
-      "asSanctionDate": "2026-12-06",
-      "tsSanctionDate": "2026-12-01"
-    },
-    {
-      "workCode": "1712008053/WC/VB/YD/22012035351634",
-      "asSanctionDate": "2026-12-06",
-      "tsSanctionDate": "2026-12-01"
-    },
-    {
-      "workCode": "1712008086/RS/VB/YD/22012035142471",
-      "asSanctionDate": "2026-12-06",
-      "tsSanctionDate": "2026-11-09"
-    },
-    {
-      "workCode": "1712008086/WC/VB/YD/22012035343289",
-      "asSanctionDate": "2026-12-06",
-      "tsSanctionDate": "2026-11-09"
-    },
-    {
-      "workCode": "1712008086/WC/VB/YD/22012035343290",
-      "asSanctionDate": "2026-12-06",
-      "tsSanctionDate": "2026-11-09"
-    },
-    {
-      "workCode": "1712008071/WC/VB/YD/22012035344776",
-      "asSanctionDate": "2026-11-14",
-      "tsSanctionDate": "2026-11-11"
-    },
-    {
-      "workCode": "1712008078/WC/VB/YD/22012035347855",
-      "asSanctionDate": "2026-12-05",
-      "tsSanctionDate": "2026-11-29"
-    },
-    {
-      "workCode": "1712008076/RS/VB/YD/22012035144290",
-      "asSanctionDate": "2026-12-04",
-      "tsSanctionDate": "2026-11-02"
-    },
-    {
-      "workCode": "1712008054/WC/VB/YD/22012035352986",
-      "asSanctionDate": "2026-12-06",
-      "tsSanctionDate": "2026-12-05"
-    },
-    {
       "workCode": "1712008114/WC/VB/YD/22012035344458",
       "asSanctionDate": "2026-11-18",
       "tsSanctionDate": "2026-11-18"
     },
     {
-      "workCode": "1712008072/WC/VB/YD/22012035346009",
-      "asSanctionDate": "2026-12-05",
-      "tsSanctionDate": "2026-11-24"
-    },
-    {
-      "workCode": "1712008072/WC/VB/YD/22012035346021",
-      "asSanctionDate": "2026-12-05",
-      "tsSanctionDate": "2026-11-24"
-    },
-    {
-      "workCode": "1712008072/WC/VB/YD/22012035346024",
-      "asSanctionDate": "2026-12-05",
-      "tsSanctionDate": "2026-11-24"
-    },
-    {
       "workCode": "1712008032/RC/VB/YD/22012034856902",
       "asSanctionDate": "2026-10-23",
       "tsSanctionDate": "2026-10-22"
-    },
-    {
-      "workCode": "1712008037/RS/VB/YD/22012035143337",
-      "asSanctionDate": "2026-12-01",
-      "tsSanctionDate": "2026-11-24"
-    },
-    {
-      "workCode": "1712008037/WC/VB/YD/22012035347499",
-      "asSanctionDate": "2026-12-01",
-      "tsSanctionDate": "2026-11-18"
     },
     {
       "workCode": "1712008037/WC/VB/YD/22012035347757",
@@ -1188,16 +853,6 @@
       "tsSanctionDate": "2026-11-26"
     },
     {
-      "workCode": "1712007028/RS/VB/YD/22012035143508",
-      "asSanctionDate": "2026-12-04",
-      "tsSanctionDate": "2026-12-02"
-    },
-    {
-      "workCode": "1712007028/RS/VB/YD/22012035143509",
-      "asSanctionDate": "2026-12-04",
-      "tsSanctionDate": "2026-12-02"
-    },
-    {
       "workCode": "1712007060/RS/VB/YD/22012035142275",
       "asSanctionDate": "2026-11-18",
       "tsSanctionDate": "2026-11-15"
@@ -1228,16 +883,6 @@
       "tsSanctionDate": "2026-11-18"
     },
     {
-      "workCode": "1712007015/RS/VB/YD/22012035143653",
-      "asSanctionDate": "2026-12-04",
-      "tsSanctionDate": "2026-12-03"
-    },
-    {
-      "workCode": "1712007015/RS/VB/YD/22012035144159",
-      "asSanctionDate": "2026-12-04",
-      "tsSanctionDate": "2026-12-03"
-    },
-    {
       "workCode": "1712007077/WC/VB/YD/22012035347154",
       "asSanctionDate": "2026-11-23",
       "tsSanctionDate": "2026-11-18"
@@ -1246,21 +891,6 @@
       "workCode": "1712007077/WC/VB/YD/22012035347155",
       "asSanctionDate": "2026-11-23",
       "tsSanctionDate": "2026-11-18"
-    },
-    {
-      "workCode": "1712007035/RS/VB/YD/22012035143501",
-      "asSanctionDate": "2026-12-03",
-      "tsSanctionDate": "2026-12-02"
-    },
-    {
-      "workCode": "1712007035/RS/VB/YD/22012035143502",
-      "asSanctionDate": "2026-12-04",
-      "tsSanctionDate": "2026-12-02"
-    },
-    {
-      "workCode": "1712007035/WC/VB/YD/22012035348279",
-      "asSanctionDate": "2026-12-03",
-      "tsSanctionDate": "2026-12-02"
     },
     {
       "workCode": "1712007027/WC/VB/YD/22012035336802",
@@ -1278,16 +908,6 @@
       "tsSanctionDate": "2026-11-15"
     },
     {
-      "workCode": "1712007050/WC/VB/YD/22012035348763",
-      "asSanctionDate": "2026-12-04",
-      "tsSanctionDate": "2026-12-03"
-    },
-    {
-      "workCode": "1712007050/WC/VB/YD/22012035348764",
-      "asSanctionDate": "2026-12-04",
-      "tsSanctionDate": "2026-12-03"
-    },
-    {
       "workCode": "1712007053/RS/VB/YD/22012035140670",
       "asSanctionDate": "2026-10-17",
       "tsSanctionDate": "2026-10-15"
@@ -1296,16 +916,6 @@
       "workCode": "1712007052/RS/VB/YD/22012035140630",
       "asSanctionDate": "2026-10-15",
       "tsSanctionDate": "2026-10-15"
-    },
-    {
-      "workCode": "1712007040/WC/VB/YD/22012035348765",
-      "asSanctionDate": "2026-12-05",
-      "tsSanctionDate": "2026-12-02"
-    },
-    {
-      "workCode": "1712007040/WC/VB/YD/22012035348766",
-      "asSanctionDate": "2026-12-05",
-      "tsSanctionDate": "2026-12-03"
     },
     {
       "workCode": "1712007002/WC/VB/YD/22012035336787",
@@ -1318,49 +928,9 @@
       "tsSanctionDate": "2026-11-15"
     },
     {
-      "workCode": "1712007013/RS/VB/YD/22012035144197",
-      "asSanctionDate": "2026-12-05",
-      "tsSanctionDate": "2026-12-03"
-    },
-    {
-      "workCode": "1712007008/RS/VB/YD/22012035144209",
-      "asSanctionDate": "2026-12-04",
-      "tsSanctionDate": "2026-12-03"
-    },
-    {
-      "workCode": "1712007064/RS/VB/YD/22012035143950",
-      "asSanctionDate": "2026-12-02",
-      "tsSanctionDate": "2026-12-02"
-    },
-    {
-      "workCode": "1712007064/RS/VB/YD/22012035143951",
-      "asSanctionDate": "2026-12-02",
-      "tsSanctionDate": "2026-12-02"
-    },
-    {
       "workCode": "1712007020/RS/VB/YD/22012035142558",
       "asSanctionDate": "2026-11-19",
       "tsSanctionDate": "2026-11-15"
-    },
-    {
-      "workCode": "1712007037/RS/VB/YD/22012035144156",
-      "asSanctionDate": "2026-12-04",
-      "tsSanctionDate": "2026-12-03"
-    },
-    {
-      "workCode": "1712007037/WC/VB/YD/22012035351743",
-      "asSanctionDate": "2026-12-04",
-      "tsSanctionDate": "2026-12-03"
-    },
-    {
-      "workCode": "1712007037/WC/VB/YD/22012035351746",
-      "asSanctionDate": "2026-12-04",
-      "tsSanctionDate": "2026-12-03"
-    },
-    {
-      "workCode": "1712007061/WC/VB/YD/22012035348768",
-      "asSanctionDate": "2026-12-03",
-      "tsSanctionDate": "2026-12-02"
     },
     {
       "workCode": "1712007039/RS/VB/YD/22012035140668",
@@ -1376,26 +946,6 @@
       "workCode": "1712007038/RS/VB/YD/22012035142274",
       "asSanctionDate": "2026-11-17",
       "tsSanctionDate": "2026-11-15"
-    },
-    {
-      "workCode": "1712007018/RS/VB/YD/22012035143312",
-      "asSanctionDate": "2026-12-04",
-      "tsSanctionDate": "2026-12-03"
-    },
-    {
-      "workCode": "1712007018/RS/VB/YD/22012035143313",
-      "asSanctionDate": "2026-12-04",
-      "tsSanctionDate": "2026-12-03"
-    },
-    {
-      "workCode": "1712007018/RS/VB/YD/22012035143314",
-      "asSanctionDate": "2026-12-04",
-      "tsSanctionDate": "2026-12-03"
-    },
-    {
-      "workCode": "1712007018/RS/VB/YD/22012035144153",
-      "asSanctionDate": "2026-12-04",
-      "tsSanctionDate": "2026-12-03"
     },
     {
       "workCode": "1712007018/WC/VB/YD/22012035336831",
@@ -1433,23 +983,8 @@
       "tsSanctionDate": "2026-11-12"
     },
     {
-      "workCode": "1712001086/RS/VB/YD/22012035142491",
-      "asSanctionDate": "2026-11-27",
-      "tsSanctionDate": "2026-11-12"
-    },
-    {
       "workCode": "1712001086/RS/VB/YD/22012035142492",
       "asSanctionDate": "2026-11-27",
-      "tsSanctionDate": "2026-11-12"
-    },
-    {
-      "workCode": "1712001047/IF/VB/YD/22012035671090",
-      "asSanctionDate": "2026-12-02",
-      "tsSanctionDate": "2026-11-12"
-    },
-    {
-      "workCode": "1712001085/RS/VB/YD/22012035142927",
-      "asSanctionDate": "2026-11-23",
       "tsSanctionDate": "2026-11-12"
     },
     {
@@ -1466,11 +1001,6 @@
       "workCode": "1712001012/WC/VB/YD/22012035339837",
       "asSanctionDate": "2026-11-05",
       "tsSanctionDate": "2026-11-01"
-    },
-    {
-      "workCode": "1712001012/WC/VB/YD/22012035346889",
-      "asSanctionDate": "2026-11-17",
-      "tsSanctionDate": "2026-11-16"
     },
     {
       "workCode": "1712001012/WC/VB/YD/22012035349776",
@@ -1493,21 +1023,6 @@
       "tsSanctionDate": "2026-11-12"
     },
     {
-      "workCode": "1712001076/IF/VB/YD/22012035667372",
-      "asSanctionDate": "2026-11-25",
-      "tsSanctionDate": "2026-11-18"
-    },
-    {
-      "workCode": "1712001076/IF/VB/YD/22012035667824",
-      "asSanctionDate": "2026-12-04",
-      "tsSanctionDate": "2026-12-01"
-    },
-    {
-      "workCode": "1712001040/IF/VB/YD/22012035671110",
-      "asSanctionDate": "2026-11-25",
-      "tsSanctionDate": "2026-11-22"
-    },
-    {
       "workCode": "1712001024/IF/VB/YD/22012035666729",
       "asSanctionDate": "2026-11-26",
       "tsSanctionDate": "2026-11-03"
@@ -1521,26 +1036,6 @@
       "workCode": "1712001092/IF/VB/YD/22012035665314",
       "asSanctionDate": "2026-10-29",
       "tsSanctionDate": "2026-10-24"
-    },
-    {
-      "workCode": "1712001019/RS/VB/YD/22012035143756",
-      "asSanctionDate": "2026-11-29",
-      "tsSanctionDate": "2026-11-28"
-    },
-    {
-      "workCode": "1712001019/WC/VB/YD/22012035349961",
-      "asSanctionDate": "2026-11-29",
-      "tsSanctionDate": "2026-11-28"
-    },
-    {
-      "workCode": "1712001019/WC/VB/YD/22012035349968",
-      "asSanctionDate": "2026-11-29",
-      "tsSanctionDate": "2026-11-28"
-    },
-    {
-      "workCode": "1712001019/WC/VB/YD/22012035349970",
-      "asSanctionDate": "2026-11-29",
-      "tsSanctionDate": "2026-11-28"
     },
     {
       "workCode": "1712001003/IC/VB/YD/22012034893493",
@@ -1568,22 +1063,12 @@
       "tsSanctionDate": "2026-11-14"
     },
     {
-      "workCode": "1712001093/WC/VB/YD/22012035337268",
-      "asSanctionDate": "2026-10-29",
-      "tsSanctionDate": "2026-10-22"
-    },
-    {
       "workCode": "1712001016/IF/VB/YD/22012035671636",
       "asSanctionDate": "2026-11-27",
       "tsSanctionDate": "2026-11-27"
     },
     {
       "workCode": "1712001016/IF/VB/YD/22012035671788",
-      "asSanctionDate": "2026-11-17",
-      "tsSanctionDate": "2026-11-14"
-    },
-    {
-      "workCode": "1712001016/WC/VB/YD/22012035346437",
       "asSanctionDate": "2026-11-17",
       "tsSanctionDate": "2026-11-14"
     },
@@ -1608,26 +1093,6 @@
       "tsSanctionDate": "2026-11-12"
     },
     {
-      "workCode": "1712001050/RS/VB/YD/22012035141054",
-      "asSanctionDate": "2026-10-23",
-      "tsSanctionDate": "2026-10-22"
-    },
-    {
-      "workCode": "1712001025/IF/VB/YD/22012035674047",
-      "asSanctionDate": "2026-12-03",
-      "tsSanctionDate": "2026-11-27"
-    },
-    {
-      "workCode": "1712001025/IF/VB/YD/22012035674048",
-      "asSanctionDate": "2026-12-03",
-      "tsSanctionDate": "2026-11-27"
-    },
-    {
-      "workCode": "1712001017/IC/VB/YD/22012034894396",
-      "asSanctionDate": "2026-11-11",
-      "tsSanctionDate": "2026-11-08"
-    },
-    {
       "workCode": "1712001017/IF/VB/YD/22012035669357",
       "asSanctionDate": "2026-11-19",
       "tsSanctionDate": "2026-11-18"
@@ -1636,21 +1101,6 @@
       "workCode": "1712001014/RS/VB/YD/22012035140346",
       "asSanctionDate": "2026-10-10",
       "tsSanctionDate": "2026-10-08"
-    },
-    {
-      "workCode": "1712001009/WC/VB/YD/22012035349834",
-      "asSanctionDate": "2026-12-06",
-      "tsSanctionDate": "2026-11-27"
-    },
-    {
-      "workCode": "1712001087/WC/VB/YD/22012035343401",
-      "asSanctionDate": "2026-12-02",
-      "tsSanctionDate": "2026-11-12"
-    },
-    {
-      "workCode": "1712001087/WC/VB/YD/22012035343403",
-      "asSanctionDate": "2026-12-02",
-      "tsSanctionDate": "2026-11-12"
     },
     {
       "workCode": "1712001088/RS/VB/YD/22012035142188",
@@ -1753,16 +1203,6 @@
       "tsSanctionDate": "2026-11-03"
     },
     {
-      "workCode": "1712001069/IF/VB/YD/22012035673146",
-      "asSanctionDate": "2026-12-04",
-      "tsSanctionDate": "2026-11-30"
-    },
-    {
-      "workCode": "1712001069/WC/VB/YD/22012035346543",
-      "asSanctionDate": "2026-12-04",
-      "tsSanctionDate": "2026-11-30"
-    },
-    {
       "workCode": "1712001055/WC/VB/YD/22012035343474",
       "asSanctionDate": "2026-11-19",
       "tsSanctionDate": "2026-11-12"
@@ -1858,11 +1298,6 @@
       "tsSanctionDate": "2026-10-28"
     },
     {
-      "workCode": "1712003031/RS/VB/YD/22012035142200",
-      "asSanctionDate": "2026-11-14",
-      "tsSanctionDate": "2026-11-13"
-    },
-    {
       "workCode": "1712003038/RS/VB/YD/22012035141728",
       "asSanctionDate": "2026-11-02",
       "tsSanctionDate": "2026-10-31"
@@ -1886,16 +1321,6 @@
       "workCode": "1712003016/RS/VB/YD/22012035142199",
       "asSanctionDate": "2026-11-16",
       "tsSanctionDate": "2026-11-16"
-    },
-    {
-      "workCode": "1712003001/RS/VB/YD/22012035143051",
-      "asSanctionDate": "2026-12-03",
-      "tsSanctionDate": "2026-11-17"
-    },
-    {
-      "workCode": "1712003001/WC/VB/YD/22012035346315",
-      "asSanctionDate": "2026-12-03",
-      "tsSanctionDate": "2026-11-17"
     },
     {
       "workCode": "1712003057/WC/VB/YD/22012035339190",
@@ -1973,6 +1398,161 @@
       "tsSanctionDate": "2026-10-31"
     },
     {
+      "workCode": "1712005004/WC/VB/YD/22012035337080",
+      "asSanctionDate": "2026-11-06",
+      "tsSanctionDate": "2026-10-16"
+    },
+    {
+      "workCode": "1712005004/WC/VB/YD/22012035340588",
+      "asSanctionDate": "2026-11-06",
+      "tsSanctionDate": "2026-11-03"
+    },
+    {
+      "workCode": "1712005052/WC/VB/YD/22012035337081",
+      "asSanctionDate": "2026-11-03",
+      "tsSanctionDate": "2026-10-17"
+    },
+    {
+      "workCode": "1712005043/WC/VB/YD/22012035340587",
+      "asSanctionDate": "2026-11-05",
+      "tsSanctionDate": "2026-11-02"
+    },
+    {
+      "workCode": "1712005074/WC/VB/YD/22012035340585",
+      "asSanctionDate": "2026-11-30",
+      "tsSanctionDate": "2026-11-30"
+    },
+    {
+      "workCode": "1712005047/RS/VB/YD/22012035141942",
+      "asSanctionDate": "2026-11-11",
+      "tsSanctionDate": "2026-11-03"
+    },
+    {
+      "workCode": "1712005047/WC/VB/YD/22012035340972",
+      "asSanctionDate": "2026-11-11",
+      "tsSanctionDate": "2026-11-07"
+    },
+    {
+      "workCode": "1712005083/RS/VB/YD/22012035142232",
+      "asSanctionDate": "2026-11-11",
+      "tsSanctionDate": "2026-11-07"
+    },
+    {
+      "workCode": "1712005077/RS/VB/YD/22012035140760",
+      "asSanctionDate": "2026-10-31",
+      "tsSanctionDate": "2026-10-16"
+    },
+    {
+      "workCode": "1712005070/RS/VB/YD/22012035141187",
+      "asSanctionDate": "2026-11-16",
+      "tsSanctionDate": "2026-11-11"
+    },
+    {
+      "workCode": "1712005031/IF/VB/YD/22012035665467",
+      "asSanctionDate": "2026-11-20",
+      "tsSanctionDate": "2026-10-26"
+    },
+    {
+      "workCode": "1712005031/RS/VB/YD/22012035141940",
+      "asSanctionDate": "2026-11-20",
+      "tsSanctionDate": "2026-11-11"
+    },
+    {
+      "workCode": "1712005088/RS/VB/YD/22012035140340",
+      "asSanctionDate": "2026-10-07",
+      "tsSanctionDate": "2026-10-07"
+    },
+    {
+      "workCode": "1712005092/RS/VB/YD/22012035141898",
+      "asSanctionDate": "2026-11-17",
+      "tsSanctionDate": "2026-11-03"
+    },
+    {
+      "workCode": "1712005024/WC/VB/YD/22012035340979",
+      "asSanctionDate": "2026-11-26",
+      "tsSanctionDate": "2026-11-10"
+    },
+    {
+      "workCode": "1712005071/WC/VB/YD/22012035337069",
+      "asSanctionDate": "2026-11-05",
+      "tsSanctionDate": "2026-10-16"
+    },
+    {
+      "workCode": "1712005075/WC/VB/YD/22012035337071",
+      "asSanctionDate": "2026-11-02",
+      "tsSanctionDate": "2026-10-16"
+    },
+    {
+      "workCode": "1712005096/RS/VB/YD/22012035141943",
+      "asSanctionDate": "2026-11-30",
+      "tsSanctionDate": "2026-11-30"
+    },
+    {
+      "workCode": "1712005035/WC/VB/YD/22012035339660",
+      "asSanctionDate": "2026-11-12",
+      "tsSanctionDate": "2026-11-02"
+    },
+    {
+      "workCode": "1712005068/WC/VB/YD/22012035336603",
+      "asSanctionDate": "2026-10-15",
+      "tsSanctionDate": "2026-10-13"
+    },
+    {
+      "workCode": "1712005072/IF/VB/YD/22012035671642",
+      "asSanctionDate": "2026-11-14",
+      "tsSanctionDate": "2026-11-14"
+    },
+    {
+      "workCode": "1712005072/IF/VB/YD/22012035673043",
+      "asSanctionDate": "2026-11-30",
+      "tsSanctionDate": "2026-11-30"
+    },
+    {
+      "workCode": "1712005072/IF/VB/YD/22012035673047",
+      "asSanctionDate": "2026-11-30",
+      "tsSanctionDate": "2026-11-30"
+    },
+    {
+      "workCode": "1712005072/IF/VB/YD/22012035673049",
+      "asSanctionDate": "2026-11-30",
+      "tsSanctionDate": "2026-11-30"
+    },
+    {
+      "workCode": "1712005090/WC/VB/YD/22012035341116",
+      "asSanctionDate": "2026-11-03",
+      "tsSanctionDate": "2026-11-03"
+    },
+    {
+      "workCode": "1712005078/WC/VB/YD/22012035347944",
+      "asSanctionDate": "2026-11-26",
+      "tsSanctionDate": "2026-11-26"
+    },
+    {
+      "workCode": "1712005016/RS/VB/YD/22012035140520",
+      "asSanctionDate": "2026-11-13",
+      "tsSanctionDate": "2026-10-15"
+    },
+    {
+      "workCode": "1712005086/RS/VB/YD/22012035141497",
+      "asSanctionDate": "2026-11-09",
+      "tsSanctionDate": "2026-11-07"
+    },
+    {
+      "workCode": "1712005053/RS/VB/YD/22012035141941",
+      "asSanctionDate": "2026-11-04",
+      "tsSanctionDate": "2026-11-03"
+    },
+    {
+      "workCode": "1712005028/RS/VB/YD/22012035142231",
+      "asSanctionDate": "2026-11-12",
+      "tsSanctionDate": "2026-11-07"
+    },
+    {
+      "workCode": "1712005066/WC/VB/YD/22012035340586",
+      "asSanctionDate": "2026-11-07",
+      "tsSanctionDate": "2026-11-03"
+    },
+    {
       "workCode": "1712002092/RS/VB/YD/22012035141734",
       "asSanctionDate": "2026-11-01",
       "tsSanctionDate": "2026-11-01"
@@ -2016,11 +1596,6 @@
       "workCode": "1712002024/RS/VB/YD/22012035141875",
       "asSanctionDate": "2026-11-01",
       "tsSanctionDate": "2026-11-01"
-    },
-    {
-      "workCode": "1712002024/RS/VB/YD/22012035144394",
-      "asSanctionDate": "2026-12-05",
-      "tsSanctionDate": "2026-12-05"
     },
     {
       "workCode": "1712002067/WC/VB/YD/22012035337153",
@@ -2116,11 +1691,6 @@
       "workCode": "1712002055/RS/VB/YD/22012035141611",
       "asSanctionDate": "2026-11-02",
       "tsSanctionDate": "2026-10-31"
-    },
-    {
-      "workCode": "1712002033/RC/VB/YD/22012034857969",
-      "asSanctionDate": "2026-11-15",
-      "tsSanctionDate": "2026-10-30"
     },
     {
       "workCode": "1712002062/AV/VB/YD/22012034672755",
@@ -2271,11 +1841,6 @@
       "workCode": "1712002057/RS/VB/YD/22012035141601",
       "asSanctionDate": "2026-11-02",
       "tsSanctionDate": "2026-10-31"
-    },
-    {
-      "workCode": "1712002057/RS/VB/YD/22012035142608",
-      "asSanctionDate": "2026-12-04",
-      "tsSanctionDate": "2026-11-10"
     },
     {
       "workCode": "1712002001/RS/VB/YD/22012035141513",
@@ -2458,11 +2023,6 @@
       "tsSanctionDate": "2026-11-19"
     },
     {
-      "workCode": "1712004026/RC/VB/YD/22012034856972",
-      "asSanctionDate": "2026-11-27",
-      "tsSanctionDate": "2026-11-25"
-    },
-    {
       "workCode": "1712004045/WC/VB/YD/22012035345751",
       "asSanctionDate": "2026-11-23",
       "tsSanctionDate": "2026-11-19"
@@ -2486,26 +2046,6 @@
       "workCode": "1712004001/RS/VB/YD/22012035140804",
       "asSanctionDate": "2026-11-12",
       "tsSanctionDate": "2026-11-04"
-    },
-    {
-      "workCode": "1712004029/WC/VB/YD/22012035349704",
-      "asSanctionDate": "2026-12-05",
-      "tsSanctionDate": "2026-11-26"
-    },
-    {
-      "workCode": "1712004029/WC/VB/YD/22012035349706",
-      "asSanctionDate": "2026-12-05",
-      "tsSanctionDate": "2026-11-26"
-    },
-    {
-      "workCode": "1712004064/WC/VB/YD/22012035349146",
-      "asSanctionDate": "2026-12-03",
-      "tsSanctionDate": "2026-11-28"
-    },
-    {
-      "workCode": "1712004064/WC/VB/YD/22012035349148",
-      "asSanctionDate": "2026-12-03",
-      "tsSanctionDate": "2026-11-28"
     },
     {
       "workCode": "1712004041/WC/VB/YD/22012035348322",
@@ -2573,11 +2113,6 @@
       "tsSanctionDate": "2026-11-15"
     },
     {
-      "workCode": "1712004036/WC/VB/YD/22012035338914",
-      "asSanctionDate": "2026-12-05",
-      "tsSanctionDate": "2026-12-04"
-    },
-    {
       "workCode": "1712004006/DP/VB/YD/22012034630952",
       "asSanctionDate": "2026-10-28",
       "tsSanctionDate": "2026-10-16"
@@ -2586,16 +2121,6 @@
       "workCode": "1712004006/DP/VB/YD/22012034631574",
       "asSanctionDate": "2026-11-20",
       "tsSanctionDate": "2026-11-19"
-    },
-    {
-      "workCode": "1712004006/WC/VB/YD/22012035352539",
-      "asSanctionDate": "2026-12-05",
-      "tsSanctionDate": "2026-12-04"
-    },
-    {
-      "workCode": "1712004006/WC/VB/YD/22012035352541",
-      "asSanctionDate": "2026-12-05",
-      "tsSanctionDate": "2026-12-04"
     },
     {
       "workCode": "1712004012/WC/VB/YD/22012035348366",
@@ -2638,16 +2163,6 @@
       "tsSanctionDate": "2026-11-24"
     },
     {
-      "workCode": "1712004043/WC/VB/YD/22012035347849",
-      "asSanctionDate": "2026-12-04",
-      "tsSanctionDate": "2026-11-26"
-    },
-    {
-      "workCode": "1712004043/WC/VB/YD/22012035347851",
-      "asSanctionDate": "2026-12-04",
-      "tsSanctionDate": "2026-11-22"
-    },
-    {
       "workCode": "1712004027/WC/VB/YD/22012035345703",
       "asSanctionDate": "2026-11-25",
       "tsSanctionDate": "2026-11-19"
@@ -2656,11 +2171,6 @@
       "workCode": "1712004017/RS/VB/YD/22012035141404",
       "asSanctionDate": "2026-11-22",
       "tsSanctionDate": "2026-11-19"
-    },
-    {
-      "workCode": "1712004002/WC/VB/YD/22012035349143",
-      "asSanctionDate": "2026-11-25",
-      "tsSanctionDate": "2026-11-24"
     },
     {
       "workCode": "1712004059/IF/VB/YD/22012035666567",
@@ -2688,16 +2198,6 @@
       "tsSanctionDate": "2026-11-24"
     },
     {
-      "workCode": "1712004018/WC/VB/YD/22012035349137",
-      "asSanctionDate": "2026-12-03",
-      "tsSanctionDate": "2026-11-30"
-    },
-    {
-      "workCode": "1712004018/WC/VB/YD/22012035349140",
-      "asSanctionDate": "2026-12-03",
-      "tsSanctionDate": "2026-11-30"
-    },
-    {
       "workCode": "1712004011/WC/VB/YD/22012035346410",
       "asSanctionDate": "2026-11-19",
       "tsSanctionDate": "2026-11-17"
@@ -2706,16 +2206,6 @@
       "workCode": "1712004011/WC/VB/YD/22012035346412",
       "asSanctionDate": "2026-11-19",
       "tsSanctionDate": "2026-11-19"
-    },
-    {
-      "workCode": "1712004033/RS/VB/YD/22012035143550",
-      "asSanctionDate": "2026-12-01",
-      "tsSanctionDate": "2026-11-26"
-    },
-    {
-      "workCode": "1712004004/WC/VB/YD/22012035346422",
-      "asSanctionDate": "2026-12-04",
-      "tsSanctionDate": "2026-12-01"
     },
     {
       "workCode": "1712004068/WC/VB/YD/22012035346406",

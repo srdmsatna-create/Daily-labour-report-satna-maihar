@@ -1,15 +1,11 @@
 #!/usr/bin/env python3
-"""Build a non-empty JGSA 3.0 monitor from verified official MIS work rows."""
+"""Build JGSA 3.0 monitor from verified current /YD/ works only."""
 import json
-import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "jgsa3-work-monitor-data.js"
 DETAILS = ROOT / "ongoing-details.js"
-WATER = re.compile(
-    r"water|जल|talab|तालाब|pond|dam|बांध|check|recharge|soak|गली|gully|"
-    r"boulder|नाला|canal|well|कूप|amrit|pushkar", re.I)
 
 
 def read_js(path):
@@ -21,9 +17,7 @@ def build(rows):
     selected = []
     for row in rows:
         code = str(row.get("code", "")).upper()
-        description = " ".join(str(row.get(k, "")) for k in
-                               ("type", "name", "finalCategory"))
-        if "/YD/" not in code and not WATER.search(description):
+        if "/YD/" not in code:
             continue
         selected.append(row)
     if not selected:
@@ -37,9 +31,9 @@ def build(rows):
         output.append({
             "district": district, "janpad": janpad,
             "engineer": str(row.get("engineer") or "Unmapped"),
+            "panchayat": str(row.get("panchayat") or "Unmapped"),
             "workType": work_type,
-            "list": "CURRENT_JGSA3" if "/YD/" in str(row.get("code", "")).upper()
-                    else "PRE_ABHIYAN",
+            "list": "CURRENT_JGSA3",
             "status": work_status,
             "sanction": float(row.get("sanction") or 0),
             "wageSanction": float(row.get("wageSanction") or 0),
@@ -59,9 +53,9 @@ def build(rows):
         "verified": True,
         "officialDate": dates[-1] if dates else "",
         "source": "data/Ongoing_Works_dynamic_work_details_latest.csv",
-        "sourceLabel": "Official MIS R6.12 work-detail snapshot",
-        "basis": ("/YD/ = Current JGSA 3.0; other verified water works = "
-                  "Pre-Abhiyan/Old. Totals use official MIS work rows."),
+        "sourceLabel": "Official MIS R6.12 current /YD/ work-detail snapshot",
+        "basis": ("Only current /YD/ works are shown. JGSA 2.0/general old water "
+                  "works are excluded. Pre-Abhiyan rows require the official JGSA 3.0 list."),
         "detailWorkCount": len(selected),
         "rows": output,
     }
@@ -72,9 +66,11 @@ def main():
         raise RuntimeError("Verified ongoing-details.js unavailable; previous data retained")
     data = build(read_js(DETAILS))
     temporary = OUT.with_suffix(".tmp")
+    extra_path = ROOT / "jgsa-work-monitor-extra.js"
+    extra = extra_path.read_text(encoding="utf-8") if extra_path.is_file() else ""
     temporary.write_text("window.JGSA3_WORK_MONITOR=" +
                          json.dumps(data, ensure_ascii=False, separators=(",", ":")) +
-                         ";\n", encoding="utf-8")
+                         ";\n" + extra + "\n", encoding="utf-8")
     temporary.replace(OUT)
     print("SUCCESS: JGSA Work Monitor retained", data["detailWorkCount"],
           "verified official MIS work rows")
