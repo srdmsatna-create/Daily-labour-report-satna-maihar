@@ -54,8 +54,7 @@ def build(rows):
         "officialDate": dates[-1] if dates else "",
         "source": "data/Ongoing_Works_dynamic_work_details_latest.csv",
         "sourceLabel": "Official MIS R6.12 current /YD/ work-detail snapshot",
-        "basis": ("Only current /YD/ works are shown. JGSA 2.0/general old water "
-                  "works are excluded. Pre-Abhiyan rows require the official JGSA 3.0 list."),
+        "basis": "Only verified current JGSA 3.0 /YD/ work rows are published.",
         "detailWorkCount": len(selected),
         "rows": output,
     }

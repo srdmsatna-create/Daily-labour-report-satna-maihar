@@ -1,13 +1,1 @@
-{
-  "source": "Official MIS Report 6.12",
-  "officialUrl": "https://vbgramgrep.dord.gov.in/VBGRAMG/dynamic_work_details.aspx?payload=YL7LCe001h9FHBoOuTtmr8ihF3GutuJlR4euhIYZiFTTmu6PMGDs2ujZ66S61WQDfKtYFzd8a7KKjiMPSn5GiFkZG3OckIaAvbsxdeh9P6CVed-X0QRKY8-APjlqWillfYqVUCkFRgnKQMEk7QjR7EV9FteCTnyMlAjrob7mf4Gf6B9S3Ld_-yhPIz9Rcd_r",
-  "updatedAt": "2026-12-07T17:37:41.084342+00:00",
-  "rows": 30475,
-  "statusCounts": {
-    "Approved": 10532,
-    "Ongoing": 16699,
-    "Completed": 542,
-    "Physically Completed": 2702
-  },
-  "verifiedSanctionDatesApplied": 444
-}
+{"source": "Official MIS Report 6.12", "officialUrl": "https://vbgramgrep.dord.gov.in/VBGRAMG/dynamic_work_details.aspx?payload=YL7LCe001h9FHBoOuTtmr8ihF3GutuJlR4euhIYZiFTTmu6PMGDs2ujZ66S61WQDfKtYFzd8a7KKjiMPSn5GiFkZG3OckIaAvbsxdeh9P6CVed-X0QRKY8-APjlqWillfYqVUCkFRgnKQMEk7QjR7EV9FteCTnyMlAjrob7mf4Gf6B9S3Ld_-yhPIz9Rcd_r", "updatedAt": "2026-12-08T03:06:33.890136+00:00", "rows": 30475, "statusCounts": {"Approved": 10532, "Ongoing": 16699, "Completed": 542, "Physically Completed": 2702}, "verifiedSanctionDatesApplied": 413}
