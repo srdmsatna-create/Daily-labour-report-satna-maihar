@@ -191,9 +191,31 @@ def open_detail_page(page, url):
 
 def main():
     from playwright.sync_api import sync_playwright
+    progress_path = ROOT / "data" / "as-geotag-before-progress.json"
+    run_date = date.today().isoformat()
     rows = []
     excluded = {"notYD": 0, "wrongFY": 0, "detailErrors": 0, "noAS": 0, "noTS": 0, "beforeCutoff": 0}
     candidates = 0
+    completed_blocks = []
+    try:
+        progress = json.loads(progress_path.read_text(encoding="utf-8"))
+        if progress.get("runDate") == run_date and progress.get("financialYear") == FY and progress.get("dateFrom") == DATE_FROM.isoformat():
+            rows = progress.get("rows", [])
+            excluded.update(progress.get("excluded", {}))
+            candidates = int(progress.get("candidateCount", 0))
+            completed_blocks = [b for b in progress.get("completedBlocks", []) if b in BLOCKS]
+            print("Resuming completed Janpads: " + (", ".join(completed_blocks) or "none"), flush=True)
+    except (FileNotFoundError, ValueError, TypeError, json.JSONDecodeError):
+        pass
+    def save_progress():
+        progress_path.parent.mkdir(exist_ok=True)
+        temp = progress_path.with_suffix(".tmp")
+        temp.write_text(json.dumps({
+            "runDate": run_date, "financialYear": FY, "dateFrom": DATE_FROM.isoformat(),
+            "completedBlocks": completed_blocks, "candidateCount": candidates,
+            "excluded": excluded, "rows": rows,
+        }, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
+        temp.replace(progress_path)
     with sync_playwright() as p:
         profile_dir = Path.home() / ".srdm_vbgram_profile"
         profile_dir.mkdir(parents=True, exist_ok=True)
@@ -213,7 +235,11 @@ def main():
             if cookies: context.add_cookies(cookies)
             search, detail, gallery = context.new_page(), context.new_page(), context.new_page()
             for block in BLOCKS:
+                if block in completed_blocks:
+                    print("Skip completed " + block, flush=True)
+                    continue
                 print("Search " + block, flush=True)
+                block_error_start = excluded["detailErrors"]
                 setup_search(search, block)
                 works = extract_work_rows(search)
                 print("  official rows: " + str(len(works)), flush=True)
@@ -282,9 +308,16 @@ def main():
                                 time.sleep(attempt * 2)
                     if candidates % 20 == 0: print("  checked YD candidates: " + str(candidates), flush=True)
                     time.sleep(0.12)
+                if excluded["detailErrors"] != block_error_start:
+                    raise RuntimeError(f"{block} detail pages failed; Janpad not checkpointed")
+                completed_blocks.append(block)
+                save_progress()
+                print("  checkpoint saved: " + block, flush=True)
             search.close(); detail.close(); gallery.close()
         finally: context.close()
 
+    if set(completed_blocks) != set(BLOCKS):
+        raise RuntimeError("All 8 Janpads were not completed; previous complete snapshot retained")
     if excluded["detailErrors"]:
         raise RuntimeError(f"{excluded['detailErrors']} detail pages failed; previous complete snapshot retained")
     # Stamp the completed scrape, not its start; long runs must show the real finish time.
@@ -312,6 +345,7 @@ def main():
     (ROOT / "data" / "yuktdhara-sanction-dates.json").write_text(
         json.dumps(sanction_dates, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
     (ROOT / "as-geotag-before-data.js").write_text("window.AS_GEOTAG_BEFORE="+json.dumps(data, ensure_ascii=False, separators=(",",":"))+";\n", encoding="utf-8")
+    progress_path.unlink(missing_ok=True)
     patch_index()
     print("SUCCESS before-stage counts: AS="+str(len(rows))+", available="+str(yes)+", not available="+str(no)+", unknown="+str(data["beforePhotoUnknown"]), flush=True)
 
