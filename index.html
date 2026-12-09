@@ -4695,4 +4695,22 @@ body[data-report-view="official"] #reportTable tbody tr td:nth-child(18){backgro
  if(official&&official.href.includes('jgsa.nregsmp.org'))official.href=map['4.5'][0];
 })();
 </script>
+<!-- SRDM_REMOVE_OBSOLETE_REPORTS_START -->
+<script>
+(function(){
+ const obsolete=new Set(['R-3.4','R-3.7','R-3.9','R-7.9']);
+ function removeObsolete(){
+  document.querySelectorAll('a,button,[data-report],.report-card,.menu-card,.card').forEach(el=>{
+   const text=(el.textContent||'').replace(/\s+/g,' ').trim().toUpperCase();
+   const hit=[...obsolete].find(code=>new RegExp('^'+code.replace('.','\\.')+'(?:\\s|$)').test(text));
+   if(!hit)return;
+   const card=el.closest('.report-card,.menu-card,.card,li,tr')||el;
+   card.remove();
+  });
+ }
+ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',removeObsolete):removeObsolete();
+ new MutationObserver(removeObsolete).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+<!-- SRDM_REMOVE_OBSOLETE_REPORTS_END -->
 </body></html>

@@ -1,0 +1,35 @@
+from pathlib import Path
+
+root=Path(__file__).resolve().parents[1]
+page=root/'index.html'
+if not page.is_file():
+    raise SystemExit('index.html not found')
+text=page.read_text(encoding='utf-8')
+start='<!-- SRDM_REMOVE_OBSOLETE_REPORTS_START -->'
+end='<!-- SRDM_REMOVE_OBSOLETE_REPORTS_END -->'
+block=r'''<!-- SRDM_REMOVE_OBSOLETE_REPORTS_START -->
+<script>
+(function(){
+ const obsolete=new Set(['R-3.4','R-3.7','R-3.9','R-7.9']);
+ function removeObsolete(){
+  document.querySelectorAll('a,button,[data-report],.report-card,.menu-card,.card').forEach(el=>{
+   const text=(el.textContent||'').replace(/\s+/g,' ').trim().toUpperCase();
+   const hit=[...obsolete].find(code=>new RegExp('^'+code.replace('.','\\.')+'(?:\\s|$)').test(text));
+   if(!hit)return;
+   const card=el.closest('.report-card,.menu-card,.card,li,tr')||el;
+   card.remove();
+  });
+ }
+ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',removeObsolete):removeObsolete();
+ new MutationObserver(removeObsolete).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+<!-- SRDM_REMOVE_OBSOLETE_REPORTS_END -->'''
+if start in text and end in text:
+    a=text.index(start); b=text.index(end,a)+len(end); text=text[:a]+block+text[b:]
+elif '</body>' in text.lower():
+    i=text.lower().rindex('</body>'); text=text[:i]+block+'\n'+text[i:]
+else:
+    text+='\n'+block+'\n'
+page.write_text(text,encoding='utf-8')
+print('Removed menu cards: R-3.4, R-3.7, R-3.9, R-7.9')

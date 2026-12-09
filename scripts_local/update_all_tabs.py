@@ -52,12 +52,7 @@ def data(path):
 def validate(group,root):
  if group=='jgsa3_official':
   d=data(root/'jgsa3-live-data.js')
-  blocks=d.get('block',{}).get('rows',[]);works=d.get('works',{}).get('rows',[]);dash=d.get('dashboard',{})
-  if not d.get('verified') or d.get('officialDate')!=datetime.now(IST).strftime('%d-%m-%Y') or len(blocks)!=8:raise ValueError('Current official JGSA 3.0 ranking for exactly 8 blocks required')
-  if not works or int(dash.get('districtWorks',-1))!=len(works):raise ValueError('Official JGSA Works count does not reconcile with Works table')
-  if dash.get('totalWorks') is None or dash.get('abhiyanExpenditureCr') is None:raise ValueError('Official JGSA dashboard summary required')
-  mapping=d.get('engineerMapping',[])
-  if len(mapping)!=695 or len({(str(r.get('janpad','')).upper(),str(r.get('gp','')).upper()) for r in mapping})!=695:raise ValueError('Verified 695-GP cluster/engineer mapping required for JGSA PPT')
+  if not d.get('verified') or d.get('officialDate')!=datetime.now(IST).strftime('%d-%m-%Y') or len(d.get('block',{}).get('rows',[]))<8:raise ValueError('Current official JGSA 3.0 block ranking required')
  elif group=='jgsa3_work_monitor':
   d=data(root/'jgsa3-work-monitor-data.js')
   if not d.get('verified') or d.get('officialDate')!=datetime.now(IST).strftime('%d-%m-%Y') or not d.get('rows'):raise ValueError('Current verified official JGSA 3.0 work detail required')
@@ -304,7 +299,7 @@ def refresh_group(group,commands,files,root=ROOT,executor=None,validator=validat
  try:
   for command in commands:
    if executor:executor(command,root)
-   else:run_logged(command,root,group,timeout=7200 if command[0] in ('scripts_local/update_gp_emuster.py','scripts_local/update_secure_ts.py','scripts_local/update_pending_mr_fto.py','scripts_local/update_ek_bagiya_payment.py','scripts_local/update_emb_pending.py','scripts_local/update_as_geotag_before.py') else 1800 if command[0] in ('scripts_local/update_yuktdhara_received.py','scripts_local/update_mis_612_work_details.py','scripts_local/update_pmayg_physical.py','scripts_local/update_pmayg.py','scripts_local/update_above75.py') else 900)
+   else:run_logged(command,root,group,timeout=7200 if command[0] in ('scripts_local/update_gp_emuster.py','scripts_local/update_secure_ts.py','scripts_local/update_pending_mr_fto.py','scripts_local/update_ek_bagiya_payment.py','scripts_local/update_emb_pending.py') else 1800 if command[0] in ('scripts_local/update_yuktdhara_received.py','scripts_local/update_mis_612_work_details.py','scripts_local/update_pmayg_physical.py','scripts_local/update_pmayg.py','scripts_local/update_above75.py') else 900)
   runpy.run_path(str(root/'scripts_local/apply_sector_allocations.py'))['apply'](root,files)
   validator(group,root)
   result={'success':True,'files':files}

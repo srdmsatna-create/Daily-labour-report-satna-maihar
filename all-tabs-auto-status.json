@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-08T17:56:24.297692+00:00",
+  "checkedAt": "2026-12-09T16:11:04.700706+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "jgsa3_official": {
       "success": false,
-      "message": "Official JGSA Works count does not reconcile with Works table",
-      "errorTail": "\nCOMMAND ['scripts_local/update_jgsa3_official.py']\nJGSA 3.0 official ranking updated: 8 block rows\r\n",
+      "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_jgsa3_official.py']' returned non-zero exit status 1.",
+      "errorTail": "\nCOMMAND ['scripts_local/update_jgsa3_official.py']\nTraceback (most recent call last):\r\n  File \"C:\\Users\\welcome\\SRDM_V88_rucuv3a3\\clean-origin-main\\scripts_local\\update_jgsa3_official.py\", line 33, in <module>\r\n    if __name__=='__main__':main()\r\n                            ~~~~^^\r\n  File \"C:\\Users\\welcome\\SRDM_V88_rucuv3a3\\clean-origin-main\\scripts_local\\update_jgsa3_official.py\", line 27, in main\r\n    page.goto(url,wait_until='domcontentloaded',timeout=90000);result[level]=parse(page.content())\r\n                                                                             ~~~~~^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\SRDM_V88_rucuv3a3\\clean-origin-main\\scripts_local\\update_jgsa3_official.py\", line 18, in parse\r\n    if not tables:raise RuntimeError('No official ranking table found')\r\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nRuntimeError: No official ranking table found\r\n",
       "files": [
         "jgsa3-live-data.js"
       ]
@@ -25,15 +25,17 @@
       ]
     },
     "shramik_r511_persondays": {
-      "success": true,
+      "success": false,
+      "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_shramik_persondays.py']' returned non-zero exit status 1.",
+      "errorTail": "\nCOMMAND ['scripts_local/update_shramik_persondays.py']\nTraceback (most recent call last):\r\n  File \"C:\\Users\\welcome\\SRDM_V88_rucuv3a3\\clean-origin-main\\scripts_local\\update_shramik_persondays.py\", line 115, in <module>\r\n    main()\r\n    ~~~~^^\r\n  File \"C:\\Users\\welcome\\SRDM_V88_rucuv3a3\\clean-origin-main\\scripts_local\\update_shramik_persondays.py\", line 106, in main\r\n    payload = collect()\r\n  File \"C:\\Users\\welcome\\SRDM_V88_rucuv3a3\\clean-origin-main\\scripts_local\\update_shramik_persondays.py\", line 89, in collect\r\n    districts, links = read(SOURCE, 52)\r\n                       ~~~~^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\SRDM_V88_rucuv3a3\\clean-origin-main\\scripts_local\\update_shramik_persondays.py\", line 62, in read\r\n    raise ValueError('R5.1.1 FY 2026-27 header missing')\r\nValueError: R5.1.1 FY 2026-27 header missing\r\n",
       "files": [
         "shramik-r511-persondays.js"
       ]
     },
     "shramik_complete": {
       "success": false,
-      "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_gp_emuster.py', '--url', 'https://vbgramgrep.dord.gov.in/VBGRAMG/dpc_sms_new.aspx?payload=c_dCXx6L-IMkcEdlRICw87o-OWrumZUuTOVJCtXMwo49VCcKVJKknrfE_4qO0AT_WQTG3yWM7D1kNUU7DSpTx1H8j3SYUjwu3q4dQX_CfBdu4ni8Iou1EYozxNZb5rwNvD2JMp78Hx-qNCdsq3ux6X1MITBA5uUF3gtds07lUIHnl4ONcwgjtjtzvWYQ0UDGVInRFjvVbtwWWXI7s8-I3jU8QwBBMeYwU7dbbckRQbgR_S8b6XGjuQ6EwEUi4ba3pW06r3n-L-iVwCLbYfyloXs1UzJGGw9YBlOFBm-hlzE']' returned non-zero exit status 1.",
-      "errorTail": "\nCOMMAND ['scripts_local/local_auto_update.py']\nOfficial ALL AMARPATAN: GP=75; progress=64; labour=456; MR works=347\r\nOfficial ALL MAIHAR: GP=115; progress=97; labour=710; MR works=420\r\nOfficial ALL MAJHGAWAN: GP=96; progress=93; labour=1389; MR works=409\r\nOfficial ALL NAGOD: GP=94; progress=81; labour=1068; MR works=751\r\nOfficial ALL RAMNAGAR: GP=55; progress=53; labour=349; MR works=278\r\nOfficial ALL RAMPUR BAGHELAN: GP=97; progress=86; labour=1292; MR works=882\r\nOfficial ALL SATNA: GP=93; progress=83; labour=543; MR works=322\r\nOfficial ALL UNCHAHARA: GP=70; progress=65; labour=357; MR works=235\r\nUpdated C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\data\\official-summary.csv for 8 janpads\r\nSUCCESS: 8/8 Janpads. ALL report refreshed. R6.9 category filters were unavailable; category-specific figures were retained from the previous validated snapshot.\r\nNext: python scripts\\merge_official_summary.py\r\n\nCOMMAND ['scripts/merge_official_summary.py']\nAUTO MERGE OK | Ongoing=15618 | PMAY Ongoing=10742 | Ek Bagiya Ongoing=755 | R6.12 verified\r\n\nCOMMAND ['scripts_local/update_gp_emuster.py', '--url', 'https://vbgramgrep.dord.gov.in/VBGRAMG/dpc_sms_new.aspx?payload=c_dCXx6L-IMkcEdlRICw87o-OWrumZUuTOVJCtXMwo49VCcKVJKknrfE_4qO0AT_WQTG3yWM7D1kNUU7DSpTx1H8j3SYUjwu3q4dQX_CfBdu4ni8Iou1EYozxNZb5rwNvD2JMp78Hx-qNCdsq3ux6X1MITBA5uUF3gtds07lUIHnl4ONcwgjtjtzvWYQ0UDGVInRFjvVbtwWWXI7s8-I3jU8QwBBMeYwU7dbbckRQbgR_S8b6XGjuQ6EwEUi4ba3pW06r3n-L-iVwCLbYfyloXs1UzJGGw9YBlOFBm-hlzE']\nGP snapshot attempt 1/3: reading current official totals and work lists\r\nWrote C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\auto-data.js with 695 GP rows and 8 Screen-2 Janpad rows\r\nJanpad: AMARPATAN\r\n  AHIRGAON: 1 works verified\r\n  AMIN: 12 works verified\r\n  AMJHAR: 14 works verified\r\n  ANANDGARH: 7 works verified\r\n  BACHHARA: 0 works verified\r\n  BARREHBADA: 0 works verified\r\n  BELA: 0 works verified\r\n  BHADRA: 1 works verified\r\n  BHADWA: 1 works verified\r\nFAILED: AMARPATAN/BHICHHIYAKHURD: Official HTTP 401; previous report preserved.\r\n",
+      "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_shramik_approved.py']' returned non-zero exit status 1.",
+      "errorTail": " verified\r\n  PATAUDA: 1 works verified\r\n  PAWAIYA: 0 works verified\r\n  PHUTAUNDHA: 1 works verified\r\n  PHUTAUNDHI: 1 works verified\r\n  POINDHAKALA: 4 works verified\r\n  PONDI: 2 works verified\r\n  PURAWA: 1 works verified\r\n  RAGAULE: 1 works verified\r\n  RAIGAON: 2 works verified\r\n  RAIPUR: 1 works verified\r\n  RAMASTHAN: 1 works verified\r\n  RAMPUR CHAURASI: 3 works verified\r\n  RANEHI: 14 works verified\r\n  SAGMA: 1 works verified\r\n  SAKARIYA: 1 works verified\r\n  SEMARIA: 1 works verified\r\n  SEMRIKALA: 3 works verified\r\n  SHIVPUR: 4 works verified\r\n  SIJAHATA: 1 works verified\r\n  SOHAS: 0 works verified\r\n  SOHAULA: 13 works verified\r\n  SOHAWAL: 15 works verified\r\n  TIKAR: 4 works verified\r\n  UDAYSAGAR: 0 works verified\r\n  UJARAUNDHA: 0 works verified\r\nJanpad: UNCHAHARA\r\n  AALAMAPUR: 0 works verified\r\n  AKAHA: 0 works verified\r\n  AMADAREE: 5 works verified\r\n  ATARA: 0 works verified\r\n  BAABOOPUR: 1 works verified\r\n  BAANDHEEMAUHAAR: 0 works verified\r\n  BAD_AKHURA: 1 works verified\r\n  BADAKHERA: 11 works verified\r\n  BADARAHA: 4 works verified\r\n  BEERAPUR: 1 works verified\r\n  BHARAHATA: 1 works verified\r\n  BHARAHUT: 5 works verified\r\n  BHATANAVARA: 0 works verified\r\n  BIHATA: 1 works verified\r\n  BRHAREE: 2 works verified\r\n  DEVAAR: 13 works verified\r\n  DEVAGUNA: 0 works verified\r\n  DHANENH: 12 works verified\r\n  GADAULEE: 1 works verified\r\n  GADHAUT: 2 works verified\r\n  GOVARAAVAKALA: 5 works verified\r\n  GOVARAAVAKHURD: 1 works verified\r\n  GUDHA: 7 works verified\r\n  GUDHUVA: 1 works verified\r\n  ICHAUL: 1 works verified\r\n  ITAHAKHOKHARRA: 5 works verified\r\n  JAANKHEE: 1 works verified\r\n  JIGANAHAT: 1 works verified\r\n  KARAHEEKALA: 16 works verified\r\n  KARAHEEKHURD: 7 works verified\r\n  KHAIREE: 1 works verified\r\n  KHOOJHA: 1 works verified\r\n  KORABARA: 1 works verified\r\n  KUDAHAREEKALA: 4 works verified\r\n  KULAGADHEE: 1 works verified\r\n  KULHARIYAAKHURD: 1 works verified\r\n  LAALAPUR: 1 works verified\r\n  LAGARAGAVA: 1 works verified\r\n  LOHARAURA: 1 works verified\r\n  MAANIKAPUR: 1 works verified\r\n  MAHAARAAJAPUR: 1 works verified\r\n  MATAREEPATAURA: 1 works verified\r\n  NANDAHA: 1 works verified\r\n  NARAHATHEE: 1 works verified\r\n  PAHAADEE: 15 works verified\r\n  PARASAMANIYA: 3 works verified\r\n  PATAURA: 0 works verified\r\n  PATHARAHATA: 0 works verified\r\n  PATHARAUDHA: 1 works verified\r\n  PATIHAT: 7 works verified\r\n  PIPAREEKALA: 3 works verified\r\n  PIPARIYA: 7 works verified\r\n  PIPAROKHAR: 1 works verified\r\n  PITHAURAABAAD: 9 works verified\r\n  PODEEGARADA: 1 works verified\r\n  PONDEE: 9 works verified\r\n  PURAINA: 5 works verified\r\n  RAGALA: 2 works verified\r\n  RAMAPURAPATHA: 1 works verified\r\n  RAMAPURAVA: 1 works verified\r\n  SAHIJANAAUBAAREE: 1 works verified\r\n  SAKHAUNHAAKHURD: 4 works verified\r\n  SEMAREE: 1 works verified\r\n  SEMAREE DUBE: 2 works verified\r\n  SHYAAMANAGAR: 1 works verified\r\n  TIGHARA: 2 works verified\r\n  TIGHARAPATHA: 1 works verified\r\n  TUSHAGAVA: 3 works verified\r\n  URADANA: 7 works verified\r\n  VICHAVA: 4 works verified\r\nSUCCESS: 695 current GP details, progress/labour/MR totals validated against 8 Janpads\r\nSUCCESS: 695 GP, 3639 unique MR-issued works, all master work categories. C:\\Users\\welcome\\SRDM_V88_rucuv3a3\\clean-origin-main\\gp-emuster-data.js\r\n\nCOMMAND ['scripts_local/update_shramik_niyojan.py']\nShramik Niyojan updated: 8 Janpads, 59 Sub Engineer rows, 695 GP live mandays rows, as on 09-12-2026\r\n\nCOMMAND ['scripts_local/update_shramik_state.py']\nSUCCESS: 52-district Persondays refreshed; labour/MR refreshed\r\n\nCOMMAND ['scripts_local/update_shramik_approved.py']\nTraceback (most recent call last):\r\n  File \"C:\\Users\\welcome\\SRDM_V88_rucuv3a3\\clean-origin-main\\scripts_local\\update_shramik_approved.py\", line 55, in <module>\r\n    main()\r\n    ~~~~^^\r\n  File \"C:\\Users\\welcome\\SRDM_V88_rucuv3a3\\clean-origin-main\\scripts_local\\update_shramik_approved.py\", line 40, in main\r\n    page.goto(satna_link, wait_until=\"domcontentloaded\", timeout=90000)\r\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\playwright\\sync_api\\_generated.py\", line 9875, in goto\r\n    self._sync(\r\n    ~~~~~~~~~~^\r\n        self._impl_obj.goto(\r\n        ^^^^^^^^^^^^^^^^^^^^\r\n    ...<4 lines>...\r\n        )\r\n        ^\r\n    )\r\n    ^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\playwright\\_impl\\_sync_base.py\", line 115, in _sync\r\n    return task.result()\r\n           ~~~~~~~~~~~^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\playwright\\_impl\\_page.py\", line 560, in goto\r\n    return await self._main_frame.goto(**locals_to_params(locals()))\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\playwright\\_impl\\_frame.py\", line 156, in goto\r\n    await self._channel.send(\r\n        \"goto\", self._navigation_timeout, locals_to_params(locals())\r\n    )\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 76, in send\r\n    return await self._connection.wrap_api_call(\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n    ...<3 lines>...\r\n    )\r\n    ^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 632, in wrap_api_call\r\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\r\nplaywright._impl._errors.Error: Page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\r\nCall log:\r\n  - navigating to \"allwrkexp_dtl_main.aspx?payload=DsgrxJSh0P25r5sX6cFMXtCUfEt0tUn_9mNmyVRrSgKFWtXIo0MJoI4mwH8WIt3kJ-MMXZ3myNkfOlOm3sFIwuI8JW2s1bs_-adSsljq0NM5TYBb-Tst06JZny-QC2lnFibJs85-cD-WkklZ_nWFp5aZtj3PklLekJTlAyutNoMRCE4hQwfxXUes7x8vKF2veBx_u5fVU7TvXJ270kbPVWObeZCDIgZyJ9QgkTmvzhJ7pUqihubM2s2BJbOf8p7p8WROJU3iJwp2vr3TgXj8hX1SN6lGmf0IhQSquSqg316_8KxA4HAthiKmF8QAqgNP\", waiting until \"domcontentloaded\"\r\n\r\n",
       "files": [
         "auto-data.js",
         "auto-status.js",
@@ -49,25 +51,19 @@
       ]
     },
     "r42_emuster_wagelist": {
-      "success": false,
-      "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_r42_emuster_wagelist.py']' returned non-zero exit status 1.",
-      "errorTail": "\nCOMMAND ['scripts_local/update_r42_emuster_wagelist.py']\nTraceback (most recent call last):\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\update_r42_emuster_wagelist.py\", line 49, in <module>\r\n    if __name__==\"__main__\":main()\r\n                            ~~~~^^\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\update_r42_emuster_wagelist.py\", line 45, in main\r\n    d=fetch()\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\update_r42_emuster_wagelist.py\", line 19, in fetch\r\n    source=open_url(req,timeout=90).read().decode(\"utf-8\",\"ignore\")\r\n           ~~~~~~~~^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\vbgram_access.py\", line 71, in open_url\r\n    raise RuntimeError('Portal access refused (HTTP %s); report retained. '\r\n                       'A working portal connection/session is required.' % error.code) from None\r\nRuntimeError: Portal access refused (HTTP 401); report retained. A working portal connection/session is required.\r\n",
+      "success": true,
       "files": [
         "data/r42-emuster-wagelist.json"
       ]
     },
     "muster_emb": {
-      "success": false,
-      "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_muster_emb_monitoring.py', '--update-only']' returned non-zero exit status 1.",
-      "errorTail": "\nCOMMAND ['scripts_local/update_muster_emb_monitoring.py', '--update-only']\nTraceback (most recent call last):\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\update_muster_emb_monitoring.py\", line 115, in <module>\r\n    fetch()\r\n    ~~~~~^^\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\update_muster_emb_monitoring.py\", line 25, in fetch\r\n    src=open_url(req,timeout=90).read().decode(\"utf-8\",\"ignore\")\r\n        ~~~~~~~~^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\vbgram_access.py\", line 71, in open_url\r\n    raise RuntimeError('Portal access refused (HTTP %s); report retained. '\r\n                       'A working portal connection/session is required.' % error.code) from None\r\nRuntimeError: Portal access refused (HTTP 401); report retained. A working portal connection/session is required.\r\n",
+      "success": true,
       "files": [
         "muster-emb-data.js"
       ]
     },
     "pending_mr_fto": {
-      "success": false,
-      "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_pending_mr_fto.py']' returned non-zero exit status 1.",
-      "errorTail": "\nCOMMAND ['scripts_local/update_pending_mr_fto.py']\nRetrying S5.26 AMARPATAN (2/3): Official portal refused report\r\nRetrying S5.26 AMARPATAN (3/3): Official portal refused report\r\nPending MR/FTO refresh failed; previous snapshot retained: AMARPATAN failed after 3 fresh-page attempts: Official portal refused report\r\n",
+      "success": true,
       "files": [
         "data/pending-mr-fto.json",
         "data/pending-mr-fto-details.json.gz"
@@ -80,9 +76,7 @@
       ]
     },
     "yuktdhara_state": {
-      "success": false,
-      "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_yuktdhara_state.py']' returned non-zero exit status 1.",
-      "errorTail": "\nCOMMAND ['scripts_local/update_yuktdhara_state.py']\nFAILED: state snapshot retained: HTTP Error 401: Unauthorized\r\n",
+      "success": true,
       "files": [
         "data/yuktdhara-state-latest.json"
       ]
@@ -94,58 +88,44 @@
       ]
     },
     "yuktdhara": {
-      "success": false,
-      "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_yuktdhara_monitoring.py', '--official-only']' returned non-zero exit status 1.",
-      "errorTail": "\nCOMMAND ['scripts_local/update_yuktdhara_monitoring.py', '--official-only']\nTraceback (most recent call last):\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\update_yuktdhara_monitoring.py\", line 226, in <module>\r\n    fetch()\r\n    ~~~~~^^\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\update_yuktdhara_monitoring.py\", line 155, in fetch\r\n    source=open_url(req,timeout=90).read().decode(\"utf-8\",\"ignore\")\r\n           ~~~~~~~~^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\vbgram_access.py\", line 71, in open_url\r\n    raise RuntimeError('Portal access refused (HTTP %s); report retained. '\r\n                       'A working portal connection/session is required.' % error.code) from None\r\nRuntimeError: Portal access refused (HTTP 401); report retained. A working portal connection/session is required.\r\n",
+      "success": true,
       "files": [
         "yuktdhara-official-data.js",
         "yuktdhara-received-data.js"
       ]
     },
     "pending_wage_payment": {
-      "success": false,
-      "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_pending_wage_payment.py']' returned non-zero exit status 1.",
-      "errorTail": "\nCOMMAND ['scripts_local/update_pending_wage_payment.py']\nTraceback (most recent call last):\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\update_pending_wage_payment.py\", line 86, in <module>\r\n    if __name__=='__main__':main()\r\n                            ~~~~^^\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\update_pending_wage_payment.py\", line 73, in main\r\n    source=Path(args.parent_html).read_text(encoding='utf-8-sig') if args.parent_html else fetch(url)\r\n                                                                                           ~~~~~^^^^^\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\update_pending_wage_payment.py\", line 40, in fetch\r\n    if attempt==2:raise RuntimeError('Official FTO source could not be read; previous data retained') from None\r\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nRuntimeError: Official FTO source could not be read; previous data retained\r\n",
+      "success": true,
       "files": [
         "data/pending-wage-payment-latest.json"
       ]
     },
     "timely_payment": {
-      "success": false,
-      "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_timely_payment.py']' returned non-zero exit status 1.",
-      "errorTail": "\nCOMMAND ['scripts_local/update_timely_payment.py']\nTraceback (most recent call last):\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\update_timely_payment.py\", line 42, in <module>\r\n    if __name__=='__main__':main()\r\n                            ~~~~^^\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\update_timely_payment.py\", line 37, in main\r\n    source=Path(args.html).read_text(encoding='utf-8-sig') if args.html else open_url(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=90).read().decode('utf-8-sig')\r\n                                                                             ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\vbgram_access.py\", line 71, in open_url\r\n    raise RuntimeError('Portal access refused (HTTP %s); report retained. '\r\n                       'A working portal connection/session is required.' % error.code) from None\r\nRuntimeError: Portal access refused (HTTP 401); report retained. A working portal connection/session is required.\r\n",
+      "success": true,
       "files": [
         "data/timely-payment-latest.json"
       ]
     },
     "delayed_compensation": {
-      "success": false,
-      "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_delayed_compensation.py']' returned non-zero exit status 1.",
-      "errorTail": "\nCOMMAND ['scripts_local/update_delayed_compensation.py']\nTraceback (most recent call last):\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\update_delayed_compensation.py\", line 62, in <module>\r\n    if __name__=='__main__':main()\r\n                            ~~~~^^\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\update_delayed_compensation.py\", line 57, in main\r\n    source=open_url(request,timeout=90).read().decode('utf-8-sig')\r\n           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\vbgram_access.py\", line 71, in open_url\r\n    raise RuntimeError('Portal access refused (HTTP %s); report retained. '\r\n                       'A working portal connection/session is required.' % error.code) from None\r\nRuntimeError: Portal access refused (HTTP 401); report retained. A working portal connection/session is required.\r\n",
+      "success": true,
       "files": [
         "data/delayed-compensation-latest.json"
       ]
     },
     "block_statistics": {
-      "success": false,
-      "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_satna_block_statistics.py']' returned non-zero exit status 1.",
-      "errorTail": "\nCOMMAND ['scripts_local/update_satna_block_statistics.py']\nFetching official At-a-Glance: AMARPATAN\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\update_satna_block_statistics.py\", line 115, in <module>\r\n    if __name__ == \"__main__\": main()\r\n                               ~~~~^^\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\update_satna_block_statistics.py\", line 103, in main\r\n    row, official_date = fetch_block(name, code)\r\n                         ~~~~~~~~~~~^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\update_satna_block_statistics.py\", line 71, in fetch_block\r\n    source = request()\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\update_satna_block_statistics.py\", line 64, in request\r\n    return opener.open(req, timeout=90).read().decode(\"utf-8\", \"ignore\")\r\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\vbgram_access.py\", line 44, in open\r\n    return self._opener.open(request, *args, **kwargs)\r\n           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 493, in open\r\n    response = meth(req, response)\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 602, in http_response\r\n    response = self.parent.error(\r\n        'http', request, response, code, msg, hdrs)\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 531, in error\r\n    return self._call_chain(*args)\r\n           ~~~~~~~~~~~~~~~~^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 464, in _call_chain\r\n    result = func(*args)\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 611, in http_error_default\r\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\r\nurllib.error.HTTPError: HTTP Error 401: Unauthorized\r\n",
+      "success": true,
       "files": [
         "vbg-block-stats.js"
       ]
     },
     "statistics_ekyc_material": {
-      "success": false,
-      "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_statistics_ekyc_material.py']' returned non-zero exit status 1.",
-      "errorTail": "\nCOMMAND ['scripts_local/update_statistics_ekyc_material.py']\nTraceback (most recent call last):\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\update_statistics_ekyc_material.py\", line 233, in <module>\r\n    main()\r\n    ~~~~^^\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\update_statistics_ekyc_material.py\", line 196, in main\r\n    ekyc, material = ekyc.result(), material.result()\r\n                     ~~~~~~~~~~~^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\concurrent\\futures\\_base.py\", line 454, in result\r\n    return self.__get_result()\r\n           ~~~~~~~~~~~~~~~~~^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\concurrent\\futures\\_base.py\", line 396, in __get_result\r\n    raise self._exception\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\concurrent\\futures\\thread.py\", line 86, in run\r\n    result = ctx.run(self.task)\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\concurrent\\futures\\thread.py\", line 73, in run\r\n    return fn(*args, **kwargs)\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\update_statistics_ekyc_material.py\", line 190, in read\r\n    return parse(file.read_text(encoding=\"utf-8-sig\") if file else request(), kind)\r\n                                                                   ~~~~~~~^^\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\update_statistics_ekyc_material.py\", line 24, in fetch_active_ekyc\r\n    source, url = open_text(opener, EKYC_SOURCE, timeout=45)\r\n                  ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\update_mis_612_work_details.py\", line 62, in open_text\r\n    with opener.open(req,timeout=timeout) as r:return r.read().decode('utf-8','ignore'),r.geturl()\r\n         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\vbgram_access.py\", line 44, in open\r\n    return self._opener.open(request, *args, **kwargs)\r\n           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 493, in open\r\n    response = meth(req, response)\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 602, in http_response\r\n    response = self.parent.error(\r\n        'http', request, response, code, msg, hdrs)\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 531, in error\r\n    return self._call_chain(*args)\r\n           ~~~~~~~~~~~~~~~~^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 464, in _call_chain\r\n    result = func(*args)\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 611, in http_error_default\r\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\r\nurllib.error.HTTPError: HTTP Error 401: Unauthorized\r\n",
+      "success": true,
       "files": [
         "data/statistics-ekyc-material-latest.json"
       ]
     },
     "mis_612": {
-      "success": false,
-      "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_mis_612_work_details.py']' returned non-zero exit status 1.",
-      "errorTail": "\nCOMMAND ['scripts_local/update_mis_612_work_details.py']\nERROR: MIS 6.12 live update failed; existing dashboard data preserved. HTTP Error 401: Unauthorized\r\n",
+      "success": true,
       "files": [
         "data/Ongoing_Works_dynamic_work_details_latest.csv",
         "data/mis-6.12-status.json",
@@ -162,8 +142,8 @@
     },
     "yuktdhara_mr_labour_history": {
       "success": false,
-      "message": "Current source date 08-12-2026 required; e-Muster=05-12-2026, workers=05-12-2026",
-      "errorTail": "\nCOMMAND ['scripts_local/update_yuktdhara_mr_labour_history.py']\nRecorded 2026-12-08: R33.1 ongoing 358; R6.12 FY2026-27 /YD/ ongoing 391; with issued MR 215\r\n",
+      "message": "Current source date 09-12-2026 required; e-Muster=05-12-2026, workers=05-12-2026",
+      "errorTail": "\nCOMMAND ['scripts_local/update_yuktdhara_mr_labour_history.py']\nRecorded 2026-12-09: R33.1 ongoing 391; R6.12 FY2026-27 /YD/ ongoing 409; with issued MR 215\r\n",
       "files": [
         "data/yuktdhara-mr-labour-history.json"
       ]
@@ -171,7 +151,7 @@
     "pmayg_physical": {
       "success": false,
       "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_pmayg_physical.py']' returned non-zero exit status 1.",
-      "errorTail": "\nCOMMAND ['scripts_local/update_pmayg_physical.py']\nFAILED R-7.1; previous verified snapshot retained: HTTP Error 401: Unauthorized\r\n",
+      "errorTail": "\nCOMMAND ['scripts_local/update_pmayg_physical.py']\nFetching VBGRAMG ALL 06 Constr of PMAY-G House for Individuals\r\nWaiting for official portal response: 14 sec (attempt 1/3)\r\nWaiting for official portal response: 30 sec (attempt 1/3)\r\nReceived 2539 works\r\nFetching VBGRAMG ALL 06 IAY Houses\r\nReceived 2 works\r\nFetching MGNREGA 2024-2025 ALL Constr of PMAY-G House for Individuals\r\nFetching MGNREGA 2026-2027 ALL Constr of PMAY-G House for Individuals\r\nFetching MGNREGA 2025-2026 ALL Constr of PMAY-G House for Individuals\r\nWaiting for official portal response: 15 sec (attempt 1/3)\r\nWaiting for official portal response: 14 sec (attempt 1/3)\r\nWaiting for official portal response: 15 sec (attempt 1/3)\r\nReceived 799 works\r\nFetching MGNREGA 2026-2027 ALL IAY Houses\r\nWaiting for official portal response: 30 sec (attempt 1/3)\r\nWaiting for official portal response: 30 sec (attempt 1/3)\r\nReceived 3 works\r\nFetching MGNREGA 2023-2024 ALL Constr of PMAY-G House for Individuals\r\nWaiting for official portal response: 45 sec (attempt 1/3)\r\nWaiting for official portal response: 45 sec (attempt 1/3)\r\nWaiting for official portal response: 14 sec (attempt 1/3)\r\nWaiting for official portal response: 60 sec (attempt 1/3)\r\nWaiting for official portal response: 60 sec (attempt 1/3)\r\nReceived 2546 works\r\nFetching MGNREGA 2022-2023 ALL Constr of PMAY-G House for Individuals\r\nWaiting for official portal response: 75 sec (attempt 1/3)\r\nWaiting for official portal response: 75 sec (attempt 1/3)\r\nWaiting for official portal response: 15 sec (attempt 1/3)\r\nReceived 8509 works\r\nFetching MGNREGA 2021-2022 ALL Constr of PMAY-G House for Individuals\r\nTemporary portal failure; retry 1/2\r\nTemporary portal failure; retry 2/2\r\nFAILED R-7.1; previous verified snapshot retained: [WinError 10054] An existing connection was forcibly closed by the remote host\r\n",
       "files": [
         "data/pmayg-physical-latest.json"
       ]
@@ -179,7 +159,7 @@
     "pmayg": {
       "success": false,
       "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_pmayg.py']' returned non-zero exit status 1.",
-      "errorTail": "\nCOMMAND ['scripts_local/update_pmayg.py']\nFetching MGNREGA FY 2026-27 (all work-start years)\r\nFetching Ongoing / Constr of PMAY-G House for Individuals\r\nWaiting for official portal response: 15 sec (attempt 1/3)\r\nWaiting for official portal response: 30 sec (attempt 1/3)\r\nWaiting for official portal response: 45 sec (attempt 1/3)\r\nWaiting for official portal response: 60 sec (attempt 1/3)\r\nTemporary portal failure; retry 1/2\r\nRows: 0\r\nFetching Ongoing / IAY Houses\r\nRows: 0\r\nFetching Approved / Constr of PMAY-G House for Individuals\r\nRows: 0\r\nFetching Approved / IAY Houses\r\nRows: 0\r\nFetching VBGRAMG FY 2026-27 (all work-start years)\r\nFAILED PMAY-G; previous snapshot retained: HTTP Error 401: Unauthorized\r\n",
+      "errorTail": "\nCOMMAND ['scripts_local/update_pmayg.py']\nFetching MGNREGA FY 2026-27 (all work-start years)\r\nTemporary portal failure; retry 1/2\r\nTemporary portal failure; retry 2/2\r\nFAILED PMAY-G; previous snapshot retained: <urlopen error [Errno 11001] getaddrinfo failed>\r\n",
       "files": [
         "data/pmayg-latest.json"
       ]
@@ -187,7 +167,7 @@
     "above75": {
       "success": false,
       "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_above75.py']' returned non-zero exit status 1.",
-      "errorTail": "\nCOMMAND ['scripts_local/update_above75.py']\nFAILED: Official R6.13 summary incomplete: found 0/8 Satna Janpads\r\n",
+      "errorTail": "\nCOMMAND ['scripts_local/update_above75.py']\nTemporary portal/DNS failure; waiting 5 sec before retry 2/6\r\nTemporary portal/DNS failure; waiting 15 sec before retry 3/6\r\nFAILED: Official R6.13 summary incomplete: found 0/8 Satna Janpads\r\n",
       "files": [
         "data/above75-latest.json"
       ]
@@ -219,17 +199,15 @@
       ]
     },
     "r617_secure_bhuvan": {
-      "success": false,
-      "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_r617_secure_bhuvan.py']' returned non-zero exit status 1.",
-      "errorTail": "\nCOMMAND ['scripts_local/update_r617_secure_bhuvan.py']\nTraceback (most recent call last):\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\update_r617_secure_bhuvan.py\", line 153, in <module>\r\n    fetch()\r\n    ~~~~~^^\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\update_r617_secure_bhuvan.py\", line 109, in fetch\r\n    doc = read(URL)\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\update_r617_secure_bhuvan.py\", line 32, in read\r\n    with session_opener().open(request, timeout=40) as response:\r\n         ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\vbgram_access.py\", line 44, in open\r\n    return self._opener.open(request, *args, **kwargs)\r\n           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 493, in open\r\n    response = meth(req, response)\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 602, in http_response\r\n    response = self.parent.error(\r\n        'http', request, response, code, msg, hdrs)\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 531, in error\r\n    return self._call_chain(*args)\r\n           ~~~~~~~~~~~~~~~~^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 464, in _call_chain\r\n    result = func(*args)\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 611, in http_error_default\r\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\r\nurllib.error.HTTPError: HTTP Error 401: Unauthorized\r\n",
+      "success": true,
       "files": [
         "data/r617-secure-bhuvan.json"
       ]
     },
     "as_geotag_before": {
       "success": false,
-      "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_as_geotag_before.py']' returned non-zero exit status 1.",
-      "errorTail": "\nCOMMAND ['scripts_local/update_as_geotag_before.py']\nSearch AMARPATAN\r\nPortal login/session required. Log in in the opened browser, then return here.\r\nPortal login complete hone par Enter dabayein...FAILED AS-before-Geotag fetch; previous data retained: Page.goto: Target page, context or browser has been closed\r\n",
+      "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_as_geotag_before.py']' timed out after 900 seconds",
+      "errorTail": "\nCOMMAND ['scripts_local/update_as_geotag_before.py']\nSearch AMARPATAN\r\n  official rows: 542\r\n  checked YD candidates: 20\r\n  checked YD candidates: 40\r\n  checked YD candidates: 60\r\n  checked YD candidates: 80\r\n  checked YD candidates: 100\r\nSearch MAIHAR\r\n  official rows: 954\r\n  checked YD candidates: 120\r\n  checked YD candidates: 140\r\n  checked YD candidates: 160\r\n  checked YD candidates: 180\r\n  checked YD candidates: 200\r\n  checked YD candidates: 220\r\n  checked YD candidates: 240\r\n  checked YD candidates: 260\r\n  checked YD candidates: 280\r\n  checked YD candidates: 300\r\n  checked YD candidates: 320\r\n  checked YD candidates: 340\r\n  checked YD candidates: 360\r\n  checked YD candidates: 380\r\n  checked YD candidates: 400\r\n  checked YD candidates: 420\r\nSearch MAJHGAWAN\r\n  official rows: 0\r\nSearch NAGOD\r\n  official rows: 1373\r\n  checked YD candidates: 440\r\n  checked YD candidates: 460\r\n  checked YD candidates: 480\r\n  checked YD candidates: 500\r\n  checked YD candidates: 520\r\n  checked YD candidates: 540\r\nSearch RAMNAGAR\r\n  official rows: 742\r\n  checked YD candidates: 560\r\n  checked YD candidates: 580\r\n  checked YD candidates: 600\r\n  checked YD candidates: 620\r\n",
       "files": [
         "data/as-geotag-before-latest.json",
         "data/yuktdhara-sanction-dates.json",
@@ -238,17 +216,13 @@
       ]
     },
     "ek_bagiya_payment": {
-      "success": false,
-      "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_ek_bagiya_payment.py']' returned non-zero exit status 1.",
-      "errorTail": "\nCOMMAND ['scripts_local/update_ek_bagiya_payment.py']\nTraceback (most recent call last):\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\update_ek_bagiya_payment.py\", line 136, in <module>\r\n    if __name__=='__main__':main()\r\n                            ~~~~^^\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\update_ek_bagiya_payment.py\", line 119, in main\r\n    vbg,vd=fetch(urls['VBGRAMG'],fy='ALL');print('VBGRAMG source fetched (all work-start FYs)',flush=True)\r\n           ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\update_ek_bagiya_payment.py\", line 34, in fetch\r\n    try:return fetch_once(url,block,fy)\r\n               ~~~~~~~~~~^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\update_ek_bagiya_payment.py\", line 16, in fetch_once\r\n    source,base=mis.open_text(opener,url,timeout=90)\r\n                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\update_mis_612_work_details.py\", line 62, in open_text\r\n    with opener.open(req,timeout=timeout) as r:return r.read().decode('utf-8','ignore'),r.geturl()\r\n         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts_local\\vbgram_access.py\", line 44, in open\r\n    return self._opener.open(request, *args, **kwargs)\r\n           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 493, in open\r\n    response = meth(req, response)\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 602, in http_response\r\n    response = self.parent.error(\r\n        'http', request, response, code, msg, hdrs)\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 531, in error\r\n    return self._call_chain(*args)\r\n           ~~~~~~~~~~~~~~~~^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 464, in _call_chain\r\n    result = func(*args)\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 611, in http_error_default\r\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\r\nurllib.error.HTTPError: HTTP Error 401: Unauthorized\r\n",
+      "success": true,
       "files": [
         "data/ek-bagiya-payment-latest.json"
       ]
     },
     "rejected_wage": {
-      "success": false,
-      "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts/update_rejected_wage.py']' returned non-zero exit status 1.",
-      "errorTail": "\nCOMMAND ['scripts/update_rejected_wage.py']\nVBGRAMG FY 2026-27: HTTP 401\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts\\update_rejected_wage.py\", line 171, in <module>\r\n    if __name__ == '__main__': asyncio.run(main())\r\n                               ~~~~~~~~~~~^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\runners.py\", line 205, in run\r\n    return runner.run(main)\r\n           ~~~~~~~~~~^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\runners.py\", line 128, in run\r\n    return self._loop.run_until_complete(task)\r\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\base_events.py\", line 720, in run_until_complete\r\n    return future.result()\r\n           ~~~~~~~~~~~~~^^\r\n  File \"C:\\Users\\welcome\\SRDM_V102_bqmzmmk2\\clean-origin-main\\scripts\\update_rejected_wage.py\", line 150, in main\r\n    raise RuntimeError(f'{scheme} {fy} unavailable; previous published data retained')\r\nRuntimeError: VBGRAMG 2026-27 unavailable; previous published data retained\r\n",
+      "success": true,
       "files": [
         "data/rejected-wage-latest.json"
       ]

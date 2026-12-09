@@ -67,7 +67,7 @@ function row(d,b,e,r,cls='',withSector=false){
  const colorStyle=palette?' style="--janpad-fill:'+palette[0]+';--janpad-accent:'+palette[1]+'"':'';
  const values=[r.received,r.created,sub(r.received,r.created),r.ts,sub(r.created,r.ts),r.as,sub(r.ts,r.as),r.non,r.conv,r.geo,r.geoPending,r.afterGeoMin,r.ongoing];
  const names=[d,b,...(withSector?[e]:[])];
- return '<tr class="'+cls+'"'+colorStyle+'>'+names.map(v=>'<td>'+esc(v)+'</td>').join('')+values.map((v,i)=>'<td'+(remainingColumns.has(i)&&v!=null?' class="remaining" style="--metric-color:'+metricColors[i]+'"':'')+'>'+(i===11?range(v,r.afterGeoMax):fmt(v))+(i===8&&r.pending?'<br><small>पुष्टि बाकी '+fmt(r.pending)+'</small>':'')+'</td>').join('')+'</tr>';
+ return '<tr class="'+cls+'"'+colorStyle+'>'+names.map(v=>'<td>'+esc(v)+'</td>').join('')+values.map((v,i)=>'<td'+(remainingColumns.has(i)&&v!=null?' class="remaining" style="--metric-color:'+metricColors[i]+'"':'')+'>'+(i===5&&v==null&&r.verifiedAs?'≥ '+fmt(r.verifiedAs):i===11?range(v,r.afterGeoMax):fmt(v))+(i===8&&r.pending?'<br><small>पुष्टि बाकी '+fmt(r.pending)+'</small>':'')+'</td>').join('')+'</tr>';
 }
 function table(body,sector){
  const widths=sector?[5,9,12]:[6,9];
@@ -151,14 +151,16 @@ async function start(){
  };
  const optional=path=>read(path,'json').catch(()=>null);
  const r617=optional('data/r617-secure-bhuvan.json').then(data=>{renderR617(data);return data;});
- const [master,S,A]=await Promise.all([
+ const [master,S,A,R]=await Promise.all([
   read('data/r37-secure-register.json','json'),read('data/secure-ts-yuktadhara-fy2026-27.json','json'),
-  optional('data/secure-as-yuktdhara.json')
+  optional('data/secure-as-yuktdhara.json'),optional('data/yuktdhara-ts-as-reconciled.json')
  ]);
  if(!Y?.gpProgress||!M?.mapping)throw Error('युक्तधारा की स्रोत फ़ाइल उपलब्ध नहीं है।');
  const normalizeCode=code=>String(code).trim().toUpperCase();
- const tsCodes=new Set(S.works.map(w=>normalizeCode(w.workCode)));
- const completeAS=A?.fy===S.fy&&A.startDate===S.startDate&&A.gpCount===master.gps.length&&A.snapshotAt?.slice(0,10)===S.snapshotAt?.slice(0,10)&&A.works.every(w=>tsCodes.has(normalizeCode(w.workCode)));
+ const effectiveTS=R?.startDate===S.startDate&&Array.isArray(R.tsWorks)?R.tsWorks:S.works;
+ const effectiveAS=R?.startDate===S.startDate&&Array.isArray(R.asWorks)?R.asWorks:(A?.works||[]);
+ const tsCodes=new Set(effectiveTS.map(w=>normalizeCode(w.workCode)));
+ const completeAS=(R?.startDate===S.startDate&&Array.isArray(R.asWorks))||(A?.fy===S.fy&&A.startDate===S.startDate&&A.gpCount===master.gps.length&&A.snapshotAt?.slice(0,10)===S.snapshotAt?.slice(0,10)&&A.works.every(w=>tsCodes.has(normalizeCode(w.workCode))));
  let B=null;
  const sourceFlags=window.R612_YD_CONVERGENCE?.flags;
  const F=sourceFlags?new Map(Object.entries(sourceFlags)):null;
@@ -188,22 +190,9 @@ async function start(){
   }
   return result;
  };
- const tsByGP=byGP(S.works);
- const fallbackRows=(fallbackAS?.rows||[]).filter(w=>w.asStatus==='Available'&&w.asSanctionDate>=S.startDate);
- const asByGP=byGP(completeAS?A.works:[]);
- const fallbackCount=(rows)=>{
-  const result=new Map();
-  for(const w of rows){
-   const code=normalizeCode(w.workCode);
-   if(!code.includes('/YD/'))continue;
-   const gp=code.split('/')[0],k=block(w.block)+'|'+gp;
-   result.set(k,(result.get(k)||0)+1);
-  }
-  return result;
- };
- const fallbackAsByBlockGP=fallbackCount(fallbackRows);
- const fallbackGeoByBlockGP=fallbackCount(fallbackRows.filter(w=>w.beforePhotoStatus==='Available'));
- const exactAS=completeAS||Array.isArray(fallbackAS?.rows);
+ const tsByGP=byGP(effectiveTS);
+ const asByGP=byGP(completeAS?effectiveAS:[]);
+ const verifiedAsByGP=byGP((fallbackAS?.rows||[]).filter(w=>w.asStatus==='Available'&&w.asSanctionDate>=S.startDate));
  const mapping=new Map(M.mapping.map(r=>[gpKey(r.janpad,r.gp),r.engineer]));
  const yd=new Map(Object.entries(Y.gpProgress).flatMap(([b,rs])=>rs.map(r=>[gpKey(b,r.gp),r])));
  const kansaKey=gpKey('MAIHAR','KANSA');
@@ -211,7 +200,7 @@ async function start(){
  const kansaCodes=ongoingIds(kansa);
  const kansaCorrection=kansa?.ongoing===1&&kansaCodes.size===2&&[...kansaCodes].every(code=>F?.get(code))?1:0;
  if(kansaCorrection)yd.set(kansaKey,{...kansa,ongoing:2});
- const asCodes=new Set((completeAS?A.works:fallbackRows).map(w=>normalizeCode(w.workCode)));
+ const asCodes=new Set((completeAS?effectiveAS:[]).map(w=>normalizeCode(w.workCode)));
  const received=new Set((B?.gps||[]).flatMap(g=>Object.keys(g.receivedBhuvanWorks||{})).map(normalizeCode));
  const taggedByGP=new Map();
  for(const code of received){
@@ -220,14 +209,9 @@ async function start(){
   if(!taggedByGP.has(gp))taggedByGP.set(gp,[]);
   taggedByGP.get(gp).push(code);
  }
- function geotag(janpad,gp,progress){
-  let codes=[];
-  if(B&&completeAS)codes=taggedByGP.get(gp)||[];
-  else if(exactAS){
-   const count=fallbackGeoByBlockGP.get(block(janpad)+'|'+gp)||0;
-   codes=fallbackRows.filter(w=>block(w.block)===block(janpad)&&String(w.workCode).trim().toUpperCase().startsWith(gp+'/')&&w.beforePhotoStatus==='Available').map(w=>normalizeCode(w.workCode));
-   if(codes.length!==count)return {};
-  }else return {};
+ function geotag(gp,progress){
+  if(!B||!completeAS)return {};
+  const codes=taggedByGP.get(gp)||[];
   const as=asByGP.get(gp)||0;
   const ids=ongoingIds(progress),ongoing=progress?.ongoing;
   const matched=codes.filter(code=>ids.has(code)).length;
@@ -238,10 +222,21 @@ async function start(){
  if(B&&completeAS){
   const matched=[...taggedByGP.values()].reduce((sum,codes)=>sum+codes.length,0);
   const officialBhuvanTotal=B.officialDate==='19/11/2026'?177:B.totals.receivedBhuvan;
-  document.querySelector('#ongoingGeoBasis').textContent='R6.17 / R6.22 ('+B.officialDate+'): कुल TS '+fmt(S.works.length)+' और BHUVAN में प्राप्त '+fmt(officialBhuvanTotal)+'।'+(kansaCorrection?' कांसा में R6.12 से दोनों प्रगतिरत कोड सत्यापित हैं।':'');
+  document.querySelector('#ongoingGeoBasis').textContent='R6.17 / R6.22 ('+B.officialDate+'): reconciled कुल TS '+fmt(effectiveTS.length)+' और BHUVAN में प्राप्त '+fmt(officialBhuvanTotal)+'।'+(kansaCorrection?' कांसा में R6.12 से दोनों प्रगतिरत कोड सत्यापित हैं।':'');
  }
  const official=new Map(Y.blocks.map(r=>[block(r.block),block(r.block)==='MAIHAR'&&kansaCorrection?{...r,ongoing:r.ongoing+kansaCorrection}:r]));
  const blockNames={'1712001':'MAJHGAWAN','1712002':'SOHAWAL','1712003':'NAGOD','1712004':'UNCHAHARA','1712005':'RAMPUR BAGHELAN','1712006':'AMARPATAN','1712007':'RAMNAGAR','1712008':'MAIHAR'};
+ // Janpad TS/AS totals must come directly from the official 7-digit block-code
+ // prefix. A work code continues with the GP digits (for example 1712003xxxx),
+ // so looking for "1712003/" incorrectly makes Nagod AS zero.
+ const blockCodeByName=new Map(Object.entries(blockNames).map(([code,name])=>[name,code]));
+ const officialTsByBlock=new Map(Object.entries(R?.tsByBlock||{}).map(([code,n])=>[blockNames[code],Number(n)]).filter(x=>x[0]));
+ if(!officialTsByBlock.size)for(const r of (S.blocks||[]))officialTsByBlock.set(block(r.janpad||r.block),Number(r.ydTsCount??r.tsCount??0));
+ const officialAsByBlock=new Map();
+ if(completeAS)for(const code of new Set(effectiveAS.map(w=>normalizeCode(w.workCode)))){
+  const bc=code.slice(0,7),name=blockNames[bc];
+  if(name&&code.includes('/YD/'))officialAsByBlock.set(name,(officialAsByBlock.get(name)||0)+1);
+ }
  const blocks=new Map(Object.values(blockNames).map(b=>[b,[]]));
  const reconciled=new Set();
  for(const [name,rows] of Object.entries(Y.gpProgress)){
@@ -253,8 +248,7 @@ async function start(){
  for(const g of master.gps){
   const b=blockNames[g.code.slice(0,7)],k=gpKey(b,g.gp),r=yd.get(k)||(reconciled.has(block(b))?noActivity:null);
   if(r)matched.add(k);
-  const exactAs=completeAS?(asByGP.get(g.code)||0):(fallbackAsByBlockGP.get(block(b)+'|'+g.code)||0);
-  blocks.get(b).push({engineer:mapping.get(k)||'मैपिंग की पुष्टि बाकी',...geotag(b,g.code,r),received:r?.worksReceived,created:r?.worksCreated,ts:tsByGP.get(g.code)||0,as:exactAS?exactAs:null,ongoing:r?.ongoing??null,...convergence(r)});
+  blocks.get(b).push({engineer:mapping.get(k)||'मैपिंग की पुष्टि बाकी',...geotag(g.code,r),received:r?.worksReceived,created:r?.worksCreated,ts:tsByGP.get(g.code)||0,as:completeAS?(asByGP.get(g.code)||0):null,verifiedAs:verifiedAsByGP.get(g.code)||0,ongoing:r?.ongoing??null,...convergence(r)});
  }
  // Preserve unmatched official GP activity in the Janpad total.
  for(const [b,rr] of Object.entries(Y.gpProgress)){
@@ -271,10 +265,16 @@ async function start(){
   const r=totals(rs),o=official.get(block(b));
   const bhuvanBlock=B?.blocks?.find(x=>block(x.janpad)===block(b));
   const officialGeo=B?.officialDate==='19/11/2026'?officialBhuvan1911[block(b)]:bhuvanBlock?.receivedBhuvan;
-  const totalAs=exactAS?rs.reduce((n,x)=>n+(x.as||0),0):null;
-  const exactGeo=!completeAS&&exactAS?r.geo:officialGeo;
-  summary.set(b,{...r,ts:rs.reduce((n,x)=>n+(x.ts||0),0),as:totalAs,received:o.worksReceived,created:o.worksCreated,ongoing:o.ongoing,...(Number.isInteger(exactGeo)?{geo:exactGeo,geoPending:Math.max(0,totalAs-exactGeo)}:{})});
+  const totalTs=officialTsByBlock.has(b)?officialTsByBlock.get(b):rs.reduce((n,x)=>n+(x.ts||0),0);
+  const totalAs=completeAS?(officialAsByBlock.get(b)||0):null;
+  summary.set(b,{...r,ts:totalTs,as:totalAs,verifiedAs:rs.reduce((n,x)=>n+(x.verifiedAs||0),0),received:o.worksReceived,created:o.worksCreated,ongoing:o.ongoing,...(Number.isInteger(officialGeo)?{geo:officialGeo,geoPending:Math.max(0,totalAs-officialGeo)}:{})});
  }
+ const chainAlerts=[];
+ for(const [b,r] of summary){
+  if([r.created,r.ts,r.as,r.ongoing].every(Number.isInteger)&&!(r.created>=r.ts&&r.ts>=r.as&&r.as>=r.ongoing))chainAlerts.push(b+' में Created ≥ TS ≥ AS ≥ Ongoing क्रम का मिलान नहीं हुआ');
+ }
+ const nagodChain=summary.get('NAGOD');
+ if(nagodChain)document.querySelector('#ongoingGeoBasis').textContent='Nagod official reconciliation: प्राप्त '+fmt(nagodChain.received)+' → VB-G RAM G Work Created '+fmt(nagodChain.created)+' → TS '+fmt(nagodChain.ts)+' → AS '+fmt(nagodChain.as)+' → Ongoing '+fmt(nagodChain.ongoing)+'। Created संख्या Yuktdhara Column 5 से तथा TS/AS SECURE + R6.12 work-code union से है।'+(chainAlerts.length?' ALERT: '+chainAlerts.join(' | '):'');
  const aggregate=rows=>{
   const result=totals(rows);
   if(Number.isInteger(result.as)&&Number.isInteger(result.geo))result.geoPending=Math.max(0,result.as-result.geo);
@@ -302,7 +302,7 @@ async function start(){
   document.querySelector('#sectorTable').innerHTML=table(rows,true);
  }
  select.onchange=render;render();
- document.querySelector('#status').textContent='R33.1: '+Y.officialDate+' · SECURE /YD/ TS (01-10-2026 से): '+new Date(S.snapshotAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})+' · AS/Before Geo Tag: '+(completeAS?new Date(A.snapshotAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'}):exactAS?new Date(fallbackAS.fetchedAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'}):'डेटा उपलब्ध नहीं')+' · अभिसरण: '+(F?'R6.12 MIS में Is Secure YES = बिना अभिसरण, NO = अभिसरण।':'R6.12 का मिलान अभी उपलब्ध नहीं।');
+ document.querySelector('#status').textContent='R33.1: '+Y.officialDate+' · TS/AS: SECURE register + R6.12 work-code reconciliation (01-10-2026 से)'+(R?.generatedAt?' · '+new Date(R.generatedAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'}):'')+' · अभिसरण: '+(F?'R6.12 MIS में Is Secure YES = बिना अभिसरण, NO = अभिसरण।':'R6.12 का मिलान अभी उपलब्ध नहीं।');
  }
  draw();
  const [asEvidence,bhuvan]=await Promise.all([
