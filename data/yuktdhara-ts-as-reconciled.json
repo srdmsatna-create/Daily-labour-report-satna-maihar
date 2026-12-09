@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "method": "work-code union: SECURE register + R6.12 official sanction dates",
   "startDate": "2026-10-01",
-  "generatedAt": "2026-12-09T16:11:05.131142+00:00",
+  "generatedAt": "2026-12-09T18:04:38.255352+00:00",
   "tsWorks": [
     {
       "district": "Satna",
@@ -4726,6 +4726,18 @@
       "blockCode": "1712005",
       "panchayat": "KHATKHARI",
       "panchayatCode": "1712005072",
+      "workCode": "1712005072/IF/VB/YD/22012035673046",
+      "workName": "CATTLE SHED NIRMAN KARY ANTIMA SINGH SANKALP SHG JAMUNIYA GP KHATKHRI",
+      "tsNo": "79426",
+      "tsDate": "2026-12-09",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Rampur baghelan",
+      "blockCode": "1712005",
+      "panchayat": "KHATKHARI",
+      "panchayatCode": "1712005072",
       "workCode": "1712005072/IF/VB/YD/22012035673047",
       "workName": "CATTLE SHED NIRMAN KARY MAMTA SINGH JAI HANUMAN SHG JAMUNIYA GP KHATKHRI",
       "tsNo": "65451",
@@ -4742,6 +4754,30 @@
       "workName": "CATTLE SHED NIRMAN KARY SADHNA SINGH MAA SHARDA SHG JAMUNIYA 159 GP KHATKHRI",
       "tsNo": "65452",
       "tsDate": "2026-11-30",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Rampur baghelan",
+      "blockCode": "1712005",
+      "panchayat": "KHATKHARI",
+      "panchayatCode": "1712005072",
+      "workCode": "1712005072/IF/VB/YD/22012035673051",
+      "workName": "CATTLE SHED NIRMAN PUSHPA SINGH KAJAL SHG JAMUNIYA GP KHATKHRI",
+      "tsNo": "79427",
+      "tsDate": "2026-12-09",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Rampur baghelan",
+      "blockCode": "1712005",
+      "panchayat": "KHATKHARI",
+      "panchayatCode": "1712005072",
+      "workCode": "1712005072/IF/VB/YD/22012035673052",
+      "workName": "CATTLE SHED NIRMAN KARY REKHA PANDEY SARSWATI SHG GP KHATKHRI",
+      "tsNo": "79428",
+      "tsDate": "2026-12-09",
       "source": "SECURE TS"
     },
     {
@@ -8890,6 +8926,18 @@
       "blockCode": "1712008",
       "panchayat": "KARAUDIUPADYAYA",
       "panchayatCode": "1712008107",
+      "workCode": "1712008107/WC/VB/YD/22012035341680",
+      "workName": "SOAKPIT BARETHIMATA KARODI DUBEY",
+      "tsNo": "79256",
+      "tsDate": "2026-12-09",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Maihar",
+      "block": "Maihar",
+      "blockCode": "1712008",
+      "panchayat": "KARAUDIUPADYAYA",
+      "panchayatCode": "1712008107",
       "workCode": "1712008107/WC/VB/YD/22012035341945",
       "workName": "RTWH AAGANBADI  Karaudi  Upadhyay",
       "tsNo": "25241",
@@ -10960,6 +11008,11 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712005072/IF/VB/YD/22012035673046",
+      "asDate": "2026-12-09",
+      "source": "SECURE AS"
+    },
+    {
       "workCode": "1712005072/IF/VB/YD/22012035673047",
       "asDate": "2026-11-30",
       "source": "SECURE AS"
@@ -10967,6 +11020,16 @@
     {
       "workCode": "1712005072/IF/VB/YD/22012035673049",
       "asDate": "2026-11-30",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712005072/IF/VB/YD/22012035673051",
+      "asDate": "2026-12-09",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712005072/IF/VB/YD/22012035673052",
+      "asDate": "2026-12-09",
       "source": "SECURE AS"
     },
     {
@@ -11795,6 +11858,11 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712007061/WC/VB/YD/22012035348767",
+      "asDate": "2026-12-09",
+      "source": "SECURE AS"
+    },
+    {
       "workCode": "1712007061/WC/VB/YD/22012035348768",
       "asDate": "2026-12-03",
       "source": "SECURE AS"
@@ -11882,6 +11950,11 @@
     {
       "workCode": "1712008004/WC/VB/YD/22012035344190",
       "asDate": "2026-11-10",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712008004/WC/VB/YD/22012035344191",
+      "asDate": "2026-12-09",
       "source": "SECURE AS"
     },
     {
@@ -12140,6 +12213,16 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712008058/WC/VB/YD/22012035354900",
+      "asDate": "2026-12-09",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712008058/WC/VB/YD/22012035354903",
+      "asDate": "2026-12-09",
+      "source": "SECURE AS"
+    },
+    {
       "workCode": "1712008059/WC/VB/YD/22012035341608",
       "asDate": "2026-11-03",
       "source": "SECURE AS"
@@ -12350,6 +12433,26 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712008105/WC/VB/YD/22012035354882",
+      "asDate": "2026-12-09",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712008105/WC/VB/YD/22012035354887",
+      "asDate": "2026-12-09",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712008105/WC/VB/YD/22012035354889",
+      "asDate": "2026-12-09",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712008105/WC/VB/YD/22012035354890",
+      "asDate": "2026-12-09",
+      "source": "SECURE AS"
+    },
+    {
       "workCode": "1712008106/WC/VB/YD/22012035345188",
       "asDate": "2026-11-11",
       "source": "SECURE AS"
@@ -12365,6 +12468,16 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712008106/WC/VB/YD/22012035354904",
+      "asDate": "2026-12-09",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712008106/WC/VB/YD/22012035354906",
+      "asDate": "2026-12-09",
+      "source": "SECURE AS"
+    },
+    {
       "workCode": "1712008107/AV/VB/YD/22012034671247",
       "asDate": "2026-11-03",
       "source": "SECURE AS"
@@ -12377,6 +12490,11 @@
     {
       "workCode": "1712008107/WC/VB/YD/22012035341678",
       "asDate": "2026-11-10",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712008107/WC/VB/YD/22012035341680",
+      "asDate": "2026-12-09",
       "source": "SECURE AS"
     },
     {
@@ -12477,11 +12595,11 @@
   ],
   "tsByBlock": {
     "1712006": 100,
-    "1712008": 178,
+    "1712008": 179,
     "1712001": 114,
     "1712003": 32,
     "1712007": 64,
-    "1712005": 93,
+    "1712005": 96,
     "1712002": 109,
     "1712004": 77
   },
@@ -12490,9 +12608,9 @@
     "1712002": 98,
     "1712003": 26,
     "1712004": 67,
-    "1712005": 78,
+    "1712005": 81,
     "1712006": 100,
-    "1712007": 51,
-    "1712008": 130
+    "1712007": 52,
+    "1712008": 140
   }
 }
