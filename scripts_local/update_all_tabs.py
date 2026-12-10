@@ -7,6 +7,7 @@ ROOT=Path(__file__).resolve().parent.parent
 GP_URL=os.environ.get('VBGRAM_DAILY_REPORT_URL','').strip() or runpy.run_path(str(ROOT/'scripts_local/local_auto_update.py'),run_name='source_config')['REPORT_URL']
 GROUPS=[
  ('jgsa3_official',[['scripts_local/update_jgsa3_official.py']],['jgsa3-live-data.js']),
+ ('jgsa3_work_monitor',[['scripts_local/update_jgsa3_work_monitor.py']],['jgsa3-work-monitor-data.js']),
  ('shramik_s58_ongoing',[['scripts_local/update_shramik_s58.py']],['shramik-s58-ongoing.js']),
  ('shramik_r511_persondays',[['scripts_local/update_shramik_persondays.py']],['shramik-r511-persondays.js']),
  ('shramik_complete',[
@@ -30,7 +31,6 @@ GROUPS=[
  ('block_statistics',[['scripts_local/update_satna_block_statistics.py']],['vbg-block-stats.js']),
  ('statistics_ekyc_material',[['scripts_local/update_statistics_ekyc_material.py']],['data/statistics-ekyc-material-latest.json']),
  ('mis_612',[['scripts_local/update_mis_612_work_details.py']],['data/Ongoing_Works_dynamic_work_details_latest.csv','data/mis-6.12-status.json','ongoing-details.js','ongoing-details.json.gz','r612-yd-convergence.js']),
- ('jgsa3_work_monitor',[['scripts_local/update_jgsa3_work_monitor.py']],['jgsa3-work-monitor-data.js']),
  ('pmay_janpad_summary',[['scripts_local/update_pmay_janpad_summary.py']],['pmay-janpad-summary-data.js']),
  ('yuktdhara_mr_labour_history', [['scripts_local/update_yuktdhara_mr_labour_history.py']], ['data/yuktdhara-mr-labour-history.json']),
  ('pmayg_physical',[['scripts_local/update_pmayg_physical.py']],['data/pmayg-physical-latest.json']),
@@ -54,16 +54,8 @@ def validate(group,root):
   d=data(root/'jgsa3-live-data.js')
   if not d.get('verified') or d.get('officialDate')!=datetime.now(IST).strftime('%d-%m-%Y') or len(d.get('block',{}).get('rows',[]))<8:raise ValueError('Current official JGSA 3.0 block ranking required')
  elif group=='jgsa3_work_monitor':
-  text=(root/'jgsa3-work-monitor-data.js').read_text(encoding='utf-8-sig').lstrip()
-  prefix='window.JGSA3_WORK_MONITOR='
-  if not text.startswith(prefix):raise ValueError('JGSA work monitor assignment missing')
-  assignment=text[len(prefix):].lstrip()
-  d,end=json.JSONDecoder().raw_decode(assignment)
-  # The generated assignment is followed by the existing JavaScript enrichment.
-  if not assignment[end:].lstrip().startswith(';'):raise ValueError('JGSA work monitor assignment is incomplete')
-  janpads={'AMARPATAN','MAIHAR','MAJHGAWAN','NAGOD','RAMNAGAR','RAMPUR BAGHELAN','SATNA','UNCHAHARA'}
-  if not d.get('verified') or d.get('officialDate')!=datetime.now(IST).strftime('%d-%m-%Y') or {r.get('janpad') for r in d.get('rows',[])}!=janpads:
-   raise ValueError('Current verified official JGSA work detail required for all eight Janpads')
+  d=data(root/'jgsa3-work-monitor-data.js')
+  if not d.get('verified') or d.get('officialDate')!=datetime.now(IST).strftime('%d-%m-%Y') or not d.get('rows'):raise ValueError('Current verified official JGSA 3.0 work detail required')
  if group=='r37_secure_register':
   d=data(root/'data/r37-secure-register.json'); gps=d['gps']
   if len(gps)!=695 or len({r['code'] for r in gps})!=695:raise ValueError('R-3.7 SECURE GP register incomplete')

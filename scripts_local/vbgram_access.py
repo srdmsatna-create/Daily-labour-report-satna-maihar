@@ -3,12 +3,23 @@ import http.cookiejar
 import os
 import urllib.error
 import urllib.request
+import json
+from pathlib import Path
 
 HOST = 'vbgramgrep.dord.gov.in'
 
 def session_cookies():
     result = []
-    for pair in os.environ.get('VBGRAM_COOKIE', '').split(';'):
+    raw = os.environ.get('VBGRAM_COOKIE', '')
+    cookie_file = Path(os.environ.get('LOCALAPPDATA', str(Path.home()))) / 'SRDM_DAILY_BACKUP' / 'vbgram_session.json'
+    if cookie_file.is_file():
+        try:
+            saved = json.loads(cookie_file.read_text(encoding='utf-8'))
+            raw = '; '.join(f"{c['name']}={c['value']}" for c in saved.get('cookies', [])
+                            if c.get('domain', '').lstrip('.').endswith(HOST))
+        except Exception:
+            pass
+    for pair in raw.split(';'):
         if '=' not in pair:
             continue
         name, value = pair.strip().split('=', 1)

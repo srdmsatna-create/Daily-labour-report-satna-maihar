@@ -164,6 +164,8 @@ async function start(){
  let B=null;
  const sourceFlags=window.R612_YD_CONVERGENCE?.flags;
  const F=sourceFlags?new Map(Object.entries(sourceFlags)):null;
+ const sourceConvergenceFlags=window.R612_YD_CONVERGENCE?.convergenceFlags;
+ const CF=sourceConvergenceFlags?new Map(Object.entries(sourceConvergenceFlags)):null;
  let fallbackAS=null;
  const select=document.querySelector('#block');
  const defaultOption=select.options[0].outerHTML;
@@ -172,13 +174,12 @@ async function start(){
  }
  function convergence(progress){
   const ongoing=progress?.ongoing;
-  if(!F||!Number.isInteger(ongoing))return {non:null,conv:null,pending:null};
+  if(!F||!CF||!Number.isInteger(ongoing))return {non:null,conv:null,pending:null};
   const ids=ongoingIds(progress);
-  const values=[...ids].map(code=>F.get(code));
-  const extra=Math.max(0,ids.size-ongoing);
-  const non=Math.max(0,values.filter(flag=>flag==='YES').length-extra);
-  const conv=Math.max(0,ongoing-non);
-  return {non,conv,pending:0};
+  const non=[...ids].filter(code=>F.get(code)==='YES').length;
+  const conv=[...ids].filter(code=>CF.get(code)==='YES').length;
+  const pending=Math.max(0,ongoing-non-conv);
+  return {non,conv,pending};
  }
  function draw(){
  const byGP=works=>{
@@ -271,10 +272,11 @@ async function start(){
  }
  const chainAlerts=[];
  for(const [b,r] of summary){
-  if([r.created,r.ts,r.as,r.ongoing].every(Number.isInteger)&&!(r.created>=r.ts&&r.ts>=r.as&&r.as>=r.ongoing))chainAlerts.push(b+' में Created ≥ TS ≥ AS ≥ Ongoing क्रम का मिलान नहीं हुआ');
+  if([r.created,r.ts,r.as].every(Number.isInteger)&&!(r.created>=r.ts&&r.ts>=r.as))chainAlerts.push(b+' में Created ≥ TS ≥ AS क्रम का मिलान नहीं हुआ');
+  if(Number.isInteger(r.created)&&Number.isInteger(r.ongoing)&&r.ongoing>r.created)chainAlerts.push(b+' में Ongoing, Created से अधिक है');
  }
  const nagodChain=summary.get('NAGOD');
- if(nagodChain)document.querySelector('#ongoingGeoBasis').textContent='Nagod official reconciliation: प्राप्त '+fmt(nagodChain.received)+' → VB-G RAM G Work Created '+fmt(nagodChain.created)+' → TS '+fmt(nagodChain.ts)+' → AS '+fmt(nagodChain.as)+' → Ongoing '+fmt(nagodChain.ongoing)+'। Created संख्या Yuktdhara Column 5 से तथा TS/AS SECURE + R6.12 work-code union से है।'+(chainAlerts.length?' ALERT: '+chainAlerts.join(' | '):'');
+ if(nagodChain)document.querySelector('#ongoingGeoBasis').textContent='Nagod official reconciliation: प्राप्त '+fmt(nagodChain.received)+' → VB-G RAM G Work Created '+fmt(nagodChain.created)+' → TS '+fmt(nagodChain.ts)+' → AS '+fmt(nagodChain.as)+'। Ongoing अलग status stream: '+fmt(nagodChain.ongoing)+' (Non-GAW '+fmt(nagodChain.non)+', GAW '+fmt(nagodChain.conv)+', पुष्टि बाकी '+fmt(nagodChain.pending)+')।'+(chainAlerts.length?' ALERT: '+chainAlerts.join(' | '):'');
  const aggregate=rows=>{
   const result=totals(rows);
   if(Number.isInteger(result.as)&&Number.isInteger(result.geo))result.geoPending=Math.max(0,result.as-result.geo);
@@ -302,7 +304,7 @@ async function start(){
   document.querySelector('#sectorTable').innerHTML=table(rows,true);
  }
  select.onchange=render;render();
- document.querySelector('#status').textContent='R33.1: '+Y.officialDate+' · TS/AS: SECURE register + R6.12 work-code reconciliation (01-10-2026 से)'+(R?.generatedAt?' · '+new Date(R.generatedAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'}):'')+' · अभिसरण: '+(F?'R6.12 MIS में Is Secure YES = बिना अभिसरण, NO = अभिसरण।':'R6.12 का मिलान अभी उपलब्ध नहीं।');
+ document.querySelector('#status').textContent='R33.1: '+Y.officialDate+' · TS/AS: SECURE register + R6.12 work-code reconciliation (01-10-2026 से)'+(R?.generatedAt?' · '+new Date(R.generatedAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'}):'')+' · R6.12 classification: Is Secure YES = Non-GAW; Convergence YES = GAW; शेष = पुष्टि बाकी।';
  }
  draw();
  const [asEvidence,bhuvan]=await Promise.all([

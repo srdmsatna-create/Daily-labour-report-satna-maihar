@@ -126,23 +126,27 @@ def fetch():
     return list(unique.values()),counts
 
 def ongoing_yd_secure_flags(rows):
-    flags = {}
+    flags = {}; convergence_flags = {}
     for row in rows:
         code = row["Work Code"].strip().upper()
         secure = row["Is Secure"].strip().upper()
         if "/YD/" not in code or row["Work Status"].strip().upper() != "ONGOING" or secure not in ("YES", "NO"):
             continue
         flags[code] = secure if flags.get(code, secure) == secure else None
-    return {code: flag for code, flag in sorted(flags.items()) if flag}
+        convergence = row.get("Convergence", "").strip().upper()
+        if convergence in ("YES", "NO"):
+            convergence_flags[code] = convergence if convergence_flags.get(code, convergence) == convergence else None
+    return ({code: flag for code, flag in sorted(flags.items()) if flag},
+            {code: flag for code, flag in sorted(convergence_flags.items()) if flag})
 
 
 def write_ongoing_yd_secure_flags(rows, updated_at, root=ROOT):
-    flags = ongoing_yd_secure_flags(rows)
+    flags, convergence_flags = ongoing_yd_secure_flags(rows)
     if not flags:
         raise ValueError("R6.12 has no verified ongoing /YD/ Is Secure values")
     path = root / "r612-yd-convergence.js"
     temporary = path.with_suffix(".tmp")
-    payload = {"updatedAt": updated_at, "flags": flags}
+    payload = {"updatedAt": updated_at, "flags": flags, "convergenceFlags": convergence_flags}
     temporary.write_text("window.R612_YD_CONVERGENCE=" + json.dumps(payload, separators=(",", ":")) + ";\n", encoding="utf-8")
     temporary.replace(path)
 
