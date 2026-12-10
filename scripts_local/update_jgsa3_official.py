@@ -26,7 +26,11 @@ def main():
   for level,url in URLS.items():
    page.goto(url,wait_until='domcontentloaded',timeout=90000);result[level]=parse(page.content())
   browser.close()
- if len(result['block']['rows'])<8:raise RuntimeError('Official JGSA 3.0 block ranking incomplete; previous verified data retained')
+ expected={'AMARPATAN','MAIHAR','MAJHGAWAN','NAGOD','RAMNAGAR','RAMPUR BAGHELAN','SATNA','UNCHAHARA'}
+ rows=result['block']['rows']
+ blocks=[re.sub(r' (?:MWC )?SATNA,.*$', '', row[1].upper()) for row in rows if len(row)>1]
+ if len(blocks)!=len(expected) or set(blocks)!=expected:
+  raise RuntimeError('Official JGSA 3.0 rankings must contain all eight Satna-Maihar Janpads')
  payload={'officialDate':datetime.now(timezone(timedelta(hours=5,minutes=30))).strftime('%d-%m-%Y'),'source':URLS['block'],'verified':True,**result}
  OUT.write_text('window.JGSA3_LIVE='+json.dumps(payload,ensure_ascii=False,separators=(',',':'))+';\n',encoding='utf-8')
  print('JGSA 3.0 official ranking updated:',len(result['block']['rows']),'block rows')

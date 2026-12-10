@@ -86,6 +86,20 @@ class DailyTests(unittest.TestCase):
    with self.assertRaises(ValueError):m.validate('rejected_wage',root)
    write(rows[:-1]+[rows[0]])
    with self.assertRaises(ValueError):m.validate('rejected_wage',root)
+ def test_jgsa_work_monitor_validates_json_with_javascript_trailer(self):
+  m=load('update_all_tabs')
+  janpads=('AMARPATAN','MAIHAR','MAJHGAWAN','NAGOD','RAMNAGAR','RAMPUR BAGHELAN','SATNA','UNCHAHARA')
+  with tempfile.TemporaryDirectory() as temp:
+   root=Path(temp);path=root/'jgsa3-work-monitor-data.js'
+   payload={'verified':True,'officialDate':m.datetime.now(m.IST).strftime('%d-%m-%Y'),
+            'rows':[{'janpad':j,'workType':'water; recharge'} for j in janpads]}
+   def write():
+    path.write_text('window.JGSA3_WORK_MONITOR='+json.dumps(payload)+';\nsetTimeout(function(){}, 0);',encoding='utf-8')
+   write()
+   m.validate('jgsa3_work_monitor',root)
+   payload['rows'].pop()
+   write()
+   with self.assertRaises(ValueError):m.validate('jgsa3_work_monitor',root)
  def test_failed_second_step_restores_entire_group(self):
   m=load('update_all_tabs')
   with tempfile.TemporaryDirectory() as temp:
