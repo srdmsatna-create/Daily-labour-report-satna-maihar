@@ -43,7 +43,7 @@ class DailyTests(unittest.TestCase):
   counts={'AMARPATAN':75,'MAIHAR':115,'MAJHGAWAN':96,'NAGOD':94,'RAMNAGAR':55,'RAMPUR BAGHELAN':97,'SATNA':93,'UNCHAHARA':70}
   rows=[{'janpad':j,'panchayat':str(i),'gpsProgress':int(i>0),'labour':1,'worksMR':1} for j,n in counts.items() for i in range(n)]
   parents=[{'janpad':j,'gps':n,'progressGP':n-1,'labour':n,'works':n,'noEkyc':0,'mrs':n} for j,n in counts.items()]
-  today=m.datetime.now(m.ZoneInfo('Asia/Kolkata')).strftime('%d-%m-%Y')
+  today=m.datetime.now(m.IST).strftime('%d-%m-%Y')
   gp={'date':today,'gpProgressVerified':True,'rows':rows,'blocks':parents,'fetchedAt':'verified GP session','source':m.GP_URL}
   with tempfile.TemporaryDirectory() as temp:
    root=Path(temp);(root/'data').mkdir();(root/'scripts').mkdir()
@@ -55,8 +55,9 @@ class DailyTests(unittest.TestCase):
    write('shramik-gp-progress-data.js',gp)
    workrows=[dict(r,issuedWorks={'Other Works':1}) for r in rows]
    write('gp-emuster-data.js',{'date':today,'gpProgressVerified':True,'rows':workrows,'totalWorks':695,'works':[{'code':str(i)} for i in range(695)]})
-   write('shramik-niyojan-data.js',{'officialDate':today,'engineerRows':[{'target':621552 if i==0 else 0} for i in range(59)],'gpMandaysRows':rows})
+   write('shramik-niyojan-data.js',{'officialDate':today,'engineerRows':[{'target':621552 if i==0 else 0} for i in range(59)],'gpMandaysRows':rows,'rows':[{'target':621552}]})
    write('shramik-district-reports.js',{'snapshotDate':today,'districts':{str(i):{} for i in range(52)}})
+   write('shramik-approved-live.js',{'officialDate':today,'janpads':{j:{} for j in (set(counts)-{'SATNA'})|{'SOHAWAL'}}})
    write('shramik-state-refresh-status.js',{k:True for k in ('success','persondaysSuccess','labourSuccess','gpSuccess')})
    m.validate_shramik(root)
    official={r['janpad']:r for r in m.data(root/'auto-data.js')['official']}
@@ -79,7 +80,7 @@ class DailyTests(unittest.TestCase):
   rows=[{'fy':fy,'janpad':j} for fy in ('2024-25','2025-26','2026-27') for j in janpads]
   with tempfile.TemporaryDirectory() as temp:
    root=Path(temp);(root/'data').mkdir();path=root/'data/rejected-wage-latest.json'
-   def write(rr):path.write_text(json.dumps({'date':m.datetime.now(m.ZoneInfo('Asia/Kolkata')).date().isoformat(),'combined':True,'rows':rr}))
+   def write(rr):path.write_text(json.dumps({'date':m.datetime.now(m.IST).date().isoformat(),'combined':True,'rows':rr}))
    write(rows);m.validate('rejected_wage',root)
    write(rows[:8])
    with self.assertRaises(ValueError):m.validate('rejected_wage',root)

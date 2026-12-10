@@ -11,6 +11,7 @@ on:
       - 'scripts_local/update_mis_612_work_details.py'
       - 'scripts_local/update_as_geotag_before.py'
       - 'scripts_local/update_secure_ts.py'
+      - 'scripts_local/test_unified_daily.py'
       - 'scripts_local/test_secure_ts.py'
       - 'scripts_local/local_auto_update.py'
       - 'scripts/fetch_planner_portal_summary.py'
