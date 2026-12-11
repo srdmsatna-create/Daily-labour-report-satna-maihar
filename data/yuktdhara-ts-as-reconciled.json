@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "method": "work-code union: SECURE register + R6.12 official sanction dates",
   "startDate": "2026-10-01",
-  "generatedAt": "2026-12-10T17:41:41.788923+00:00",
+  "generatedAt": "2026-12-11T03:20:41.238572+00:00",
   "tsWorks": [
     {
       "district": "Satna",
@@ -2804,24 +2804,6 @@
       "source": "SECURE TS"
     },
     {
-      "workCode": "1712003005/WC/VB/YD/22012035338981",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "JADAVPUR",
-      "status": "Approved",
-      "tsDate": "2026-10-28",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712003008/RS/VB/YD/22012035141571",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "SURDAHA KHURD",
-      "status": "Ongoing",
-      "tsDate": "2026-10-28",
-      "source": "R6.12"
-    },
-    {
       "district": "Satna",
       "block": "Nagod",
       "blockCode": "1712003",
@@ -2844,15 +2826,6 @@
       "tsNo": "47490",
       "tsDate": "2026-11-13",
       "source": "SECURE TS"
-    },
-    {
-      "workCode": "1712003016/RS/VB/YD/22012035142199",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "MADA TOLA",
-      "status": "Approved",
-      "tsDate": "2026-11-16",
-      "source": "R6.12"
     },
     {
       "district": "Satna",
@@ -2975,33 +2948,6 @@
       "source": "SECURE TS"
     },
     {
-      "workCode": "1712003029/AV/VB/YD/22012034670712",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "BASUDHA",
-      "status": "Ongoing",
-      "tsDate": "2026-10-28",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712003029/RC/VB/YD/22012034856068",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "BASUDHA",
-      "status": "Ongoing",
-      "tsDate": "2026-10-28",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712003029/WC/VB/YD/22012035339177",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "BASUDHA",
-      "status": "Ongoing",
-      "tsDate": "2026-10-28",
-      "source": "R6.12"
-    },
-    {
       "district": "Satna",
       "block": "Nagod",
       "blockCode": "1712003",
@@ -3014,15 +2960,6 @@
       "source": "SECURE TS"
     },
     {
-      "workCode": "1712003030/WC/VB/YD/22012035339282",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "UMARAHAT",
-      "status": "Ongoing",
-      "tsDate": "2026-10-28",
-      "source": "R6.12"
-    },
-    {
       "district": "Satna",
       "block": "Nagod",
       "blockCode": "1712003",
@@ -3033,15 +2970,6 @@
       "tsNo": "47468",
       "tsDate": "2026-11-13",
       "source": "SECURE TS"
-    },
-    {
-      "workCode": "1712003032/RS/VB/YD/22012035142626",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "HILOUNDHA",
-      "status": "Ongoing",
-      "tsDate": "2026-11-04",
-      "source": "R6.12"
     },
     {
       "district": "Satna",
@@ -3066,15 +2994,6 @@
       "tsNo": "16060",
       "tsDate": "2026-10-31",
       "source": "SECURE TS"
-    },
-    {
-      "workCode": "1712003044/RC/VB/YD/22012034855106",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "ATARAURA",
-      "status": "Ongoing",
-      "tsDate": "2026-11-04",
-      "source": "R6.12"
     },
     {
       "district": "Satna",
@@ -3125,15 +3044,6 @@
       "source": "SECURE TS"
     },
     {
-      "workCode": "1712003051/AV/VB/YD/22012034670825",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "LALPUR",
-      "status": "Ongoing",
-      "tsDate": "2026-10-28",
-      "source": "R6.12"
-    },
-    {
       "district": "Satna",
       "block": "Nagod",
       "blockCode": "1712003",
@@ -3144,15 +3054,6 @@
       "tsNo": "54405",
       "tsDate": "2026-11-19",
       "source": "SECURE TS"
-    },
-    {
-      "workCode": "1712003051/RC/VB/YD/22012034856208",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "LALPUR",
-      "status": "Ongoing",
-      "tsDate": "2026-10-28",
-      "source": "R6.12"
     },
     {
       "district": "Satna",
@@ -3191,42 +3092,6 @@
       "source": "SECURE TS"
     },
     {
-      "workCode": "1712003055/AV/VB/YD/22012034670940",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "BACHBAI",
-      "status": "Ongoing",
-      "tsDate": "2026-11-04",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712003056/RC/VB/YD/22012034856185",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "RAJARWARA",
-      "status": "Ongoing",
-      "tsDate": "2026-10-30",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712003056/RS/VB/YD/22012035140712",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "RAJARWARA",
-      "status": "Ongoing",
-      "tsDate": "2026-10-30",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712003057/WC/VB/YD/22012035339190",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "NAUWASTA",
-      "status": "Ongoing",
-      "tsDate": "2026-10-28",
-      "source": "R6.12"
-    },
-    {
       "district": "Satna",
       "block": "Nagod",
       "blockCode": "1712003",
@@ -3249,24 +3114,6 @@
       "tsNo": "62227",
       "tsDate": "2026-11-27",
       "source": "SECURE TS"
-    },
-    {
-      "workCode": "1712003065/AV/VB/YD/22012034670945",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "ITMA",
-      "status": "Approved",
-      "tsDate": "2026-12-02",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712003065/RC/VB/YD/22012034856387",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "ITMA",
-      "status": "Approved",
-      "tsDate": "2026-12-02",
-      "source": "R6.12"
     },
     {
       "district": "Satna",
@@ -3315,15 +3162,6 @@
       "tsNo": "12398",
       "tsDate": "2026-10-24",
       "source": "SECURE TS"
-    },
-    {
-      "workCode": "1712003071/RC/VB/YD/22012034856121",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "DAMHA",
-      "status": "Ongoing",
-      "tsDate": "2026-10-28",
-      "source": "R6.12"
     },
     {
       "district": "Satna",
@@ -11142,36 +10980,9 @@
       "source": "SECURE AS"
     },
     {
-      "workCode": "1712003005/WC/VB/YD/22012035338981",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "JADAVPUR",
-      "status": "Approved",
-      "asDate": "2026-10-28",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712003008/RS/VB/YD/22012035141571",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "SURDAHA KHURD",
-      "status": "Ongoing",
-      "asDate": "2026-10-28",
-      "source": "R6.12"
-    },
-    {
       "workCode": "1712003015/RS/VB/YD/22012035141358",
       "asDate": "2026-11-16",
       "source": "SECURE AS"
-    },
-    {
-      "workCode": "1712003016/RS/VB/YD/22012035142199",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "MADA TOLA",
-      "status": "Approved",
-      "asDate": "2026-11-16",
-      "source": "R6.12"
     },
     {
       "workCode": "1712003019/RS/VB/YD/22012035141610",
@@ -11204,59 +11015,14 @@
       "source": "SECURE AS"
     },
     {
-      "workCode": "1712003029/AV/VB/YD/22012034670712",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "BASUDHA",
-      "status": "Ongoing",
-      "asDate": "2026-10-29",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712003029/RC/VB/YD/22012034856068",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "BASUDHA",
-      "status": "Ongoing",
-      "asDate": "2026-10-29",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712003029/WC/VB/YD/22012035339177",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "BASUDHA",
-      "status": "Ongoing",
-      "asDate": "2026-10-29",
-      "source": "R6.12"
-    },
-    {
       "workCode": "1712003030/RS/VB/YD/22012035140460",
       "asDate": "2026-10-22",
       "source": "SECURE AS"
     },
     {
-      "workCode": "1712003030/WC/VB/YD/22012035339282",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "UMARAHAT",
-      "status": "Ongoing",
-      "asDate": "2026-10-29",
-      "source": "R6.12"
-    },
-    {
       "workCode": "1712003031/RS/VB/YD/22012035142200",
       "asDate": "2026-11-14",
       "source": "SECURE AS"
-    },
-    {
-      "workCode": "1712003032/RS/VB/YD/22012035142626",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "HILOUNDHA",
-      "status": "Ongoing",
-      "asDate": "2026-11-04",
-      "source": "R6.12"
     },
     {
       "workCode": "1712003038/RS/VB/YD/22012035141728",
@@ -11267,15 +11033,6 @@
       "workCode": "1712003041/RS/VB/YD/22012035141794",
       "asDate": "2026-11-01",
       "source": "SECURE AS"
-    },
-    {
-      "workCode": "1712003044/RC/VB/YD/22012034855106",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "ATARAURA",
-      "status": "Ongoing",
-      "asDate": "2026-11-05",
-      "source": "R6.12"
     },
     {
       "workCode": "1712003045/AV/VB/YD/22012034670761",
@@ -11293,27 +11050,9 @@
       "source": "SECURE AS"
     },
     {
-      "workCode": "1712003051/AV/VB/YD/22012034670825",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "LALPUR",
-      "status": "Ongoing",
-      "asDate": "2026-10-30",
-      "source": "R6.12"
-    },
-    {
       "workCode": "1712003051/AV/VB/YD/22012034670833",
       "asDate": "2026-11-20",
       "source": "SECURE AS"
-    },
-    {
-      "workCode": "1712003051/RC/VB/YD/22012034856208",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "LALPUR",
-      "status": "Ongoing",
-      "asDate": "2026-10-30",
-      "source": "R6.12"
     },
     {
       "workCode": "1712003052/WC/VB/YD/22012035338731",
@@ -11331,63 +11070,9 @@
       "source": "SECURE AS"
     },
     {
-      "workCode": "1712003055/AV/VB/YD/22012034670940",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "BACHBAI",
-      "status": "Ongoing",
-      "asDate": "2026-11-04",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712003056/RC/VB/YD/22012034856185",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "RAJARWARA",
-      "status": "Ongoing",
-      "asDate": "2026-10-30",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712003056/RS/VB/YD/22012035140712",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "RAJARWARA",
-      "status": "Ongoing",
-      "asDate": "2026-10-30",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712003057/WC/VB/YD/22012035339190",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "NAUWASTA",
-      "status": "Ongoing",
-      "asDate": "2026-10-29",
-      "source": "R6.12"
-    },
-    {
       "workCode": "1712003064/RS/VB/YD/22012035141192",
       "asDate": "2026-12-07",
       "source": "SECURE AS"
-    },
-    {
-      "workCode": "1712003065/AV/VB/YD/22012034670945",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "ITMA",
-      "status": "Approved",
-      "asDate": "2026-12-03",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712003065/RC/VB/YD/22012034856387",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "ITMA",
-      "status": "Approved",
-      "asDate": "2026-12-03",
-      "source": "R6.12"
     },
     {
       "workCode": "1712003070/AV/VB/YD/22012034670142",
@@ -11403,15 +11088,6 @@
       "workCode": "1712003071/AV/VB/YD/22012034670265",
       "asDate": "2026-10-24",
       "source": "SECURE AS"
-    },
-    {
-      "workCode": "1712003071/RC/VB/YD/22012034856121",
-      "district": "SATNA",
-      "block": "NAGOD",
-      "panchayat": "DAMHA",
-      "status": "Ongoing",
-      "asDate": "2026-10-29",
-      "source": "R6.12"
     },
     {
       "workCode": "1712003092/AV/VB/YD/22012034672746",
@@ -12984,15 +12660,6 @@
       "source": "SECURE AS"
     },
     {
-      "workCode": "1712007067/WC/VB/YD/22012035350641",
-      "district": "SATNA",
-      "block": "RAMNAGAR",
-      "panchayat": "KAITHAHA",
-      "status": "Approved",
-      "asDate": "2026-12-10",
-      "source": "R6.12"
-    },
-    {
       "workCode": "1712007077/WC/VB/YD/22012035347154",
       "asDate": "2026-11-23",
       "source": "SECURE AS"
@@ -13905,7 +13572,7 @@
     "1712006": 100,
     "1712008": 199,
     "1712001": 115,
-    "1712003": 55,
+    "1712003": 37,
     "1712007": 74,
     "1712005": 102,
     "1712002": 119,
@@ -13914,11 +13581,11 @@
   "asByBlock": {
     "1712001": 99,
     "1712002": 101,
-    "1712003": 44,
+    "1712003": 26,
     "1712004": 69,
     "1712005": 86,
     "1712006": 100,
-    "1712007": 53,
+    "1712007": 52,
     "1712008": 162
   }
 }
