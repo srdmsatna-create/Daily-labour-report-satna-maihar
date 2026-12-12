@@ -305,10 +305,20 @@ def run_logged(command,root,group,timeout):
 
 def refresh_group(group,commands,files,root=ROOT,executor=None,validator=validate):
  saved={f:(root/f).read_bytes() if (root/f).exists() else None for f in files}
+ gp_checkpoint=None
  try:
   for command in commands:
    if executor:executor(command,root)
    else:run_logged(command,root,group,timeout=7200 if command[0] in ('scripts_local/update_gp_emuster.py','scripts_local/refresh_yuktdhara_today_sources.py','scripts_local/update_secure_ts.py','scripts_local/update_pending_mr_fto.py','scripts_local/update_ek_bagiya_payment.py','scripts_local/update_emb_pending.py') else 1800 if command[0] in ('scripts_local/update_yuktdhara_received.py','scripts_local/update_mis_612_work_details.py','scripts_local/update_pmayg_physical.py','scripts_local/update_pmayg.py','scripts_local/update_above75.py') else 900)
+   # The 695-GP crawl is the slowest daily source.  Once it completes and both
+   # files validate for today, checkpoint it independently.  A later Shramik
+   # sub-report failure must not roll it back and force the same crawl again.
+   if group=='shramik_complete' and command[0]=='scripts_local/update_gp_emuster.py':
+    gp=data(root/'shramik-gp-progress-data.js');em=data(root/'gp-emuster-data.js');today=datetime.now(IST).strftime('%d-%m-%Y')
+    if gp.get('date')!=today or em.get('date')!=today or len(gp.get('rows',[]))!=695 or len(em.get('rows',[]))!=695 or not gp.get('gpProgressVerified') or not em.get('gpProgressVerified') or not em.get('works'):
+     raise ValueError('695-GP crawl finished without a complete today-verified checkpoint')
+    gp_checkpoint={name:(root/name).read_bytes() for name in ('shramik-gp-progress-data.js','gp-emuster-data.js')}
+    print('CHECKPOINT SAVED: today 695-GP e-Muster/workers will not be downloaded again.',flush=True)
   runpy.run_path(str(root/'scripts_local/apply_sector_allocations.py'))['apply'](root,files)
   validator(group,root)
   result={'success':True,'files':files}
@@ -323,6 +333,9 @@ def refresh_group(group,commands,files,root=ROOT,executor=None,validator=validat
   return result
  except Exception as e:
   restore(root,saved)
+  if gp_checkpoint:
+   for name,content in gp_checkpoint.items():(root/name).write_bytes(content)
+   print('CHECKPOINT RESTORED: retained today 695-GP e-Muster/workers despite a later Shramik failure.',flush=True)
   print(group + ': validation/fetch failed: ' + str(e), flush=True)
   log=root/'data/daily-run-logs'/f'{group}.log'
   tail=log.read_bytes()[-6000:].decode('utf-8','replace') if log.exists() else ''

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "method": "work-code union: SECURE register + R6.12 official sanction dates",
   "startDate": "2026-10-01",
-  "generatedAt": "2026-12-12T06:51:29.309645+00:00",
+  "generatedAt": "2026-12-12T16:14:24.709351+00:00",
   "tsWorks": [
     {
       "district": "Satna",
@@ -1853,6 +1853,42 @@
       "district": "Satna",
       "block": "Sohawal",
       "blockCode": "1712002",
+      "panchayat": "NAINA  (NEAR KOTHI)",
+      "panchayatCode": "1712002014",
+      "workCode": "1712002014/WC/VB/YD/22012035357140",
+      "workName": "शोक पिट निर्माण मनोज सिंह के घर के पास ग्राम पंचायत नैना कोठी",
+      "tsNo": "90017",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "NAINA  (NEAR KOTHI)",
+      "panchayatCode": "1712002014",
+      "workCode": "1712002014/WC/VB/YD/22012035357148",
+      "workName": "HANसोकपिट निर्माण रामचरण कोरी के घर के पास नैना ग्राम पंचायत नैना कोठी",
+      "tsNo": "90020",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "NAINA  (NEAR KOTHI)",
+      "panchayatCode": "1712002014",
+      "workCode": "1712002014/WC/VB/YD/22012035357151",
+      "workName": "शोक पिट निर्माण जमुना पांडे के घर के पास नैना ग्राम पंचायत नैना कोठी",
+      "tsNo": "90026",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
       "panchayat": "MADNI",
       "panchayatCode": "1712002015",
       "workCode": "1712002015/RS/VB/YD/22012035141628",
@@ -1991,6 +2027,54 @@
       "district": "Satna",
       "block": "Sohawal",
       "blockCode": "1712002",
+      "panchayat": "JHALI",
+      "panchayatCode": "1712002021",
+      "workCode": "1712002021/WC/VB/YD/22012035357086",
+      "workName": "रूफ वाटर हार्वेस्टिंग उचित मूल्य की दुकान झाली ग्रामपंचायत झाली",
+      "tsNo": "90027",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "JHALI",
+      "panchayatCode": "1712002021",
+      "workCode": "1712002021/WC/VB/YD/22012035357097",
+      "workName": "रैनरूफ  वाटर हार्वेस्टिंग माध्यमिक शाला झाली ग्रामपंचायत झाली",
+      "tsNo": "90030",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "JHALI",
+      "panchayatCode": "1712002021",
+      "workCode": "1712002021/WC/VB/YD/22012035357100",
+      "workName": "रैन रूफ वाटर हार्वेस्टिंग पंचायत भवन झाली ग्राम पंचायत झाली",
+      "tsNo": "90034",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "JHALI",
+      "panchayatCode": "1712002021",
+      "workCode": "1712002021/WC/VB/YD/22012035357104",
+      "workName": "रैन रूफ वाटर हार्वेस्टिंग प्राथमिक शाला झाली ग्राम पंचायत झाली",
+      "tsNo": "90036",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
       "panchayat": "BHUMKAHAR",
       "panchayatCode": "1712002022",
       "workCode": "1712002022/AV/VB/YD/22012034672759",
@@ -2090,6 +2174,42 @@
       "source": "R6.12"
     },
     {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "GORAIYA",
+      "panchayatCode": "1712002027",
+      "workCode": "1712002027/WC/VB/YD/22012035357113",
+      "workName": "रैन रूफ वाटर हार्वेस्टिंग आगन बाड़ी भवन रामपुर क्रमांक 241 ग्रामपंचायत गोरैई या",
+      "tsNo": "90040",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "GORAIYA",
+      "panchayatCode": "1712002027",
+      "workCode": "1712002027/WC/VB/YD/22012035357118",
+      "workName": "रैनरूफ  वाटर हार्वेस्टिंग प्राथमिक शाला काशी टोला रमपुरा ग्रामपंचायत गोरईया",
+      "tsNo": "90042",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "GORAIYA",
+      "panchayatCode": "1712002027",
+      "workCode": "1712002027/WC/VB/YD/22012035357122",
+      "workName": "रैन रूफ वाटर हार्वेस्टिंग प्राथमिक शाला गोरईया ग्राम पंचायत ग़ोरईया",
+      "tsNo": "90044",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
       "workCode": "1712002028/RC/VB/YD/22012034856534",
       "district": "SATNA",
       "block": "SATNA",
@@ -2097,6 +2217,78 @@
       "status": "Ongoing",
       "tsDate": "2026-10-27",
       "source": "R6.12"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "DIDAUNDH",
+      "panchayatCode": "1712002028",
+      "workCode": "1712002028/WC/VB/YD/22012035357132",
+      "workName": "रूफ वाटर हारवेस्टिंग कार्य पंचायत भवन मे ग्राम पंचायत दिदौध",
+      "tsNo": "90117",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "DIDAUNDH",
+      "panchayatCode": "1712002028",
+      "workCode": "1712002028/WC/VB/YD/22012035357135",
+      "workName": "रूफ वाटर हारवेस्टिंग निर्माण कार्य विद्वा सिंह के घर के पास ग्राम पंचायत दिदौध",
+      "tsNo": "90122",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "DIDAUNDH",
+      "panchayatCode": "1712002028",
+      "workCode": "1712002028/WC/VB/YD/22012035357141",
+      "workName": "रूफ वाटर हारवेस्टिंग निर्माण कार्य दीनू कोरी के घर के पास रजहरा भठिया ग्राम पंचायत दिदौध",
+      "tsNo": "90124",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "DIDAUNDH",
+      "panchayatCode": "1712002028",
+      "workCode": "1712002028/WC/VB/YD/22012035357143",
+      "workName": "रूफ वाटर हारवेस्टिंग निर्माण कार्य आंगनवाडी भवन उवक भठिया  ग्राम पंचायत दिदौध",
+      "tsNo": "90128",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "DIDAUNDH",
+      "panchayatCode": "1712002028",
+      "workCode": "1712002028/WC/VB/YD/22012035357149",
+      "workName": "रूफ वाटर हारवेस्टिंग निर्माण कार्य सामुदायिक भवन के पास ग्राम पंचायत दिदौध",
+      "tsNo": "90132",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "DIDAUNDH",
+      "panchayatCode": "1712002028",
+      "workCode": "1712002028/WC/VB/YD/22012035357152",
+      "workName": "रूफ वाटर हारवेस्टिंग निर्माण कार्य स्कूल के पास ग्राम पंचायत दिदौध",
+      "tsNo": "90134",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
     },
     {
       "district": "Satna",
@@ -3695,6 +3887,18 @@
       "district": "Satna",
       "block": "Nagod",
       "blockCode": "1712003",
+      "panchayat": "DAMHA",
+      "panchayatCode": "1712003071",
+      "workCode": "1712003071/WC/VB/YD/22012035356703",
+      "workName": "Construction of Percolation Tank naubasta road Padariya GP Damha",
+      "tsNo": "90817",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Nagod",
+      "blockCode": "1712003",
       "panchayat": "URDAN  (OF NAGOD)",
       "panchayatCode": "1712003088",
       "workCode": "1712003088/WC/VB/YD/22012035355710",
@@ -3956,6 +4160,15 @@
       "source": "SECURE TS"
     },
     {
+      "workCode": "1712004015/RC/VB/YD/22012034858570",
+      "district": "SATNA",
+      "block": "UNCHAHARA",
+      "panchayat": "JIGANAHAT",
+      "status": "Approved",
+      "tsDate": "2026-11-25",
+      "source": "R6.12"
+    },
+    {
       "district": "Satna",
       "block": "Unchahara",
       "blockCode": "1712004",
@@ -4088,6 +4301,15 @@
       "source": "SECURE TS"
     },
     {
+      "workCode": "1712004026/RC/VB/YD/22012034856972",
+      "district": "SATNA",
+      "block": "UNCHAHARA",
+      "panchayat": "BAABOOPUR",
+      "status": "Approved",
+      "tsDate": "2026-11-25",
+      "source": "R6.12"
+    },
+    {
       "district": "Satna",
       "block": "Unchahara",
       "blockCode": "1712004",
@@ -4170,6 +4392,15 @@
       "tsNo": "81917",
       "tsDate": "2026-12-10",
       "source": "SECURE TS"
+    },
+    {
+      "workCode": "1712004032/RC/VB/YD/22012034857740",
+      "district": "SATNA",
+      "block": "UNCHAHARA",
+      "panchayat": "LAGARAGAVA",
+      "status": "Approved",
+      "tsDate": "2026-11-17",
+      "source": "R6.12"
     },
     {
       "district": "Satna",
@@ -5885,6 +6116,66 @@
       "workName": "Roof top rain wat. har. str. in gov/panchayat bldg koniya dharampurahan",
       "tsNo": "68884",
       "tsDate": "2026-12-02",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Rampur baghelan",
+      "blockCode": "1712005",
+      "panchayat": "KONIYAKOTHAR",
+      "panchayatCode": "1712005091",
+      "workCode": "1712005091/WC/VB/YD/22012035357004",
+      "workName": "rain water harvesting Epanchayat bhavan koniapuranik  gp koniakothar",
+      "tsNo": "89595",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Rampur baghelan",
+      "blockCode": "1712005",
+      "panchayat": "KONIYAKOTHAR",
+      "panchayatCode": "1712005091",
+      "workCode": "1712005091/WC/VB/YD/22012035357006",
+      "workName": "rain water harvesting panchyat bhavan koniya puranik gp koniakothar",
+      "tsNo": "89612",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Rampur baghelan",
+      "blockCode": "1712005",
+      "panchayat": "KONIYAKOTHAR",
+      "panchayatCode": "1712005091",
+      "workCode": "1712005091/WC/VB/YD/22012035357007",
+      "workName": "recghrge pit kamlesh kol ke ghar ke pass koniya puranik gp koniakothar",
+      "tsNo": "89601",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Rampur baghelan",
+      "blockCode": "1712005",
+      "panchayat": "KONIYAKOTHAR",
+      "panchayatCode": "1712005091",
+      "workCode": "1712005091/WC/VB/YD/22012035357009",
+      "workName": "recharge pit vhagwandeen kol ke ghar ke pass koniya puranik gp koniakothar",
+      "tsNo": "89606",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Rampur baghelan",
+      "blockCode": "1712005",
+      "panchayat": "KONIYAKOTHAR",
+      "panchayatCode": "1712005091",
+      "workCode": "1712005091/WC/VB/YD/22012035357011",
+      "workName": "richarj pit achelal kol ke ghar ke pass koniya dharmpurahan gp koniakothar",
+      "tsNo": "89616",
+      "tsDate": "2026-12-12",
       "source": "SECURE TS"
     },
     {
@@ -10659,6 +10950,16 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712001027/IF/VB/YD/22012035671794",
+      "asDate": "2026-12-12",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712001027/IF/VB/YD/22012035671798",
+      "asDate": "2026-12-12",
+      "source": "SECURE AS"
+    },
+    {
       "workCode": "1712001027/WC/VB/YD/22012035346427",
       "asDate": "2026-12-07",
       "source": "SECURE AS"
@@ -11129,6 +11430,21 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712002014/WC/VB/YD/22012035357140",
+      "asDate": "2026-12-12",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712002014/WC/VB/YD/22012035357148",
+      "asDate": "2026-12-12",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712002014/WC/VB/YD/22012035357151",
+      "asDate": "2026-12-12",
+      "source": "SECURE AS"
+    },
+    {
       "workCode": "1712002015/RS/VB/YD/22012035141628",
       "asDate": "2026-11-01",
       "source": "SECURE AS"
@@ -11197,6 +11513,26 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712002021/WC/VB/YD/22012035357086",
+      "asDate": "2026-12-12",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712002021/WC/VB/YD/22012035357097",
+      "asDate": "2026-12-12",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712002021/WC/VB/YD/22012035357100",
+      "asDate": "2026-12-12",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712002021/WC/VB/YD/22012035357104",
+      "asDate": "2026-12-12",
+      "source": "SECURE AS"
+    },
+    {
       "workCode": "1712002022/AV/VB/YD/22012034672759",
       "asDate": "2026-11-16",
       "source": "SECURE AS"
@@ -11250,6 +11586,21 @@
       "source": "R6.12"
     },
     {
+      "workCode": "1712002027/WC/VB/YD/22012035357113",
+      "asDate": "2026-12-12",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712002027/WC/VB/YD/22012035357118",
+      "asDate": "2026-12-12",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712002027/WC/VB/YD/22012035357122",
+      "asDate": "2026-12-12",
+      "source": "SECURE AS"
+    },
+    {
       "workCode": "1712002028/RC/VB/YD/22012034856534",
       "district": "SATNA",
       "block": "SATNA",
@@ -11257,6 +11608,36 @@
       "status": "Ongoing",
       "asDate": "2026-10-28",
       "source": "R6.12"
+    },
+    {
+      "workCode": "1712002028/WC/VB/YD/22012035357132",
+      "asDate": "2026-12-12",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712002028/WC/VB/YD/22012035357135",
+      "asDate": "2026-12-12",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712002028/WC/VB/YD/22012035357141",
+      "asDate": "2026-12-12",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712002028/WC/VB/YD/22012035357143",
+      "asDate": "2026-12-12",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712002028/WC/VB/YD/22012035357149",
+      "asDate": "2026-12-12",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712002028/WC/VB/YD/22012035357152",
+      "asDate": "2026-12-12",
+      "source": "SECURE AS"
     },
     {
       "workCode": "1712002029/IF/VB/YD/22012035672282",
@@ -11416,6 +11797,16 @@
       "status": "Ongoing",
       "asDate": "2026-11-16",
       "source": "R6.12"
+    },
+    {
+      "workCode": "1712002052/WC/VB/YD/22012035356341",
+      "asDate": "2026-12-12",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712002052/WC/VB/YD/22012035356347",
+      "asDate": "2026-12-12",
+      "source": "SECURE AS"
     },
     {
       "workCode": "1712002053/WC/VB/YD/22012035336952",
@@ -12095,6 +12486,15 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712004015/RC/VB/YD/22012034858570",
+      "district": "SATNA",
+      "block": "UNCHAHARA",
+      "panchayat": "JIGANAHAT",
+      "status": "Approved",
+      "asDate": "2026-11-27",
+      "source": "R6.12"
+    },
+    {
       "workCode": "1712004015/WC/VB/YD/22012035336544",
       "asDate": "2026-10-26",
       "source": "SECURE AS"
@@ -12145,6 +12545,15 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712004026/RC/VB/YD/22012034856972",
+      "district": "SATNA",
+      "block": "UNCHAHARA",
+      "panchayat": "BAABOOPUR",
+      "status": "Approved",
+      "asDate": "2026-11-27",
+      "source": "R6.12"
+    },
+    {
       "workCode": "1712004027/WC/VB/YD/22012035345703",
       "asDate": "2026-11-25",
       "source": "SECURE AS"
@@ -12173,6 +12582,15 @@
       "workCode": "1712004031/RS/VB/YD/22012035142215",
       "asDate": "2026-11-28",
       "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712004032/RC/VB/YD/22012034857740",
+      "district": "SATNA",
+      "block": "UNCHAHARA",
+      "panchayat": "LAGARAGAVA",
+      "status": "Approved",
+      "asDate": "2026-11-19",
+      "source": "R6.12"
     },
     {
       "workCode": "1712004032/WC/VB/YD/22012035346431",
@@ -12802,6 +13220,31 @@
     {
       "workCode": "1712005091/WC/VB/YD/22012035350983",
       "asDate": "2026-12-06",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712005091/WC/VB/YD/22012035357004",
+      "asDate": "2026-12-12",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712005091/WC/VB/YD/22012035357006",
+      "asDate": "2026-12-12",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712005091/WC/VB/YD/22012035357007",
+      "asDate": "2026-12-12",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712005091/WC/VB/YD/22012035357009",
+      "asDate": "2026-12-12",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712005091/WC/VB/YD/22012035357011",
+      "asDate": "2026-12-12",
       "source": "SECURE AS"
     },
     {
@@ -14262,6 +14705,11 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712008097/WC/VB/YD/22012035347429",
+      "asDate": "2026-12-12",
+      "source": "SECURE AS"
+    },
+    {
       "workCode": "1712008099/WC/VB/YD/22012035343126",
       "asDate": "2026-11-12",
       "source": "SECURE AS"
@@ -14484,20 +14932,20 @@
     "1712006": 100,
     "1712008": 200,
     "1712001": 124,
-    "1712003": 53,
+    "1712003": 54,
     "1712007": 81,
-    "1712005": 103,
-    "1712002": 142,
-    "1712004": 84
+    "1712005": 108,
+    "1712002": 158,
+    "1712004": 87
   },
   "asByBlock": {
-    "1712001": 110,
-    "1712002": 117,
+    "1712001": 112,
+    "1712002": 135,
     "1712003": 45,
-    "1712004": 74,
-    "1712005": 91,
+    "1712004": 77,
+    "1712005": 96,
     "1712006": 100,
     "1712007": 54,
-    "1712008": 164
+    "1712008": 165
   }
 }

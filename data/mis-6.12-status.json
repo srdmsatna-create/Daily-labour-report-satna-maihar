@@ -1,7 +1,7 @@
 {
   "source": "Official MIS Report 6.12",
   "officialUrl": "https://vbgramgrep.dord.gov.in/VBGRAMG/dynamic_work_details.aspx?payload=YL7LCe001h9FHBoOuTtmr8ihF3GutuJlR4euhIYZiFTTmu6PMGDs2ujZ66S61WQDfKtYFzd8a7KKjiMPSn5GiFkZG3OckIaAvbsxdeh9P6CVed-X0QRKY8-APjlqWillfYqVUCkFRgnKQMEk7QjR7EV9FteCTnyMlAjrob7mf4Gf6B9S3Ld_-yhPIz9Rcd_r",
-  "updatedAt": "2026-12-12T04:58:31.996059+00:00",
+  "updatedAt": "2026-12-12T14:59:33.092327+00:00",
   "rows": 30688,
   "statusCounts": {
     "Approved": 10313,
@@ -9,5 +9,5 @@
     "Completed": 547,
     "Physically Completed": 2709
   },
-  "verifiedSanctionDatesApplied": 472
+  "verifiedSanctionDatesApplied": 590
 }
