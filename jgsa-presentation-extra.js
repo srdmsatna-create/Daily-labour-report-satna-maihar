@@ -1,5 +1,5 @@
 (function(){
-  const live=window.JGSA3_LIVE||{}, monitor=window.JGSA3_WORK_MONITOR||{};
+  const live=window.JGSA3_LIVE||{}, monitor=window.JGSA3_WORK_MONITOR||{},scope=document.body.dataset.pptScope||'COMBINED';
   const money=v=>Number(v||0).toLocaleString('en-IN',{maximumFractionDigits:0});
   const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const table=(headers,rows)=>'<table style="width:100%;border-collapse:collapse;font-size:15px"><thead><tr>'+headers.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td style="border:1px solid #9ab;padding:5px">'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
@@ -13,7 +13,7 @@
     ranked.sort((a,b)=>a.rank-b.rank);
     rankSlides.innerHTML=table(['जिला','जनपद','Rank','Official Score'],ranked.map(x=>[district(x.name),esc(x.name),x.rank,esc(x.score)]));
     const parts=[];
-    ['SATNA','MAIHAR','TOTAL'].forEach(d=>{
+    (scope==='COMBINED'?['SATNA','MAIHAR','TOTAL']:[scope]).forEach(d=>{
       const a=(d==='TOTAL'?ranked:ranked.filter(x=>district(x.name)===d));
       const top=a.slice(0,5),bottom=a.slice(-5).reverse();
       parts.push('<h2>'+d+'</h2>'+table(['भाग','जनपद','Rank','Official Score'],top.map(x=>['Top‑5',esc(x.name),x.rank,esc(x.score)]).concat(bottom.map(x=>['Bottom‑5',esc(x.name),x.rank,esc(x.score)]))));
@@ -34,6 +34,7 @@
   const districtKey=r=>r.district==='SATNA'?'SATNA':r.district==='MAIHAR'?'MAIHAR':'Unmapped';
   function three(filter){
     const list=summary(filter,districtKey),total=summary(filter,()=> 'SATNA + MAIHAR TOTAL');
+    if(scope!=='COMBINED')return '<h2>'+scope+'</h2>'+table(H,list.filter(r=>r[0]===scope));
     return '<h2>Satna</h2>'+table(H,list.filter(r=>r[0]==='SATNA'))+
       '<h2>Maihar</h2>'+table(H,list.filter(r=>r[0]==='MAIHAR'))+
       '<h2>Satna + Maihar Total</h2>'+table(H,total);
@@ -69,10 +70,26 @@
   const alertSec=document.createElement('section');alertSec.className='slide';alertSec.innerHTML='<h1>Key Alerts एवं Action Points</h1><div class="key-alerts">'+alerts.join('')+'</div><p class="source-note">Alerts official refresh में उपलब्ध verified values पर आधारित हैं; blank या अनुमानित score प्रकाशित नहीं होता।</p>';document.body.insertBefore(alertSec,sec);
 })();
 
+/* Cluster-wise and GP-wise Sub Engineer ranking slides. */
+(function(){
+ const live=window.JGSA3_LIVE||{},map=(window.JGSA_ENGINEER_CLUSTER_MAP||{}).rows||[],gp=live.gp||{},h=gp.headers||[],raw=gp.rows||[];
+ const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),norm=v=>String(v??'').trim().toUpperCase(),ix=re=>h.findIndex(x=>re.test(String(x)));
+ const ni=ix(/gp|panchayat|ग्राम पंचायत|पंचायत/i),ri=ix(/rank|रैंक/i),ci0=ix(/composite|total score|कुल अंक|समग्र/i),ci=ci0>=0?ci0:ix(/^score$|^marks$|स्कोर/i);
+ if(!live.verified||ni<0||ci<0||!map.length)return;
+ const scores=new Map(raw.map(r=>[norm(r[ni]),{score:Number(r[ci]),rank:ri>=0?Number(r[ri]):null}]).filter(x=>x[0]&&Number.isFinite(x[1].score)));
+ const rows=map.map(r=>{const s=scores.get(norm(r.panchayat));return s?{district:norm(r.district),janpad:norm(r.janpad),cluster:r.cluster,engineer:String(r.engineer||'Unmapped'),gp:r.panchayat,score:s.score,gpRank:s.rank}:null}).filter(Boolean);
+ const grade=s=>s>=85?'A+':s>=80?'A':s>=70?'B':s>=60?'C':'D',table=(head,body)=>'<table><thead><tr>'+head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+body.map(r=>'<tr>'+r.map((x,i)=>'<td'+(i===0||typeof x==='number'?' style="font-size:17px;font-weight:900"':'')+'>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>',add=(title,html,note)=>{const s=document.createElement('section');s.className='slide';s.innerHTML='<h1>'+esc(title)+'</h1><div class="card">'+html+'</div><p class="source">'+esc(note)+'</p>';document.body.insertBefore(s,document.currentScript)};
+ const cm=new Map;for(const r of rows){const k=[r.district,r.janpad,r.cluster,r.engineer].join('|||'),x=cm.get(k)||{...r,scores:[]};x.scores.push(r.score);cm.set(k,x)}
+ const clusters=[...cm.values()].map(x=>({...x,count:x.scores.length,avg:x.scores.reduce((a,b)=>a+b,0)/x.scores.length})).sort((a,b)=>b.avg-a.avg).map((x,i)=>({...x,rank:i+1}));
+ for(let i=0;i<clusters.length;i+=12){const a=clusters.slice(i,i+12);add('Cluster-wise उपयंत्री Ranking '+(i/12+1),table(['Rank','जिला','जनपद','Cluster','उपयंत्री','Scored GP','Composite Score','Grade'],a.map(x=>[x.rank,esc(x.district),esc(x.janpad),esc(x.cluster),esc(x.engineer),x.count,x.avg.toFixed(2),grade(x.avg)])),'Score = Cluster के mapped GPs का official composite-score average');}
+ const ranked=rows.sort((a,b)=>b.score-a.score).map((x,i)=>({...x,rank:i+1}));
+ for(let i=0;i<ranked.length;i+=14){const a=ranked.slice(i,i+14);add('GP-wise उपयंत्री Ranking '+(i/14+1),table(['Rank','जिला','जनपद','Cluster','उपयंत्री','GP','Official GP Rank','Score','Grade'],a.map(x=>[x.rank,esc(x.district),esc(x.janpad),esc(x.cluster),esc(x.engineer),esc(x.gp),Number.isFinite(x.gpRank)?x.gpRank:'—',x.score.toFixed(2),grade(x.score)])),'Official JGSA 3.0 GP composite score; कोई अनुमान नहीं');}
+})();
+
 /* Complete official JGSA 3.0 PPT sections.  Values come only from the two
    verified data objects loaded above; no score or financial value is inferred. */
 (function(){
- const live=window.JGSA3_LIVE||{}, mon=window.JGSA3_WORK_MONITOR||{}, rows=Array.isArray(mon.rows)?mon.rows:[];
+ const live=window.JGSA3_LIVE||{}, mon=window.JGSA3_WORK_MONITOR||{}, rows=Array.isArray(mon.rows)?mon.rows:[],scope=document.body.dataset.pptScope||'COMBINED';
  const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const num=v=>Number(v||0), money=v=>num(v).toLocaleString('en-IN',{maximumFractionDigits:0});
  const table=(h,rr)=>'<div class="table-wrap"><table><thead><tr>'+h.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rr.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
@@ -82,7 +99,7 @@
  const FH=['समूह','कार्य','Approved','Ongoing','Completed','Phy. Completed','Wage Sanction','Material Sanction','Total Sanction','Booked Wage','Booked Material','Total Booked','Exp %','Remaining'];
  if(rows.length){
   const districts=aggregate(()=>true,r=>r.district).sort((a,b)=>a.k.localeCompare(b.k));
-  const grand=aggregate(()=>true,()=> 'SATNA + MAIHAR TOTAL');
+  const grand=aggregate(()=>true,()=> scope==='COMBINED'?'SATNA + MAIHAR TOTAL':'जिला '+scope+' TOTAL');
   insert('जिलावार JGSA 3.0 कार्य एवं वित्तीय स्थिति',table(FH,financeRows(districts.concat(grand))),'Official current JGSA 3.0 work-detail: '+(mon.officialDate||'source date unavailable'));
   const janpads=aggregate(()=>true,r=>r.district+' — '+r.janpad).sort((a,b)=>a.k.localeCompare(b.k));
   insert('जनपदवार कार्य एवं वित्तीय स्थिति',table(FH,financeRows(janpads)),'सतना 5 जनपद, मैहर 3 जनपद');
@@ -98,11 +115,11 @@
  const district=n=>['AMARPATAN','MAIHAR','RAMNAGAR'].includes(String(n).trim().toUpperCase())?'MAIHAR':'SATNA';
  if(live.verified&&bni>=0&&bri>=0&&bsi>=0){
   const a=br.map(r=>({n:r[bni],rank:num(r[bri]),score:num(r[bsi])})).filter(x=>x.n&&Number.isFinite(x.rank)).sort((x,y)=>x.rank-y.rank);
-  for(const d of ['SATNA','MAIHAR','TOTAL']){const z=d==='TOTAL'?a:a.filter(x=>district(x.n)===d),out=z.slice(0,5).map(x=>['Top-5',esc(x.n),x.rank,x.score.toFixed(2)]).concat(z.slice(-5).reverse().map(x=>['Bottom-5',esc(x.n),x.rank,x.score.toFixed(2)]));insert(d+' जनपद Top-5 एवं Bottom-5',table(['भाग','जनपद','Official Rank','Official Score'],out),'Official JGSA 3.0 block ranking');}
+  for(const d of (scope==='COMBINED'?['SATNA','MAIHAR','TOTAL']:[scope])){const z=d==='TOTAL'?a:a.filter(x=>district(x.n)===d),out=z.slice(0,5).map(x=>['Top-5',esc(x.n),x.rank,x.score.toFixed(2)]).concat(z.slice(-5).reverse().map(x=>['Bottom-5',esc(x.n),x.rank,x.score.toFixed(2)]));insert(d+' जनपद Top-5 एवं Bottom-5',table(['भाग','जनपद','Official Rank','Official Score'],out),'Official JGSA 3.0 block ranking');}
  }
  const gp=live.gp||{},gh=gp.headers||[],gr=gp.rows||[],gni=find(gh,/gp|panchayat|ग्राम पंचायत|पंचायत/i),gri=find(gh,/rank|रैंक/i),gsi=find(gh,/score|marks|अंक|स्कोर/i),gbi=find(gh,/block|janpad|जनपद|ब्लॉक/i);
  if(live.verified&&gni>=0&&gsi>=0){
   const ga=gr.map(r=>({n:r[gni],j:gbi>=0?r[gbi]:'',rank:gri>=0?num(r[gri]):0,score:num(r[gsi])})).filter(x=>x.n&&Number.isFinite(x.score));
-  for(const d of ['SATNA','MAIHAR']){const z=ga.filter(x=>district(x.j)===d).sort((x,y)=>y.score-x.score),out=z.slice(0,5).map(x=>['Top-5',esc(x.j),esc(x.n),x.rank||'—',x.score.toFixed(2)]).concat(z.slice(-5).reverse().map(x=>['Bottom-5',esc(x.j),esc(x.n),x.rank||'—',x.score.toFixed(2)]));insert(d+' ग्राम पंचायत Top-5 एवं Bottom-5',table(['भाग','जनपद','ग्राम पंचायत','Rank','Score'],out),'Official GP composite score');}
+  for(const d of (scope==='COMBINED'?['SATNA','MAIHAR']:[scope])){const z=ga.filter(x=>district(x.j)===d).sort((x,y)=>y.score-x.score),out=z.slice(0,5).map(x=>['Top-5',esc(x.j),esc(x.n),x.rank||'—',x.score.toFixed(2)]).concat(z.slice(-5).reverse().map(x=>['Bottom-5',esc(x.j),esc(x.n),x.rank||'—',x.score.toFixed(2)]));insert(d+' ग्राम पंचायत Top-5 एवं Bottom-5',table(['भाग','जनपद','ग्राम पंचायत','Rank','Score'],out),'Official GP composite score');}
  }
 })();

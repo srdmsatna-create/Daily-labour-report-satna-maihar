@@ -1,9 +1,11 @@
 {
-  "checkedAt": "2026-12-12T16:14:22.336016+00:00",
+  "checkedAt": "2026-12-12T16:50:06.139222+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "jgsa3_official": {
       "success": true,
+      "skipped": true,
+      "message": "Already verified for today; no repeat download",
       "files": [
         "jgsa3-live-data.js"
       ]
@@ -18,12 +20,16 @@
     },
     "shramik_s58_ongoing": {
       "success": true,
+      "skipped": true,
+      "message": "Already verified for today; no repeat download",
       "files": [
         "shramik-s58-ongoing.js"
       ]
     },
     "shramik_r511_persondays": {
       "success": true,
+      "skipped": true,
+      "message": "Already verified for today; no repeat download",
       "files": [
         "shramik-r511-persondays.js"
       ]
@@ -31,7 +37,7 @@
     "shramik_complete": {
       "success": false,
       "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_shramik_approved.py']' returned non-zero exit status 1.",
-      "errorTail": "verified\r\n  PATAUDA: 2 works verified\r\n  PAWAIYA: 1 works verified\r\n  PHUTAUNDHA: 2 works verified\r\n  PHUTAUNDHI: 1 works verified\r\n  POINDHAKALA: 4 works verified\r\n  PONDI: 6 works verified\r\n  PURAWA: 1 works verified\r\n  RAGAULE: 1 works verified\r\n  RAIGAON: 0 works verified\r\n  RAIPUR: 1 works verified\r\n  RAMASTHAN: 3 works verified\r\n  RAMPUR CHAURASI: 3 works verified\r\n  RANEHI: 17 works verified\r\n  SAGMA: 2 works verified\r\n  SAKARIYA: 1 works verified\r\n  SEMARIA: 1 works verified\r\n  SEMRIKALA: 3 works verified\r\n  SHIVPUR: 5 works verified\r\n  SIJAHATA: 2 works verified\r\n  SOHAS: 1 works verified\r\n  SOHAULA: 13 works verified\r\n  SOHAWAL: 33 works verified\r\n  TIKAR: 13 works verified\r\n  UDAYSAGAR: 1 works verified\r\n  UJARAUNDHA: 1 works verified\r\nJanpad: UNCHAHARA\r\n  AALAMAPUR: 0 works verified\r\n  AKAHA: 0 works verified\r\n  AMADAREE: 4 works verified\r\n  ATARA: 1 works verified\r\n  BAABOOPUR: 0 works verified\r\n  BAANDHEEMAUHAAR: 1 works verified\r\n  BAD_AKHURA: 1 works verified\r\n  BADAKHERA: 11 works verified\r\n  BADARAHA: 3 works verified\r\n  BEERAPUR: 1 works verified\r\n  BHARAHATA: 3 works verified\r\n  BHARAHUT: 2 works verified\r\n  BHATANAVARA: 0 works verified\r\n  BIHATA: 1 works verified\r\n  BRHAREE: 2 works verified\r\n  DEVAAR: 8 works verified\r\n  DEVAGUNA: 5 works verified\r\n  DHANENH: 12 works verified\r\n  GADAULEE: 1 works verified\r\n  GADHAUT: 2 works verified\r\n  GOVARAAVAKALA: 2 works verified\r\n  GOVARAAVAKHURD: 1 works verified\r\n  GUDHA: 7 works verified\r\n  GUDHUVA: 1 works verified\r\n  ICHAUL: 1 works verified\r\n  ITAHAKHOKHARRA: 5 works verified\r\n  JAANKHEE: 1 works verified\r\n  JIGANAHAT: 1 works verified\r\n  KARAHEEKALA: 15 works verified\r\n  KARAHEEKHURD: 4 works verified\r\n  KHAIREE: 1 works verified\r\n  KHOOJHA: 1 works verified\r\n  KORABARA: 1 works verified\r\n  KUDAHAREEKALA: 9 works verified\r\n  KULAGADHEE: 3 works verified\r\n  KULHARIYAAKHURD: 1 works verified\r\n  LAALAPUR: 1 works verified\r\n  LAGARAGAVA: 0 works verified\r\n  LOHARAURA: 1 works verified\r\n  MAANIKAPUR: 1 works verified\r\n  MAHAARAAJAPUR: 0 works verified\r\n  MATAREEPATAURA: 1 works verified\r\n  NANDAHA: 1 works verified\r\n  NARAHATHEE: 0 works verified\r\n  PAHAADEE: 11 works verified\r\n  PARASAMANIYA: 7 works verified\r\n  PATAURA: 0 works verified\r\n  PATHARAHATA: 0 works verified\r\n  PATHARAUDHA: 1 works verified\r\n  PATIHAT: 6 works verified\r\n  PIPAREEKALA: 3 works verified\r\n  PIPARIYA: 7 works verified\r\n  PIPAROKHAR: 1 works verified\r\n  PITHAURAABAAD: 2 works verified\r\n  PODEEGARADA: 1 works verified\r\n  PONDEE: 3 works verified\r\n  PURAINA: 4 works verified\r\n  RAGALA: 0 works verified\r\n  RAMAPURAPATHA: 1 works verified\r\n  RAMAPURAVA: 1 works verified\r\n  SAHIJANAAUBAAREE: 1 works verified\r\n  SAKHAUNHAAKHURD: 4 works verified\r\n  SEMAREE: 1 works verified\r\n  SEMAREE DUBE: 2 works verified\r\n  SHYAAMANAGAR: 2 works verified\r\n  TIGHARA: 2 works verified\r\n  TIGHARAPATHA: 0 works verified\r\n  TUSHAGAVA: 3 works verified\r\n  URADANA: 16 works verified\r\n  VICHAVA: 5 works verified\r\nSUCCESS: 695 current GP details, progress/labour/MR totals validated against 8 Janpads\r\nSUCCESS: 695 GP, 3966 unique MR-issued works, all master work categories. C:\\Users\\welcome\\SRDM_V88_88qfao1x\\clean-origin-main\\gp-emuster-data.js\r\n\nCOMMAND ['scripts_local/update_shramik_niyojan.py']\nShramik Niyojan updated: 8 Janpads, 59 Sub Engineer rows, 695 GP live mandays rows, as on 12-12-2026\r\n\nCOMMAND ['scripts_local/update_shramik_state.py']\nSUCCESS: 52-district Persondays refreshed; labour/MR refreshed\r\n\nCOMMAND ['scripts_local/update_shramik_approved.py']\nTraceback (most recent call last):\r\n  File \"C:\\Users\\welcome\\SRDM_V88_88qfao1x\\clean-origin-main\\scripts_local\\update_shramik_approved.py\", line 55, in <module>\r\n    main()\r\n    ~~~~^^\r\n  File \"C:\\Users\\welcome\\SRDM_V88_88qfao1x\\clean-origin-main\\scripts_local\\update_shramik_approved.py\", line 40, in main\r\n    page.goto(satna_link, wait_until=\"domcontentloaded\", timeout=90000)\r\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\playwright\\sync_api\\_generated.py\", line 9875, in goto\r\n    self._sync(\r\n    ~~~~~~~~~~^\r\n        self._impl_obj.goto(\r\n        ^^^^^^^^^^^^^^^^^^^^\r\n    ...<4 lines>...\r\n        )\r\n        ^\r\n    )\r\n    ^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\playwright\\_impl\\_sync_base.py\", line 115, in _sync\r\n    return task.result()\r\n           ~~~~~~~~~~~^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\playwright\\_impl\\_page.py\", line 560, in goto\r\n    return await self._main_frame.goto(**locals_to_params(locals()))\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\playwright\\_impl\\_frame.py\", line 156, in goto\r\n    await self._channel.send(\r\n        \"goto\", self._navigation_timeout, locals_to_params(locals())\r\n    )\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 76, in send\r\n    return await self._connection.wrap_api_call(\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n    ...<3 lines>...\r\n    )\r\n    ^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 632, in wrap_api_call\r\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\r\nplaywright._impl._errors.Error: Page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\r\nCall log:\r\n  - navigating to \"allwrkexp_dtl_main.aspx?payload=HzZv1HXsjMmPBunduzF2bFhDWqz3qZvbpH7I609dxu--NvYHdS4iqPx75b7_8Mpw4XrlFFWQ9QIEvpu2cd8I3dAURYyqMPeNf5H3eRdDzEkd0OTFI9ZiAm7a1wxQWJ2STEIVcAHrrHobO6QN90Gh10J5hN0qk1Ea6tl1v1HLRGknbr3eZqiHidF7DaHmTKj2BluISclPLOWpV_lRaCEvd9ypUA_Tll3UXb2rlMAJN2ZPZmdYQdcuduaXVUG4AJM9xA5uNqqHk2hfCGjSG1HDNCNmCaf4O-3IRdtSMtE3VXRVe0YoLzg5pBpB1BGofxso\", waiting until \"domcontentloaded\"\r\n\r\n",
+      "errorTail": "ified\r\n  PATAUDA: 2 works verified\r\n  PAWAIYA: 1 works verified\r\n  PHUTAUNDHA: 2 works verified\r\n  PHUTAUNDHI: 1 works verified\r\n  POINDHAKALA: 4 works verified\r\n  PONDI: 6 works verified\r\n  PURAWA: 1 works verified\r\n  RAGAULE: 1 works verified\r\n  RAIGAON: 0 works verified\r\n  RAIPUR: 1 works verified\r\n  RAMASTHAN: 3 works verified\r\n  RAMPUR CHAURASI: 3 works verified\r\n  RANEHI: 17 works verified\r\n  SAGMA: 2 works verified\r\n  SAKARIYA: 1 works verified\r\n  SEMARIA: 1 works verified\r\n  SEMRIKALA: 3 works verified\r\n  SHIVPUR: 5 works verified\r\n  SIJAHATA: 2 works verified\r\n  SOHAS: 1 works verified\r\n  SOHAULA: 13 works verified\r\n  SOHAWAL: 33 works verified\r\n  TIKAR: 13 works verified\r\n  UDAYSAGAR: 1 works verified\r\n  UJARAUNDHA: 1 works verified\r\nJanpad: UNCHAHARA\r\n  AALAMAPUR: 0 works verified\r\n  AKAHA: 0 works verified\r\n  AMADAREE: 4 works verified\r\n  ATARA: 1 works verified\r\n  BAABOOPUR: 0 works verified\r\n  BAANDHEEMAUHAAR: 1 works verified\r\n  BAD_AKHURA: 1 works verified\r\n  BADAKHERA: 11 works verified\r\n  BADARAHA: 3 works verified\r\n  BEERAPUR: 1 works verified\r\n  BHARAHATA: 3 works verified\r\n  BHARAHUT: 2 works verified\r\n  BHATANAVARA: 0 works verified\r\n  BIHATA: 1 works verified\r\n  BRHAREE: 2 works verified\r\n  DEVAAR: 8 works verified\r\n  DEVAGUNA: 5 works verified\r\n  DHANENH: 12 works verified\r\n  GADAULEE: 1 works verified\r\n  GADHAUT: 2 works verified\r\n  GOVARAAVAKALA: 2 works verified\r\n  GOVARAAVAKHURD: 1 works verified\r\n  GUDHA: 7 works verified\r\n  GUDHUVA: 1 works verified\r\n  ICHAUL: 1 works verified\r\n  ITAHAKHOKHARRA: 5 works verified\r\n  JAANKHEE: 1 works verified\r\n  JIGANAHAT: 1 works verified\r\n  KARAHEEKALA: 15 works verified\r\n  KARAHEEKHURD: 4 works verified\r\n  KHAIREE: 1 works verified\r\n  KHOOJHA: 1 works verified\r\n  KORABARA: 1 works verified\r\n  KUDAHAREEKALA: 9 works verified\r\n  KULAGADHEE: 3 works verified\r\n  KULHARIYAAKHURD: 1 works verified\r\n  LAALAPUR: 1 works verified\r\n  LAGARAGAVA: 0 works verified\r\n  LOHARAURA: 1 works verified\r\n  MAANIKAPUR: 1 works verified\r\n  MAHAARAAJAPUR: 0 works verified\r\n  MATAREEPATAURA: 1 works verified\r\n  NANDAHA: 1 works verified\r\n  NARAHATHEE: 0 works verified\r\n  PAHAADEE: 11 works verified\r\n  PARASAMANIYA: 7 works verified\r\n  PATAURA: 0 works verified\r\n  PATHARAHATA: 0 works verified\r\n  PATHARAUDHA: 1 works verified\r\n  PATIHAT: 6 works verified\r\n  PIPAREEKALA: 3 works verified\r\n  PIPARIYA: 7 works verified\r\n  PIPAROKHAR: 1 works verified\r\n  PITHAURAABAAD: 2 works verified\r\n  PODEEGARADA: 1 works verified\r\n  PONDEE: 3 works verified\r\n  PURAINA: 4 works verified\r\n  RAGALA: 0 works verified\r\n  RAMAPURAPATHA: 1 works verified\r\n  RAMAPURAVA: 1 works verified\r\n  SAHIJANAAUBAAREE: 1 works verified\r\n  SAKHAUNHAAKHURD: 4 works verified\r\n  SEMAREE: 1 works verified\r\n  SEMAREE DUBE: 2 works verified\r\n  SHYAAMANAGAR: 2 works verified\r\n  TIGHARA: 2 works verified\r\n  TIGHARAPATHA: 0 works verified\r\n  TUSHAGAVA: 3 works verified\r\n  URADANA: 16 works verified\r\n  VICHAVA: 5 works verified\r\nSUCCESS: 695 current GP details, progress/labour/MR totals validated against 8 Janpads\r\nSUCCESS: 695 GP, 3972 unique MR-issued works, all master work categories. C:\\Users\\welcome\\SRDM_V100_wtm69wn0\\clean-origin-main\\gp-emuster-data.js\r\n\nCOMMAND ['scripts_local/update_shramik_niyojan.py']\nShramik Niyojan updated: 8 Janpads, 59 Sub Engineer rows, 695 GP live mandays rows, as on 12-12-2026\r\n\nCOMMAND ['scripts_local/update_shramik_state.py']\nSUCCESS: 52-district Persondays refreshed; labour/MR refreshed\r\n\nCOMMAND ['scripts_local/update_shramik_approved.py']\nTraceback (most recent call last):\r\n  File \"C:\\Users\\welcome\\SRDM_V100_wtm69wn0\\clean-origin-main\\scripts_local\\update_shramik_approved.py\", line 55, in <module>\r\n    main()\r\n    ~~~~^^\r\n  File \"C:\\Users\\welcome\\SRDM_V100_wtm69wn0\\clean-origin-main\\scripts_local\\update_shramik_approved.py\", line 40, in main\r\n    page.goto(satna_link, wait_until=\"domcontentloaded\", timeout=90000)\r\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\playwright\\sync_api\\_generated.py\", line 9875, in goto\r\n    self._sync(\r\n    ~~~~~~~~~~^\r\n        self._impl_obj.goto(\r\n        ^^^^^^^^^^^^^^^^^^^^\r\n    ...<4 lines>...\r\n        )\r\n        ^\r\n    )\r\n    ^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\playwright\\_impl\\_sync_base.py\", line 115, in _sync\r\n    return task.result()\r\n           ~~~~~~~~~~~^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\playwright\\_impl\\_page.py\", line 560, in goto\r\n    return await self._main_frame.goto(**locals_to_params(locals()))\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\playwright\\_impl\\_frame.py\", line 156, in goto\r\n    await self._channel.send(\r\n        \"goto\", self._navigation_timeout, locals_to_params(locals())\r\n    )\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 76, in send\r\n    return await self._connection.wrap_api_call(\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n    ...<3 lines>...\r\n    )\r\n    ^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 632, in wrap_api_call\r\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\r\nplaywright._impl._errors.Error: Page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\r\nCall log:\r\n  - navigating to \"allwrkexp_dtl_main.aspx?payload=-JrlboA7Ysd2D51TsI1rGu5mrcTAybvk9Y6T6qQU4LMktjVFQ-ku5ELMWNIDgg3WViVmCCxlGEhgMEmvYpUbxoueOwCFcO0zfF0UBkwDcIlt1fPsc58nF7LlnK0E6m3WbHMz0C6MuowOjgQb1dF9PxMFurFSktSTIYKW-AoZNqoXc1EdU4vGhWL2vmW8Y-EmtE9fFe5v_R3Fa9Nq8BKts0ijhlfKQGem8Ko5YtQMPYSZwqTxp5C8TR5z_Qkobua78mvn-25z91Riot4gYzmCE3kgExVxztxdGq_mkVekiAzoGeSbxR15opHb673Xwfx1\", waiting until \"domcontentloaded\"\r\n\r\n",
       "files": [
         "auto-data.js",
         "auto-status.js",
@@ -48,18 +54,24 @@
     },
     "r42_emuster_wagelist": {
       "success": true,
+      "skipped": true,
+      "message": "Already verified for today; no repeat download",
       "files": [
         "data/r42-emuster-wagelist.json"
       ]
     },
     "muster_emb": {
       "success": true,
+      "skipped": true,
+      "message": "Already verified for today; no repeat download",
       "files": [
         "muster-emb-data.js"
       ]
     },
     "pending_mr_fto": {
       "success": true,
+      "skipped": true,
+      "message": "Already verified for today; no repeat download",
       "files": [
         "data/pending-mr-fto.json",
         "data/pending-mr-fto-details.json.gz"
@@ -67,24 +79,24 @@
     },
     "emb_pending": {
       "success": true,
+      "skipped": true,
+      "message": "Already verified for today; no repeat download",
       "files": [
         "data/emb-pending-latest.json"
       ]
     },
-    "yuktdhara_state": {
-      "success": true,
-      "files": [
-        "data/yuktdhara-state-latest.json"
-      ]
-    },
     "yuktdhara_bhuvan": {
       "success": true,
+      "skipped": true,
+      "message": "Already verified for today; no repeat download",
       "files": [
         "yuktdhara-data.js"
       ]
     },
     "yuktdhara": {
       "success": true,
+      "skipped": true,
+      "message": "Already verified for today; no repeat download",
       "files": [
         "yuktdhara-official-data.js",
         "yuktdhara-received-data.js"
@@ -92,30 +104,40 @@
     },
     "pending_wage_payment": {
       "success": true,
+      "skipped": true,
+      "message": "Already verified for today; no repeat download",
       "files": [
         "data/pending-wage-payment-latest.json"
       ]
     },
     "timely_payment": {
       "success": true,
+      "skipped": true,
+      "message": "Already verified for today; no repeat download",
       "files": [
         "data/timely-payment-latest.json"
       ]
     },
     "delayed_compensation": {
       "success": true,
+      "skipped": true,
+      "message": "Already verified for today; no repeat download",
       "files": [
         "data/delayed-compensation-latest.json"
       ]
     },
     "block_statistics": {
       "success": true,
+      "skipped": true,
+      "message": "Already verified for today; no repeat download",
       "files": [
         "vbg-block-stats.js"
       ]
     },
     "statistics_ekyc_material": {
       "success": true,
+      "skipped": true,
+      "message": "Already verified for today; no repeat download",
       "files": [
         "data/statistics-ekyc-material-latest.json"
       ]
@@ -123,7 +145,7 @@
     "mis_612": {
       "success": false,
       "message": "R6.12 convergence feed does not match validated MIS data",
-      "errorTail": "\nCOMMAND ['scripts_local/update_mis_612_work_details.py']\nMIS 6.12 AMARPATAN Approved: 717 rows\r\nMIS 6.12 AMARPATAN Ongoing: 1575 rows\r\nMIS 6.12 AMARPATAN Completed: 10 rows\r\nMIS 6.12 AMARPATAN Physically Completed: 298 rows\r\nMIS 6.12 MAIHAR Approved: 1516 rows\r\nMIS 6.12 MAIHAR Ongoing: 2587 rows\r\nMIS 6.12 MAIHAR Completed: 44 rows\r\nMIS 6.12 MAIHAR Physically Completed: 432 rows\r\nMIS 6.12 RAMNAGAR Approved: 773 rows\r\nMIS 6.12 RAMNAGAR Ongoing: 1067 rows\r\nMIS 6.12 RAMNAGAR Completed: 220 rows\r\nMIS 6.12 RAMNAGAR Physically Completed: 304 rows\r\nMIS 6.12 MAJHGAWAN Approved: 2013 rows\r\nMIS 6.12 MAJHGAWAN Ongoing: 2278 rows\r\nMIS 6.12 MAJHGAWAN Completed: 12 rows\r\nMIS 6.12 MAJHGAWAN Physically Completed: 384 rows\r\nMIS 6.12 NAGOD Approved: 1557 rows\r\nMIS 6.12 NAGOD Ongoing: 2913 rows\r\nMIS 6.12 NAGOD Completed: 91 rows\r\nMIS 6.12 NAGOD Physically Completed: 308 rows\r\nMIS 6.12 RAMPURBAGHELAN Approved: 1995 rows\r\nMIS 6.12 RAMPURBAGHELAN Ongoing: 3674 rows\r\nMIS 6.12 RAMPURBAGHELAN Completed: 108 rows\r\nMIS 6.12 RAMPURBAGHELAN Physically Completed: 551 rows\r\nMIS 6.12 SOHAWAL Approved: 760 rows\r\nMIS 6.12 SOHAWAL Ongoing: 1254 rows\r\nMIS 6.12 SOHAWAL Completed: 3 rows\r\nMIS 6.12 SOHAWAL Physically Completed: 135 rows\r\nMIS 6.12 UNCHAHARA Approved: 982 rows\r\nMIS 6.12 UNCHAHARA Ongoing: 1771 rows\r\nMIS 6.12 UNCHAHARA Completed: 59 rows\r\nMIS 6.12 UNCHAHARA Physically Completed: 297 rows\r\nLoaded legacy NREGA cutoff master: 16981 work codes\r\nUpdated MIS 6.12 work details: 30688 works; engineer mapping 30688/30688; status={'APPROVED': 10313, 'COMPLETED': 547, 'DELETED': 0, 'NEW': 0, 'ONGOING': 17119, 'PHYSICALLY COMPLETED': 2709, 'SUSPENDED': 0}; legacy matched=16972; booked restored=15022; Apr-Jun restored=11264; 2026-12-12T15:29:43.699569+00:00\r\nSUCCESS: MIS 6.12 live work list updated: 30688 rows\r\n",
+      "errorTail": "\nCOMMAND ['scripts_local/update_mis_612_work_details.py']\nMIS 6.12 AMARPATAN Approved: 720 rows\r\nMIS 6.12 AMARPATAN Ongoing: 1590 rows\r\nMIS 6.12 AMARPATAN Completed: 10 rows\r\nMIS 6.12 AMARPATAN Physically Completed: 298 rows\r\nMIS 6.12 MAIHAR Approved: 1548 rows\r\nMIS 6.12 MAIHAR Ongoing: 2590 rows\r\nMIS 6.12 MAIHAR Completed: 44 rows\r\nMIS 6.12 MAIHAR Physically Completed: 432 rows\r\nMIS 6.12 RAMNAGAR Approved: 794 rows\r\nMIS 6.12 RAMNAGAR Ongoing: 1084 rows\r\nMIS 6.12 RAMNAGAR Completed: 220 rows\r\nMIS 6.12 RAMNAGAR Physically Completed: 304 rows\r\nMIS 6.12 MAJHGAWAN Approved: 2071 rows\r\nMIS 6.12 MAJHGAWAN Ongoing: 2288 rows\r\nMIS 6.12 MAJHGAWAN Completed: 12 rows\r\nMIS 6.12 MAJHGAWAN Physically Completed: 393 rows\r\nMIS 6.12 NAGOD Approved: 1571 rows\r\nMIS 6.12 NAGOD Ongoing: 2934 rows\r\nMIS 6.12 NAGOD Completed: 91 rows\r\nMIS 6.12 NAGOD Physically Completed: 308 rows\r\nMIS 6.12 RAMPURBAGHELAN Approved: 2044 rows\r\nMIS 6.12 RAMPURBAGHELAN Ongoing: 3700 rows\r\nMIS 6.12 RAMPURBAGHELAN Completed: 108 rows\r\nMIS 6.12 RAMPURBAGHELAN Physically Completed: 551 rows\r\nMIS 6.12 SOHAWAL Approved: 797 rows\r\nMIS 6.12 SOHAWAL Ongoing: 1264 rows\r\nMIS 6.12 SOHAWAL Completed: 3 rows\r\nMIS 6.12 SOHAWAL Physically Completed: 135 rows\r\nMIS 6.12 UNCHAHARA Approved: 1004 rows\r\nMIS 6.12 UNCHAHARA Ongoing: 1777 rows\r\nMIS 6.12 UNCHAHARA Completed: 63 rows\r\nMIS 6.12 UNCHAHARA Physically Completed: 297 rows\r\nLoaded legacy NREGA cutoff master: 16981 work codes\r\nUpdated MIS 6.12 work details: 31045 works; engineer mapping 31045/31045; status={'APPROVED': 10549, 'COMPLETED': 551, 'DELETED': 0, 'NEW': 0, 'ONGOING': 17227, 'PHYSICALLY COMPLETED': 2718, 'SUSPENDED': 0}; legacy matched=16981; booked restored=15023; Apr-Jun restored=11269; 2026-12-12T16:34:52.170350+00:00\r\nSUCCESS: MIS 6.12 live work list updated: 31045 rows\r\n",
       "files": [
         "data/Ongoing_Works_dynamic_work_details_latest.csv",
         "data/mis-6.12-status.json",
@@ -134,12 +156,16 @@
     },
     "pmay_janpad_summary": {
       "success": true,
+      "skipped": true,
+      "message": "Already verified for today; no repeat download",
       "files": [
         "pmay-janpad-summary-data.js"
       ]
     },
     "yuktdhara_today_sources": {
       "success": true,
+      "skipped": true,
+      "message": "Already verified for today; no repeat download",
       "files": [
         "shramik-gp-progress-data.js",
         "gp-emuster-data.js"
@@ -147,56 +173,66 @@
     },
     "yuktdhara_mr_labour_history": {
       "success": true,
+      "skipped": true,
+      "message": "Already verified for today; no repeat download",
       "files": [
         "data/yuktdhara-mr-labour-history.json"
       ]
     },
     "pmayg_physical": {
       "success": true,
+      "skipped": true,
+      "message": "Already verified for today; no repeat download",
       "files": [
         "data/pmayg-physical-latest.json"
       ]
     },
     "pmayg": {
       "success": true,
+      "skipped": true,
+      "message": "Already verified for today; no repeat download",
       "files": [
         "data/pmayg-latest.json"
       ]
     },
     "above75": {
       "success": true,
+      "skipped": true,
+      "message": "Already verified for today; no repeat download",
       "files": [
         "data/above75-latest.json"
       ]
     },
     "planner": {
       "success": true,
+      "skipped": true,
+      "message": "Already verified for today; no repeat download",
       "files": [
         "planner-portal-data.js"
       ]
     },
     "secure_ts": {
       "success": true,
+      "skipped": true,
+      "message": "Already verified for today; no repeat download",
       "files": [
         "secure-ts-data.js",
         "secure-ts-yuktadhara-data.js",
         "data/secure-ts-yuktadhara-fy2026-27.json"
       ]
     },
-    "r37_secure_register": {
-      "success": true,
-      "files": [
-        "data/r37-secure-register.json"
-      ]
-    },
     "secure_yd_as": {
       "success": true,
+      "skipped": true,
+      "message": "Already verified for today; no repeat download",
       "files": [
         "data/secure-as-yuktdhara.json"
       ]
     },
     "r617_secure_bhuvan": {
       "success": true,
+      "skipped": true,
+      "message": "Already verified for today; no repeat download",
       "files": [
         "data/r617-secure-bhuvan.json"
       ]
@@ -204,7 +240,7 @@
     "as_geotag_before": {
       "success": false,
       "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_as_geotag_before.py']' timed out after 900 seconds",
-      "errorTail": "\nCOMMAND ['scripts_local/update_as_geotag_before.py']\nSearch AMARPATAN\r\n  official rows: 549\r\n  checked YD candidates: 20\r\n  checked YD candidates: 40\r\n  checked YD candidates: 60\r\n  checked YD candidates: 80\r\n  checked YD candidates: 100\r\nSearch MAIHAR\r\n  official rows: 0\r\nSearch MAJHGAWAN\r\n  official rows: 0\r\nSearch NAGOD\r\n  official rows: 1411\r\n  checked YD candidates: 120\r\n  checked YD candidates: 140\r\n  checked YD candidates: 160\r\n  checked YD candidates: 180\r\n  checked YD candidates: 200\r\n  checked YD candidates: 220\r\n  checked YD candidates: 240\r\nSearch RAMNAGAR\r\n  official rows: 774\r\n  checked YD candidates: 260\r\n  checked YD candidates: 280\r\n  checked YD candidates: 300\r\n  checked YD candidates: 320\r\n  checked YD candidates: 340\r\n  checked YD candidates: 360\r\n  checked YD candidates: 380\r\n  checked YD candidates: 400\r\n  checked YD candidates: 420\r\n  checked YD candidates: 440\r\n  checked YD candidates: 460\r\nSearch RAMPUR BAGHELAN\r\n  official rows: 0\r\nSearch SATNA\r\n  official rows: 641\r\n  checked YD candidates: 480\r\n  checked YD candidates: 500\r\n  checked YD candidates: 520\r\n  checked YD candidates: 540\r\n  checked YD candidates: 560\r\n",
+      "errorTail": "\nCOMMAND ['scripts_local/update_as_geotag_before.py']\nSearch AMARPATAN\r\n  official rows: 549\r\n  checked YD candidates: 20\r\n  checked YD candidates: 40\r\n  checked YD candidates: 60\r\n  checked YD candidates: 80\r\n  checked YD candidates: 100\r\nSearch MAIHAR\r\n  official rows: 956\r\n  checked YD candidates: 120\r\n  checked YD candidates: 140\r\n  checked YD candidates: 160\r\n  checked YD candidates: 180\r\n  checked YD candidates: 200\r\n  checked YD candidates: 220\r\n  checked YD candidates: 240\r\n  checked YD candidates: 260\r\n  checked YD candidates: 280\r\n  checked YD candidates: 300\r\n  checked YD candidates: 320\r\n  checked YD candidates: 340\r\n  checked YD candidates: 360\r\n  checked YD candidates: 380\r\n  checked YD candidates: 400\r\n  checked YD candidates: 420\r\nSearch MAJHGAWAN\r\n  official rows: 887\r\n  checked YD candidates: 440\r\n  checked YD candidates: 460\r\n  checked YD candidates: 480\r\n  checked YD candidates: 500\r\n  checked YD candidates: 520\r\n  checked YD candidates: 540\r\n  checked YD candidates: 560\r\n  checked YD candidates: 580\r\n  checked YD candidates: 600\r\n",
       "files": [
         "data/as-geotag-before-latest.json",
         "data/yuktdhara-sanction-dates.json",
@@ -214,14 +250,34 @@
     },
     "ek_bagiya_payment": {
       "success": true,
+      "skipped": true,
+      "message": "Already verified for today; no repeat download",
       "files": [
         "data/ek-bagiya-payment-latest.json"
       ]
     },
     "rejected_wage": {
       "success": true,
+      "skipped": true,
+      "message": "Already verified for today; no repeat download",
       "files": [
         "data/rejected-wage-latest.json"
+      ]
+    },
+    "anushravan_sipri": {
+      "success": false,
+      "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_anushravan_sipri.py']' returned non-zero exit status 1.",
+      "errorTail": "\nCOMMAND ['scripts_local/update_anushravan_sipri.py']\nTraceback (most recent call last):\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 1320, in do_open\r\n    h.request(req.get_method(), req.selector, req.data, headers,\r\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n              encode_chunked=req.has_header('Transfer-encoding'))\r\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\http\\client.py\", line 1386, in request\r\n    self._send_request(method, url, body, headers, encode_chunked)\r\n    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\http\\client.py\", line 1432, in _send_request\r\n    self.endheaders(body, encode_chunked=encode_chunked)\r\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\http\\client.py\", line 1381, in endheaders\r\n    self._send_output(message_body, encode_chunked=encode_chunked)\r\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\http\\client.py\", line 1141, in _send_output\r\n    self.send(msg)\r\n    ~~~~~~~~~^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\http\\client.py\", line 1085, in send\r\n    self.connect()\r\n    ~~~~~~~~~~~~^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\http\\client.py\", line 1527, in connect\r\n    self.sock = self._context.wrap_socket(self.sock,\r\n                ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^\r\n                                          server_hostname=server_hostname)\r\n                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\ssl.py\", line 455, in wrap_socket\r\n    return self.sslsocket_class._create(\r\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\r\n        sock=sock,\r\n        ^^^^^^^^^^\r\n    ...<5 lines>...\r\n        session=session\r\n        ^^^^^^^^^^^^^^^\r\n    )\r\n    ^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\ssl.py\", line 1076, in _create\r\n    self.do_handshake()\r\n    ~~~~~~~~~~~~~~~~~^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\ssl.py\", line 1372, in do_handshake\r\n    self._sslobj.do_handshake()\r\n    ~~~~~~~~~~~~~~~~~~~~~~~~~^^\r\nssl.SSLError: [SSL: UNSAFE_LEGACY_RENEGOTIATION_DISABLED] unsafe legacy renegotiation disabled (_ssl.c:1082)\r\n\r\nDuring handling of the above exception, another exception occurred:\r\n\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\welcome\\SRDM_V100_wtm69wn0\\clean-origin-main\\scripts_local\\update_anushravan_sipri.py\", line 86, in <module>\r\n    if __name__=='__main__':main()\r\n                            ~~~~^^\r\n  File \"C:\\Users\\welcome\\SRDM_V100_wtm69wn0\\clean-origin-main\\scripts_local\\update_anushravan_sipri.py\", line 37, in main\r\n    base,token=source_config();api=base+'/JalRekhaAnushrawan'\r\n               ~~~~~~~~~~~~~^^\r\n  File \"C:\\Users\\welcome\\SRDM_V100_wtm69wn0\\clean-origin-main\\scripts_local\\update_anushravan_sipri.py\", line 26, in source_config\r\n    html=get(HOME);m=re.search(r'src=[\"\\']([^\"\\']*main-[^\"\\']+\\.js)',html,re.I)\r\n  File \"C:\\Users\\welcome\\SRDM_V100_wtm69wn0\\clean-origin-main\\scripts_local\\update_anushravan_sipri.py\", line 15, in get\r\n    with urllib.request.urlopen(req,timeout=120) as r:return r.read().decode('utf-8','ignore')\r\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 187, in urlopen\r\n    return opener.open(url, data, timeout)\r\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 487, in open\r\n    response = self._open(req, data)\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 504, in _open\r\n    result = self._call_chain(self.handle_open, protocol, protocol +\r\n                              '_open', req)\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 464, in _call_chain\r\n    result = func(*args)\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 1368, in https_open\r\n    return self.do_open(http.client.HTTPSConnection, req,\r\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n                        context=self._context)\r\n                        ^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 1323, in do_open\r\n    raise URLError(err)\r\nurllib.error.URLError: <urlopen error [SSL: UNSAFE_LEGACY_RENEGOTIATION_DISABLED] unsafe legacy renegotiation disabled (_ssl.c:1082)>\r\n",
+      "files": [
+        "anushravan-sipri-data.js"
+      ]
+    },
+    "sugam_samparkta": {
+      "success": false,
+      "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_sugam_samparkta.py']' returned non-zero exit status 1.",
+      "errorTail": "\nCOMMAND ['scripts_local/update_sugam_samparkta.py']\nTraceback (most recent call last):\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 1320, in do_open\r\n    h.request(req.get_method(), req.selector, req.data, headers,\r\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n              encode_chunked=req.has_header('Transfer-encoding'))\r\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\http\\client.py\", line 1386, in request\r\n    self._send_request(method, url, body, headers, encode_chunked)\r\n    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\http\\client.py\", line 1432, in _send_request\r\n    self.endheaders(body, encode_chunked=encode_chunked)\r\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\http\\client.py\", line 1381, in endheaders\r\n    self._send_output(message_body, encode_chunked=encode_chunked)\r\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\http\\client.py\", line 1141, in _send_output\r\n    self.send(msg)\r\n    ~~~~~~~~~^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\http\\client.py\", line 1085, in send\r\n    self.connect()\r\n    ~~~~~~~~~~~~^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\http\\client.py\", line 1527, in connect\r\n    self.sock = self._context.wrap_socket(self.sock,\r\n                ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^\r\n                                          server_hostname=server_hostname)\r\n                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\ssl.py\", line 455, in wrap_socket\r\n    return self.sslsocket_class._create(\r\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\r\n        sock=sock,\r\n        ^^^^^^^^^^\r\n    ...<5 lines>...\r\n        session=session\r\n        ^^^^^^^^^^^^^^^\r\n    )\r\n    ^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\ssl.py\", line 1076, in _create\r\n    self.do_handshake()\r\n    ~~~~~~~~~~~~~~~~~^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\ssl.py\", line 1372, in do_handshake\r\n    self._sslobj.do_handshake()\r\n    ~~~~~~~~~~~~~~~~~~~~~~~~~^^\r\nssl.SSLError: [SSL: UNSAFE_LEGACY_RENEGOTIATION_DISABLED] unsafe legacy renegotiation disabled (_ssl.c:1082)\r\n\r\nDuring handling of the above exception, another exception occurred:\r\n\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\welcome\\SRDM_V100_wtm69wn0\\clean-origin-main\\scripts_local\\update_sugam_samparkta.py\", line 58, in <module>\r\n    if __name__=='__main__':main()\r\n                            ~~~~^^\r\n  File \"C:\\Users\\welcome\\SRDM_V100_wtm69wn0\\clean-origin-main\\scripts_local\\update_sugam_samparkta.py\", line 37, in main\r\n    summary=post('Get_ProposedRoad_CountDashboard_RIMS',{'dist_cd':code,'approval_status':0})\r\n  File \"C:\\Users\\welcome\\SRDM_V100_wtm69wn0\\clean-origin-main\\scripts_local\\update_sugam_samparkta.py\", line 16, in post\r\n    with urllib.request.urlopen(req,timeout=180) as r:data=json.load(r)\r\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 187, in urlopen\r\n    return opener.open(url, data, timeout)\r\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 487, in open\r\n    response = self._open(req, data)\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 504, in _open\r\n    result = self._call_chain(self.handle_open, protocol, protocol +\r\n                              '_open', req)\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 464, in _call_chain\r\n    result = func(*args)\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 1368, in https_open\r\n    return self.do_open(http.client.HTTPSConnection, req,\r\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n                        context=self._context)\r\n                        ^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 1323, in do_open\r\n    raise URLError(err)\r\nurllib.error.URLError: <urlopen error [SSL: UNSAFE_LEGACY_RENEGOTIATION_DISABLED] unsafe legacy renegotiation disabled (_ssl.c:1082)>\r\n",
+      "files": [
+        "sugam-samparkta-data.js"
       ]
     }
   },

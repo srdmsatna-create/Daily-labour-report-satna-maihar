@@ -48,11 +48,28 @@ GROUPS=[
  ('ek_bagiya_payment',[['scripts_local/update_ek_bagiya_payment.py']],['data/ek-bagiya-payment-latest.json']),
  ('rejected_wage',[['scripts/update_rejected_wage.py']],['data/rejected-wage-latest.json'])
 ]
+# SIPRI reports are normal daily groups.  Keeping them here prevents the
+# installer from downloading them a second time after the all-report pass.
+GROUPS.extend([
+ ('anushravan_sipri',[['scripts_local/update_anushravan_sipri.py']],['anushravan-sipri-data.js']),
+ ('sugam_samparkta',[['scripts_local/update_sugam_samparkta.py']],['sugam-samparkta-data.js']),
+])
+# These obsolete menu reports were explicitly retired.  Do not spend daily
+# portal time refreshing hidden/removed R-3.4 or R-3.7 feeds.
+GROUPS=[item for item in GROUPS if item[0] not in {'yuktdhara_state','r37_secure_register'}]
 OUTPUTS=list(dict.fromkeys(f for _,_,files in GROUPS for f in files))+['all-tabs-auto-status.json']
 def data(path):
  s=path.read_text(encoding='utf-8-sig').strip()
  return json.loads(s.split('=',1)[1].strip().rstrip(';') if path.suffix=='.js' else s)
 def validate(group,root):
+ if group=='anushravan_sipri':
+  d=data(root/'anushravan-sipri-data.js')
+  if not d.get('verified') or d.get('officialDate')!=datetime.now(IST).strftime('%d-%m-%Y'):raise ValueError('Current official SIPRI Anushravan snapshot required')
+  if len(d.get('janpadRows',[]))!=8 or not d.get('engineerRows') or not d.get('categoryRows') or not d.get('engineerCategoryRows'):raise ValueError('Anushravan Janpad/Sub Engineer/category detail incomplete')
+ elif group=='sugam_samparkta':
+  d=data(root/'sugam-samparkta-data.js')
+  if not d.get('verified') or d.get('officialDate')!=datetime.now(IST).strftime('%d-%m-%Y'):raise ValueError('Current official Sugam Samparkta snapshot required')
+  if len(d.get('janpadRows',[]))!=8 or not d.get('engineerRows') or not d.get('detailRows'):raise ValueError('Sugam Janpad/Sub Engineer detail incomplete')
  if group=='jgsa3_official':
   d=data(root/'jgsa3-live-data.js')
   if not d.get('verified') or d.get('officialDate')!=datetime.now(IST).strftime('%d-%m-%Y') or len(d.get('block',{}).get('rows',[]))<8:raise ValueError('Current official JGSA 3.0 block ranking required')
@@ -342,7 +359,26 @@ def refresh_group(group,commands,files,root=ROOT,executor=None,validator=validat
   return {'success':False,'message':str(e),'errorTail':tail,'files':files}
 def main():
  states={}
+ prior={}
+ try:
+  old=json.loads((ROOT/'all-tabs-auto-status.json').read_text(encoding='utf-8'))
+  checked=datetime.fromisoformat(old.get('checkedAt','')).astimezone(IST).date()
+  if checked==datetime.now(IST).date():prior=old.get('reports',{})
+ except Exception:pass
  for i,(group,commands,files) in enumerate(GROUPS,1):
+  print(f'[{i}/{len(GROUPS)}] Check {group}',flush=True)
+  # A restarted updater must not repeat a report that already has a complete
+  # current-day verified snapshot.  Validation is the gate: stale, partial or
+  # failed sources still run normally and retain the previous verified files
+  # if their retry fails.
+  try:
+   if not prior.get(group,{}).get('success'):raise ValueError('no successful current-day checkpoint')
+   validate(group,ROOT)
+   states[group]={'success':True,'skipped':True,'message':'Already verified for today; no repeat download','files':files}
+   print(group+': SKIPPED — already verified for today',flush=True)
+   continue
+  except Exception as precheck:
+   print(group+': refresh required — '+str(precheck),flush=True)
   print(f'[{i}/{len(GROUPS)}] Refresh {group}',flush=True)
   states[group]=refresh_group(group,commands,files)
   print(group+': '+('SUCCESS' if states[group]['success'] else 'FAILED — previous verified files restored'),flush=True)

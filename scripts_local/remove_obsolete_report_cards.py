@@ -32,4 +32,15 @@ elif '</body>' in text.lower():
 else:
     text+='\n'+block+'\n'
 page.write_text(text,encoding='utf-8')
+# Remove the old R-3.4 entry points embedded inside Yuktdhara modules as well;
+# otherwise the retired report can reappear after the module renders.
+for name in ('yuktdhara-subengineer.js','yuktdhara-module.js'):
+    path=root/name
+    if not path.is_file():continue
+    source=path.read_text(encoding='utf-8')
+    if name=='yuktdhara-subengineer.js':
+        source='\n'.join(line for line in source.splitlines() if "stateLink" not in line)+"\n"
+    else:
+        source=source.replace('<a class="yukt-btn secondary" href="yuktdhara-state.html">R-3.4 — युक्तधारा • 52 जिले</a>','')
+    path.write_text(source,encoding='utf-8')
 print('Removed menu cards: R-3.4, R-3.7, R-3.9, R-7.9')
