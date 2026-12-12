@@ -15,8 +15,8 @@ from pathlib import Path
 
 HOST = 'vbgramgrep.dord.gov.in'
 PROBE = os.environ.get('VBGRAM_AUTH_URL', '').strip() or (
-    'https://vbgramgrep.dord.gov.in/VBGRAMG/dynamic_work_details.aspx?payload='
-    'YL7LCe001h9FHBoOuTtmr8ihF3GutuJlR4euhIYZiFTTmu6PMGDs2ujZ66S61WQDfKtYFzd8a7KKjiMPSn5GiFkZG3OckIaAvbsxdeh9P6CVed-X0QRKY8-APjlqWillfYqVUCkFRgnKQMEk7QjR7EV9FteCTnyMlAjrob7mf4Gf6B9S3Ld_-yhPIz9Rcd_r')
+    'https://vbgramgrep.dord.gov.in/VBGRAMG/dpc_sms_new.aspx?payload='
+    'c_dCXx6L-IMkcEdlRICw87o-OWrumZUuTOVJCtXMwo49VCcKVJKknrfE_4qO0AT_WQTG3yWM7D1kNUU7DSpTx1H8j3SYUjwu3q4dQX_CfBdu4ni8Iou1EYozxNZb5rwNvD2JMp78Hx-qNCdsq3ux6X1MITBA5uUF3gtds07lUIHnl4ONcwgjtjtzvWYQ0UDGVInRFjvVbtwWWXI7s8-I3jU8QwBBMeYwU7dbbckRQbgR_S8b6XGjuQ6EwEUi4ba3pW06r3n-L-iVwCLbYfyloXs1UzJGGw9YBlOFBm-hlzE')
 base = Path(os.environ.get('LOCALAPPDATA', str(Path.home()))) / 'SRDM_DAILY_BACKUP'
 state_file = base / 'vbgram_session.json'
 profile = base / 'vbgram_browser_profile'

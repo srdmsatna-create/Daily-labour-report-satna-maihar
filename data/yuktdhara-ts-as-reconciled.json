@@ -2,8 +2,68 @@
   "schemaVersion": 1,
   "method": "work-code union: SECURE register + R6.12 official sanction dates",
   "startDate": "2026-10-01",
-  "generatedAt": "2026-12-11T03:20:41.238572+00:00",
+  "generatedAt": "2026-12-12T04:06:08.501988+00:00",
   "tsWorks": [
+    {
+      "district": "Satna",
+      "block": "Majhgawan",
+      "blockCode": "1712001",
+      "panchayat": "SINGHPUR",
+      "panchayatCode": "1712001001",
+      "workCode": "1712001001/WC/VB/YD/22012035355173",
+      "workName": "Boldar Chek Nirman Jhinna Nala Karaula Singhpur",
+      "tsNo": "84090",
+      "tsDate": "2026-12-11",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Majhgawan",
+      "blockCode": "1712001",
+      "panchayat": "SINGHPUR",
+      "panchayatCode": "1712001001",
+      "workCode": "1712001001/WC/VB/YD/22012035355179",
+      "workName": "Boldar Chek Nirman Ramnaresh Ke Khet ke Pass Singhpur",
+      "tsNo": "84125",
+      "tsDate": "2026-12-11",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Majhgawan",
+      "blockCode": "1712001",
+      "panchayat": "SINGHPUR",
+      "panchayatCode": "1712001001",
+      "workCode": "1712001001/WC/VB/YD/22012035355181",
+      "workName": "gobiyan nirman jhinnan nala Karaula Singhpur",
+      "tsNo": "84236",
+      "tsDate": "2026-12-11",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Majhgawan",
+      "blockCode": "1712001",
+      "panchayat": "SINGHPUR",
+      "panchayatCode": "1712001001",
+      "workCode": "1712001001/WC/VB/YD/22012035355184",
+      "workName": "Gaibiyan Nirman Jhinna Lala me Singhpur",
+      "tsNo": "84104",
+      "tsDate": "2026-12-11",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Majhgawan",
+      "blockCode": "1712001",
+      "panchayat": "SINGHPUR",
+      "panchayatCode": "1712001001",
+      "workCode": "1712001001/WC/VB/YD/22012035355185",
+      "workName": "Gaibiyan Nirman Talab Ke Niche Singhpur",
+      "tsNo": "84083",
+      "tsDate": "2026-12-11",
+      "source": "SECURE TS"
+    },
     {
       "district": "Satna",
       "block": "Majhgawan",
@@ -991,6 +1051,18 @@
       "blockCode": "1712001",
       "panchayat": "TERHIPATAMANIYA",
       "panchayatCode": "1712001069",
+      "workCode": "1712001069/IF/VB/YD/22012035677733",
+      "workName": "Contruction of Cattle Shelter fo Individual Shiv Narayan  Shyam lal Tedhi Patwaniya",
+      "tsNo": "84109",
+      "tsDate": "2026-12-11",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Majhgawan",
+      "blockCode": "1712001",
+      "panchayat": "TERHIPATAMANIYA",
+      "panchayatCode": "1712001069",
       "workCode": "1712001069/WC/VB/YD/22012035346543",
       "workName": "HANDPAMP SOKPIT NIRMAN SATTIDAI KE PASS PURANEKHER TEDHI PATWANIY",
       "tsNo": "65931",
@@ -1361,6 +1433,30 @@
       "district": "Satna",
       "block": "Majhgawan",
       "blockCode": "1712001",
+      "panchayat": "HARIHARPUR",
+      "panchayatCode": "1712001093",
+      "workCode": "1712001093/WC/VB/YD/22012035356045",
+      "workName": "Roof top rain water harwesting panchyat bhawan hariharpur",
+      "tsNo": "83320",
+      "tsDate": "2026-12-11",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Majhgawan",
+      "blockCode": "1712001",
+      "panchayat": "HARIHARPUR",
+      "panchayatCode": "1712001093",
+      "workCode": "1712001093/WC/VB/YD/22012035356052",
+      "workName": "Dugwell recharge structure seva sahkari samiti ke pass wale koop me gp hariharpur",
+      "tsNo": "83329",
+      "tsDate": "2026-12-11",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Majhgawan",
+      "blockCode": "1712001",
       "panchayat": "PALDEV",
       "panchayatCode": "1712001095",
       "workCode": "1712001095/WC/VB/YD/22012035341969",
@@ -1406,15 +1502,6 @@
       "source": "SECURE TS"
     },
     {
-      "workCode": "1712002002/AV/VB/YD/22012034672766",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "SEMARIA",
-      "status": "Approved",
-      "tsDate": "2026-11-02",
-      "source": "R6.12"
-    },
-    {
       "district": "Satna",
       "block": "Sohawal",
       "blockCode": "1712002",
@@ -1425,15 +1512,6 @@
       "tsNo": "15887",
       "tsDate": "2026-10-31",
       "source": "SECURE TS"
-    },
-    {
-      "workCode": "1712002006/RC/VB/YD/22012034857914",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "MANAKAHARI",
-      "status": "Approved",
-      "tsDate": "2026-11-02",
-      "source": "R6.12"
     },
     {
       "district": "Satna",
@@ -1458,15 +1536,6 @@
       "tsNo": "71855",
       "tsDate": "2026-12-05",
       "source": "SECURE TS"
-    },
-    {
-      "workCode": "1712002008/RC/VB/YD/22012034856426",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "PONDI",
-      "status": "Approved",
-      "tsDate": "2026-10-27",
-      "source": "R6.12"
     },
     {
       "district": "Satna",
@@ -1529,15 +1598,6 @@
       "source": "SECURE TS"
     },
     {
-      "workCode": "1712002011/RC/VB/YD/22012034856532",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "UJARAUNDHA",
-      "status": "Ongoing",
-      "tsDate": "2026-10-27",
-      "source": "R6.12"
-    },
-    {
       "district": "Satna",
       "block": "Sohawal",
       "blockCode": "1712002",
@@ -1598,15 +1658,6 @@
       "source": "SECURE TS"
     },
     {
-      "workCode": "1712002016/RC/VB/YD/22012034857942",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "PURAWA",
-      "status": "Approved",
-      "tsDate": "2026-10-30",
-      "source": "R6.12"
-    },
-    {
       "district": "Satna",
       "block": "Sohawal",
       "blockCode": "1712002",
@@ -1619,15 +1670,6 @@
       "source": "SECURE TS"
     },
     {
-      "workCode": "1712002017/RC/VB/YD/22012034856526",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "RANEHI",
-      "status": "Ongoing",
-      "tsDate": "2026-10-27",
-      "source": "R6.12"
-    },
-    {
       "district": "Satna",
       "block": "Sohawal",
       "blockCode": "1712002",
@@ -1637,6 +1679,42 @@
       "workName": "सामुदायिक नाडेप निर्माण कार्य बजरंगबली मंदिर के पास ग्राम सोनौर पंचायत कंचनपुर",
       "tsNo": "24641",
       "tsDate": "2026-11-04",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "KANCHANPUR",
+      "panchayatCode": "1712002018",
+      "workCode": "1712002018/WC/VB/YD/22012035356305",
+      "workName": "रूफ वाटर हारवेटिंग सामुदायिक स्‍वच्‍छता परिसर सोनौर पंचायत कंचनपुर",
+      "tsNo": "85237",
+      "tsDate": "2026-12-11",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "KANCHANPUR",
+      "panchayatCode": "1712002018",
+      "workCode": "1712002018/WC/VB/YD/22012035356308",
+      "workName": "सामुदायिक सोकपिट निर्माण कार्य जंगलाल प्रजापति के घर के आगे नाली के अंत मे ग्राम पंचायत कंचनपुर",
+      "tsNo": "85243",
+      "tsDate": "2026-12-11",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "KANCHANPUR",
+      "panchayatCode": "1712002018",
+      "workCode": "1712002018/WC/VB/YD/22012035356310",
+      "workName": "सामुदायिक सोकपिट निर्माण कार्य कुम्‍हरान बस्‍ती मे नाली के अंतिम मे बसंतलाल के  ग्राम पंचायत कंचनपुर",
+      "tsNo": "85249",
+      "tsDate": "2026-12-11",
       "source": "SECURE TS"
     },
     {
@@ -1760,33 +1838,6 @@
       "source": "SECURE TS"
     },
     {
-      "workCode": "1712002026/RC/VB/YD/22012034856535",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "BARAHANA",
-      "status": "Ongoing",
-      "tsDate": "2026-10-27",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712002027/RC/VB/YD/22012034856108",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "GORAIYA",
-      "status": "Ongoing",
-      "tsDate": "2026-10-27",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712002028/RC/VB/YD/22012034856534",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "DIDAUNDH",
-      "status": "Ongoing",
-      "tsDate": "2026-10-27",
-      "source": "R6.12"
-    },
-    {
       "district": "Satna",
       "block": "Sohawal",
       "blockCode": "1712002",
@@ -1847,15 +1898,6 @@
       "source": "SECURE TS"
     },
     {
-      "workCode": "1712002033/RC/VB/YD/22012034857969",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "HATI",
-      "status": "Ongoing",
-      "tsDate": "2026-10-30",
-      "source": "R6.12"
-    },
-    {
       "district": "Satna",
       "block": "Sohawal",
       "blockCode": "1712002",
@@ -1878,24 +1920,6 @@
       "tsNo": "14663",
       "tsDate": "2026-10-30",
       "source": "SECURE TS"
-    },
-    {
-      "workCode": "1712002035/RC/VB/YD/22012034856668",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "DHAURAHARA",
-      "status": "Ongoing",
-      "tsDate": "2026-10-27",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712002036/RC/VB/YD/22012034856723",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "MUDAHA",
-      "status": "Ongoing",
-      "tsDate": "2026-10-27",
-      "source": "R6.12"
     },
     {
       "district": "Satna",
@@ -1937,6 +1961,18 @@
       "district": "Satna",
       "block": "Sohawal",
       "blockCode": "1712002",
+      "panchayat": "NADNA",
+      "panchayatCode": "1712002040",
+      "workCode": "1712002040/RS/VB/YD/22012035142217",
+      "workName": "सामुदायिक नाडेप निर्माण कार्य हास्पिटल के बगल मे ग्राम सुसुआर पंचायत नदना",
+      "tsNo": "84918",
+      "tsDate": "2026-12-11",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
       "panchayat": "SOHAULA",
       "panchayatCode": "1712002041",
       "workCode": "1712002041/RS/VB/YD/22012035143286",
@@ -1958,40 +1994,28 @@
       "source": "SECURE TS"
     },
     {
-      "workCode": "1712002042/AV/VB/YD/22012034672751",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "MASANAHA",
-      "status": "Ongoing",
-      "tsDate": "2026-10-30",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712002043/AV/VB/YD/22012034673429",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "RAIGAON",
-      "status": "Ongoing",
-      "tsDate": "2026-11-10",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712002043/RC/VB/YD/22012034858580",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "RAIGAON",
-      "status": "Ongoing",
-      "tsDate": "2026-11-10",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712002044/RC/VB/YD/22012034858574",
-      "district": "SATNA",
-      "block": "SATNA",
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
       "panchayat": "DANDITOLA",
-      "status": "Ongoing",
-      "tsDate": "2026-11-16",
-      "source": "R6.12"
+      "panchayatCode": "1712002044",
+      "workCode": "1712002044/WC/VB/YD/22012035356320",
+      "workName": "सामुदायिक सोकपिट निर्माण कार्य आंगनबाडी भवन के पास ग्राम पंचायत डांडीटोला",
+      "tsNo": "85251",
+      "tsDate": "2026-12-11",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "DANDITOLA",
+      "panchayatCode": "1712002044",
+      "workCode": "1712002044/WC/VB/YD/22012035356322",
+      "workName": "सामुदायिक सोकपिट निर्माण कार्य रामभवन स्‍कूल के पास ग्राम पंचायत डांडीटोला",
+      "tsNo": "85254",
+      "tsDate": "2026-12-11",
+      "source": "SECURE TS"
     },
     {
       "district": "Satna",
@@ -2006,33 +2030,6 @@
       "source": "SECURE TS"
     },
     {
-      "workCode": "1712002046/AV/VB/YD/22012034673181",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "NARAYANPUR",
-      "status": "Ongoing",
-      "tsDate": "2026-11-05",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712002047/RC/VB/YD/22012034857965",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "DELAURA",
-      "status": "Ongoing",
-      "tsDate": "2026-10-30",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712002050/RC/VB/YD/22012034857918",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "NACHANAURA",
-      "status": "Approved",
-      "tsDate": "2026-10-30",
-      "source": "R6.12"
-    },
-    {
       "district": "Satna",
       "block": "Sohawal",
       "blockCode": "1712002",
@@ -2045,13 +2042,28 @@
       "source": "SECURE TS"
     },
     {
-      "workCode": "1712002051/RC/VB/YD/22012034857908",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "BHAINSWAR",
-      "status": "Ongoing",
-      "tsDate": "2026-11-02",
-      "source": "R6.12"
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "NAYAGOAN",
+      "panchayatCode": "1712002052",
+      "workCode": "1712002052/WC/VB/YD/22012035356341",
+      "workName": "सामुदायिक सोकपिट निर्माण कार्य डंगाहार ग्राम पंचायत नयागांव",
+      "tsNo": "85257",
+      "tsDate": "2026-12-11",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "NAYAGOAN",
+      "panchayatCode": "1712002052",
+      "workCode": "1712002052/WC/VB/YD/22012035356347",
+      "workName": "सामुदायिक सोकपिट निर्माण कार्य  नई बस्‍ती ग्राम पंचायत नयागांव",
+      "tsNo": "85261",
+      "tsDate": "2026-12-11",
+      "source": "SECURE TS"
     },
     {
       "district": "Satna",
@@ -2064,15 +2076,6 @@
       "tsNo": "11713",
       "tsDate": "2026-10-17",
       "source": "SECURE TS"
-    },
-    {
-      "workCode": "1712002054/AV/VB/YD/22012034672846",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "DELAURI",
-      "status": "Ongoing",
-      "tsDate": "2026-10-30",
-      "source": "R6.12"
     },
     {
       "district": "Satna",
@@ -2193,15 +2196,6 @@
       "tsNo": "63529",
       "tsDate": "2026-11-28",
       "source": "SECURE TS"
-    },
-    {
-      "workCode": "1712002062/AV/VB/YD/22012034672755",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "ITMA",
-      "status": "Ongoing",
-      "tsDate": "2026-10-30",
-      "source": "R6.12"
     },
     {
       "district": "Satna",
@@ -2729,6 +2723,18 @@
       "workName": "नाडेप निर्माण कार्य पंचायत भवन के पास  ग्रामपंचायत अहिरगांव",
       "tsNo": "17247",
       "tsDate": "2026-11-01",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "AHIRGAON",
+      "panchayatCode": "1712002092",
+      "workCode": "1712002092/WC/VB/YD/22012035356329",
+      "workName": "रूफ टॉप रैन वाटर हार्वेस्टिंग कार्य प्राथमिक शाला भाटिया टोला ग्राम अहिरगांव,ग्राम पंचायत अहिरगांव",
+      "tsNo": "83391",
+      "tsDate": "2026-12-11",
       "source": "SECURE TS"
     },
     {
@@ -4451,15 +4457,6 @@
       "source": "SECURE TS"
     },
     {
-      "workCode": "1712005027/RC/VB/YD/22012034858934",
-      "district": "SATNA",
-      "block": "RAMPUR BAGHELAN",
-      "panchayat": "RAMNAGAR",
-      "status": "Approved",
-      "tsDate": "2026-11-12",
-      "source": "R6.12"
-    },
-    {
       "district": "Satna",
       "block": "Rampur baghelan",
       "blockCode": "1712005",
@@ -4487,6 +4484,42 @@
       "district": "Satna",
       "block": "Rampur baghelan",
       "blockCode": "1712005",
+      "panchayat": "RAMNAGAR",
+      "panchayatCode": "1712005027",
+      "workCode": "1712005027/WC/VB/YD/22012035355662",
+      "workName": "Rain Water Harvesting Samudaik Bhavan Fifir",
+      "tsNo": "86471",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Rampur baghelan",
+      "blockCode": "1712005",
+      "panchayat": "RAMNAGAR",
+      "panchayatCode": "1712005027",
+      "workCode": "1712005027/WC/VB/YD/22012035356377",
+      "workName": "Rain Water Harvesting Govt Middle School Majhiya",
+      "tsNo": "86472",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Rampur baghelan",
+      "blockCode": "1712005",
+      "panchayat": "RAMNAGAR",
+      "panchayatCode": "1712005027",
+      "workCode": "1712005027/WC/VB/YD/22012035356382",
+      "workName": "Rain Water Harvesting Govt Primary School Fifir",
+      "tsNo": "86473",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Rampur baghelan",
+      "blockCode": "1712005",
       "panchayat": "RAGHUNATHPUR",
       "panchayatCode": "1712005028",
       "workCode": "1712005028/RS/VB/YD/22012035142231",
@@ -4494,15 +4527,6 @@
       "tsNo": "28874",
       "tsDate": "2026-11-07",
       "source": "SECURE TS"
-    },
-    {
-      "workCode": "1712005029/WC/VB/YD/22012035355912",
-      "district": "SATNA",
-      "block": "RAMPUR BAGHELAN",
-      "panchayat": "BAKIYA TIWARIYAN",
-      "status": "Approved",
-      "tsDate": "2026-11-28",
-      "source": "R6.12"
     },
     {
       "district": "Satna",
@@ -7004,6 +7028,30 @@
       "district": "Maihar",
       "block": "Ramnagar",
       "blockCode": "1712007",
+      "panchayat": "SOHAULA",
+      "panchayatCode": "1712007031",
+      "workCode": "1712007031/WC/VB/YD/22012035355087",
+      "workName": "Hand pump recharge  pit nirman kary  Heera lal kol ke ghar ke pass gram sohaula",
+      "tsNo": "82953",
+      "tsDate": "2026-12-11",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Maihar",
+      "block": "Ramnagar",
+      "blockCode": "1712007",
+      "panchayat": "SOHAULA",
+      "panchayatCode": "1712007031",
+      "workCode": "1712007031/WC/VB/YD/22012035355104",
+      "workName": "richarge pit nirman karya basanti jaishwal ke ghar ke pass sohaula",
+      "tsNo": "82954",
+      "tsDate": "2026-12-11",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Maihar",
+      "block": "Ramnagar",
+      "blockCode": "1712007",
       "panchayat": "DEORI",
       "panchayatCode": "1712007032",
       "workCode": "1712007032/RS/VB/YD/22012035142273",
@@ -7184,6 +7232,54 @@
       "district": "Maihar",
       "block": "Ramnagar",
       "blockCode": "1712007",
+      "panchayat": "PADMI",
+      "panchayatCode": "1712007039",
+      "workCode": "1712007039/WC/VB/YD/22012035354935",
+      "workName": "हैण्ड पम्प रिचार्ज पिट निर्माण कार्य  राजभान सिंह के घर के पास पदमी",
+      "tsNo": "82955",
+      "tsDate": "2026-12-11",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Maihar",
+      "block": "Ramnagar",
+      "blockCode": "1712007",
+      "panchayat": "PADMI",
+      "panchayatCode": "1712007039",
+      "workCode": "1712007039/WC/VB/YD/22012035355095",
+      "workName": "Hand pump recharge pit nirman kary  Ramkaran Gonds  ke ghar ke paas  Padmi",
+      "tsNo": "82956",
+      "tsDate": "2026-12-11",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Maihar",
+      "block": "Ramnagar",
+      "blockCode": "1712007",
+      "panchayat": "PADMI",
+      "panchayatCode": "1712007039",
+      "workCode": "1712007039/WC/VB/YD/22012035355096",
+      "workName": "Hand pump recharge pit nirman kary  ram deen ke ghar ke pass amiliya  Padmi",
+      "tsNo": "82957",
+      "tsDate": "2026-12-11",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Maihar",
+      "block": "Ramnagar",
+      "blockCode": "1712007",
+      "panchayat": "PADMI",
+      "panchayatCode": "1712007039",
+      "workCode": "1712007039/WC/VB/YD/22012035355109",
+      "workName": "Hand pump recharge pit nir man kary Madhaw kewat ke ghar kepass  Padmi",
+      "tsNo": "82958",
+      "tsDate": "2026-12-11",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Maihar",
+      "block": "Ramnagar",
+      "blockCode": "1712007",
       "panchayat": "JIGANA",
       "panchayatCode": "1712007040",
       "workCode": "1712007040/WC/VB/YD/22012035348765",
@@ -7346,6 +7442,18 @@
       "workName": "Roof top rain wat. har. str. in gov/panchayat bldg",
       "tsNo": "75196",
       "tsDate": "2026-12-08",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Maihar",
+      "block": "Ramnagar",
+      "blockCode": "1712007",
+      "panchayat": "JOWA",
+      "panchayatCode": "1712007059",
+      "workCode": "1712007059/WC/VB/YD/22012035352037",
+      "workName": "कंटूर ट्रेंच  चरहाई तालाब के ऊपर  ग्राम भितरी  जोवा",
+      "tsNo": "82961",
+      "tsDate": "2026-12-11",
       "source": "SECURE TS"
     },
     {
@@ -7640,6 +7748,54 @@
       "district": "Maihar",
       "block": "Maihar",
       "blockCode": "1712008",
+      "panchayat": "JURA",
+      "panchayatCode": "1712008002",
+      "workCode": "1712008002/WC/VB/YD/22012035351908",
+      "workName": "shokpit kharaudhi",
+      "tsNo": "83004",
+      "tsDate": "2026-12-11",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Maihar",
+      "block": "Maihar",
+      "blockCode": "1712008",
+      "panchayat": "JURA",
+      "panchayatCode": "1712008002",
+      "workCode": "1712008002/WC/VB/YD/22012035352227",
+      "workName": "Bada talab ke pass jura",
+      "tsNo": "83005",
+      "tsDate": "2026-12-11",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Maihar",
+      "block": "Maihar",
+      "blockCode": "1712008",
+      "panchayat": "JURA",
+      "panchayatCode": "1712008002",
+      "workCode": "1712008002/WC/VB/YD/22012035352229",
+      "workName": "word no 9 kumhran basti jura",
+      "tsNo": "83003",
+      "tsDate": "2026-12-11",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Maihar",
+      "block": "Maihar",
+      "blockCode": "1712008",
+      "panchayat": "JURA",
+      "panchayatCode": "1712008002",
+      "workCode": "1712008002/WC/VB/YD/22012035352231",
+      "workName": "high school handpump ke  pass jura",
+      "tsNo": "83002",
+      "tsDate": "2026-12-11",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Maihar",
+      "block": "Maihar",
+      "blockCode": "1712008",
       "panchayat": "KHAIRA",
       "panchayatCode": "1712008003",
       "workCode": "1712008003/RS/VB/YD/22012035142677",
@@ -7805,15 +7961,6 @@
       "source": "SECURE TS"
     },
     {
-      "workCode": "1712008010/AV/VB/YD/22012034671601",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "DHANEDI KHURD",
-      "status": "Approved",
-      "tsDate": "2026-11-02",
-      "source": "R6.12"
-    },
-    {
       "district": "Maihar",
       "block": "Maihar",
       "blockCode": "1712008",
@@ -7836,24 +7983,6 @@
       "tsNo": "41911",
       "tsDate": "2026-11-12",
       "source": "SECURE TS"
-    },
-    {
-      "workCode": "1712008016/RC/VB/YD/22012034857902",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "CHAUPADA",
-      "status": "Approved",
-      "tsDate": "2026-11-16",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712008016/RC/VB/YD/22012034857903",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "CHAUPADA",
-      "status": "Approved",
-      "tsDate": "2026-11-16",
-      "source": "R6.12"
     },
     {
       "district": "Maihar",
@@ -8012,33 +8141,6 @@
       "source": "SECURE TS"
     },
     {
-      "workCode": "1712008031/RS/VB/YD/22012035141731",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "BARAHI",
-      "status": "Approved",
-      "tsDate": "2026-10-27",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712008031/WC/VB/YD/22012035339675",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "BARAHI",
-      "status": "Approved",
-      "tsDate": "2026-10-27",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712008031/WC/VB/YD/22012035339681",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "BARAHI",
-      "status": "Approved",
-      "tsDate": "2026-10-27",
-      "source": "R6.12"
-    },
-    {
       "district": "Maihar",
       "block": "Maihar",
       "blockCode": "1712008",
@@ -8061,15 +8163,6 @@
       "tsNo": "64483",
       "tsDate": "2026-11-29",
       "source": "SECURE TS"
-    },
-    {
-      "workCode": "1712008032/RC/VB/YD/22012034856902",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "SALAIYA",
-      "status": "Ongoing",
-      "tsDate": "2026-10-22",
-      "source": "R6.12"
     },
     {
       "district": "Maihar",
@@ -8396,15 +8489,6 @@
       "source": "SECURE TS"
     },
     {
-      "workCode": "1712008046/RC/VB/YD/22012034858502",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "BHAISASUR",
-      "status": "Approved",
-      "tsDate": "2026-11-02",
-      "source": "R6.12"
-    },
-    {
       "district": "Maihar",
       "block": "Maihar",
       "blockCode": "1712008",
@@ -8475,15 +8559,6 @@
       "tsNo": "48863",
       "tsDate": "2026-11-14",
       "source": "SECURE TS"
-    },
-    {
-      "workCode": "1712008048/WC/VB/YD/22012035336693",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "BHATIGAWAN",
-      "status": "Approved",
-      "tsDate": "2026-10-09",
-      "source": "R6.12"
     },
     {
       "district": "Maihar",
@@ -8798,15 +8873,6 @@
       "source": "SECURE TS"
     },
     {
-      "workCode": "1712008060/RS/VB/YD/22012035144358",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "BHADANPUR SW",
-      "status": "Approved",
-      "tsDate": "2026-10-28",
-      "source": "R6.12"
-    },
-    {
       "district": "Maihar",
       "block": "Maihar",
       "blockCode": "1712008",
@@ -8853,15 +8919,6 @@
       "tsNo": "59092",
       "tsDate": "2026-11-24",
       "source": "SECURE TS"
-    },
-    {
-      "workCode": "1712008063/WC/VB/YD/22012035337153",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "MAGRAURA",
-      "status": "Approved",
-      "tsDate": "2026-10-09",
-      "source": "R6.12"
     },
     {
       "district": "Maihar",
@@ -9006,15 +9063,6 @@
       "tsNo": "52349",
       "tsDate": "2026-11-18",
       "source": "SECURE TS"
-    },
-    {
-      "workCode": "1712008076/RS/VB/YD/22012035144290",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "PIPRAKALAN",
-      "status": "Approved",
-      "tsDate": "2026-11-02",
-      "source": "R6.12"
     },
     {
       "district": "Maihar",
@@ -9209,15 +9257,6 @@
       "source": "SECURE TS"
     },
     {
-      "workCode": "1712008094/RS/VB/YD/22012035142512",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "PAHADI",
-      "status": "Approved",
-      "tsDate": "2026-11-04",
-      "source": "R6.12"
-    },
-    {
       "district": "Maihar",
       "block": "Maihar",
       "blockCode": "1712008",
@@ -9372,15 +9411,6 @@
       "tsNo": "55784",
       "tsDate": "2026-11-21",
       "source": "SECURE TS"
-    },
-    {
-      "workCode": "1712008104/WC/VB/YD/22012035337066",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "BARETHI",
-      "status": "Approved",
-      "tsDate": "2026-10-09",
-      "source": "R6.12"
     },
     {
       "district": "Maihar",
@@ -9611,15 +9641,6 @@
       "source": "SECURE TS"
     },
     {
-      "workCode": "1712008110/WC/VB/YD/22012035336694",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "GOBRI",
-      "status": "Approved",
-      "tsDate": "2026-10-09",
-      "source": "R6.12"
-    },
-    {
       "district": "Maihar",
       "block": "Maihar",
       "blockCode": "1712008",
@@ -9812,24 +9833,6 @@
       "source": "SECURE TS"
     },
     {
-      "workCode": "1712008120/RC/VB/YD/22012034858348",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "LODHAUTI",
-      "status": "Approved",
-      "tsDate": "2026-11-04",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712008120/RC/VB/YD/22012034858349",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "LODHAUTI",
-      "status": "Approved",
-      "tsDate": "2026-11-04",
-      "source": "R6.12"
-    },
-    {
       "district": "Maihar",
       "block": "Maihar",
       "blockCode": "1712008",
@@ -9840,15 +9843,6 @@
       "tsNo": "30686",
       "tsDate": "2026-11-09",
       "source": "SECURE TS"
-    },
-    {
-      "workCode": "1712008120/RS/VB/YD/22012035143555",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "LODHAUTI",
-      "status": "Approved",
-      "tsDate": "2026-11-04",
-      "source": "R6.12"
     },
     {
       "district": "Maihar",
@@ -10374,41 +10368,14 @@
       "source": "SECURE AS"
     },
     {
-      "workCode": "1712002002/AV/VB/YD/22012034672766",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "SEMARIA",
-      "status": "Approved",
-      "asDate": "2026-11-12",
-      "source": "R6.12"
-    },
-    {
       "workCode": "1712002002/RS/VB/YD/22012035141494",
       "asDate": "2026-11-02",
       "source": "SECURE AS"
     },
     {
-      "workCode": "1712002006/RC/VB/YD/22012034857914",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "MANAKAHARI",
-      "status": "Approved",
-      "asDate": "2026-11-03",
-      "source": "R6.12"
-    },
-    {
       "workCode": "1712002006/RS/VB/YD/22012035141708",
       "asDate": "2026-11-17",
       "source": "SECURE AS"
-    },
-    {
-      "workCode": "1712002008/RC/VB/YD/22012034856426",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "PONDI",
-      "status": "Approved",
-      "asDate": "2026-10-30",
-      "source": "R6.12"
     },
     {
       "workCode": "1712002008/RS/VB/YD/22012035141638",
@@ -10436,15 +10403,6 @@
       "source": "SECURE AS"
     },
     {
-      "workCode": "1712002011/RC/VB/YD/22012034856532",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "UJARAUNDHA",
-      "status": "Ongoing",
-      "asDate": "2026-10-28",
-      "source": "R6.12"
-    },
-    {
       "workCode": "1712002014/RS/VB/YD/22012035140714",
       "asDate": "2026-10-16",
       "source": "SECURE AS"
@@ -10460,27 +10418,9 @@
       "source": "SECURE AS"
     },
     {
-      "workCode": "1712002016/RC/VB/YD/22012034857942",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "PURAWA",
-      "status": "Approved",
-      "asDate": "2026-11-10",
-      "source": "R6.12"
-    },
-    {
       "workCode": "1712002016/WC/VB/YD/22012035339290",
       "asDate": "2026-11-14",
       "source": "SECURE AS"
-    },
-    {
-      "workCode": "1712002017/RC/VB/YD/22012034856526",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "RANEHI",
-      "status": "Ongoing",
-      "asDate": "2026-10-28",
-      "source": "R6.12"
     },
     {
       "workCode": "1712002018/RS/VB/YD/22012035141814",
@@ -10533,33 +10473,6 @@
       "source": "SECURE AS"
     },
     {
-      "workCode": "1712002026/RC/VB/YD/22012034856535",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "BARAHANA",
-      "status": "Ongoing",
-      "asDate": "2026-10-28",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712002027/RC/VB/YD/22012034856108",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "GORAIYA",
-      "status": "Ongoing",
-      "asDate": "2026-10-28",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712002028/RC/VB/YD/22012034856534",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "DIDAUNDH",
-      "status": "Ongoing",
-      "asDate": "2026-10-28",
-      "source": "R6.12"
-    },
-    {
       "workCode": "1712002029/IF/VB/YD/22012035672282",
       "asDate": "2026-11-18",
       "source": "SECURE AS"
@@ -10580,36 +10493,9 @@
       "source": "SECURE AS"
     },
     {
-      "workCode": "1712002033/RC/VB/YD/22012034857969",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "HATI",
-      "status": "Ongoing",
-      "asDate": "2026-11-15",
-      "source": "R6.12"
-    },
-    {
       "workCode": "1712002034/RS/VB/YD/22012035141509",
       "asDate": "2026-11-05",
       "source": "SECURE AS"
-    },
-    {
-      "workCode": "1712002035/RC/VB/YD/22012034856668",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "DHAURAHARA",
-      "status": "Ongoing",
-      "asDate": "2026-11-02",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712002036/RC/VB/YD/22012034856723",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "MUDAHA",
-      "status": "Ongoing",
-      "asDate": "2026-10-30",
-      "source": "R6.12"
     },
     {
       "workCode": "1712002036/RS/VB/YD/22012035142144",
@@ -10637,95 +10523,14 @@
       "source": "SECURE AS"
     },
     {
-      "workCode": "1712002042/AV/VB/YD/22012034672751",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "MASANAHA",
-      "status": "Ongoing",
-      "asDate": "2026-11-10",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712002043/AV/VB/YD/22012034673429",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "RAIGAON",
-      "status": "Ongoing",
-      "asDate": "2026-11-12",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712002043/RC/VB/YD/22012034858580",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "RAIGAON",
-      "status": "Ongoing",
-      "asDate": "2026-11-12",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712002044/RC/VB/YD/22012034858574",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "DANDITOLA",
-      "status": "Ongoing",
-      "asDate": "2026-11-30",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712002046/AV/VB/YD/22012034673181",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "NARAYANPUR",
-      "status": "Ongoing",
-      "asDate": "2026-11-20",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712002047/RC/VB/YD/22012034857965",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "DELAURA",
-      "status": "Ongoing",
-      "asDate": "2026-11-05",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712002050/RC/VB/YD/22012034857918",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "NACHANAURA",
-      "status": "Approved",
-      "asDate": "2026-11-05",
-      "source": "R6.12"
-    },
-    {
       "workCode": "1712002050/WC/VB/YD/22012035336949",
       "asDate": "2026-10-29",
       "source": "SECURE AS"
     },
     {
-      "workCode": "1712002051/RC/VB/YD/22012034857908",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "BHAINSWAR",
-      "status": "Ongoing",
-      "asDate": "2026-11-16",
-      "source": "R6.12"
-    },
-    {
       "workCode": "1712002053/WC/VB/YD/22012035336952",
       "asDate": "2026-11-02",
       "source": "SECURE AS"
-    },
-    {
-      "workCode": "1712002054/AV/VB/YD/22012034672846",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "DELAURI",
-      "status": "Ongoing",
-      "asDate": "2026-11-05",
-      "source": "R6.12"
     },
     {
       "workCode": "1712002055/RS/VB/YD/22012035141611",
@@ -10753,15 +10558,6 @@
       "source": "SECURE AS"
     },
     {
-      "workCode": "1712002058/AV/VB/YD/22012034673568",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "SOHAS",
-      "status": "Approved",
-      "asDate": "2026-12-10",
-      "source": "R6.12"
-    },
-    {
       "workCode": "1712002059/RS/VB/YD/22012035141809",
       "asDate": "2026-11-01",
       "source": "SECURE AS"
@@ -10782,15 +10578,6 @@
       "source": "SECURE AS"
     },
     {
-      "workCode": "1712002062/AV/VB/YD/22012034672755",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "ITMA",
-      "status": "Ongoing",
-      "asDate": "2026-11-10",
-      "source": "R6.12"
-    },
-    {
       "workCode": "1712002063/RS/VB/YD/22012035141492",
       "asDate": "2026-11-02",
       "source": "SECURE AS"
@@ -10799,15 +10586,6 @@
       "workCode": "1712002064/RS/VB/YD/22012035143358",
       "asDate": "2026-11-28",
       "source": "SECURE AS"
-    },
-    {
-      "workCode": "1712002065/AV/VB/YD/22012034671373",
-      "district": "SATNA",
-      "block": "SATNA",
-      "panchayat": "KOTHRA",
-      "status": "Approved",
-      "asDate": "2026-12-10",
-      "source": "R6.12"
     },
     {
       "workCode": "1712002065/RS/VB/YD/22012035142221",
@@ -11170,24 +10948,6 @@
       "source": "SECURE AS"
     },
     {
-      "workCode": "1712004012/WC/VB/YD/22012035355430",
-      "district": "SATNA",
-      "block": "UNCHAHARA",
-      "panchayat": "LAALAPUR",
-      "status": "Approved",
-      "asDate": "2026-12-10",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712004012/WC/VB/YD/22012035355436",
-      "district": "SATNA",
-      "block": "UNCHAHARA",
-      "panchayat": "LAALAPUR",
-      "status": "Approved",
-      "asDate": "2026-12-10",
-      "source": "R6.12"
-    },
-    {
       "workCode": "1712004014/RS/VB/YD/22012035142962",
       "asDate": "2026-11-25",
       "source": "SECURE AS"
@@ -11525,27 +11285,9 @@
       "source": "SECURE AS"
     },
     {
-      "workCode": "1712005027/RC/VB/YD/22012034858934",
-      "district": "SATNA",
-      "block": "RAMPUR BAGHELAN",
-      "panchayat": "RAMNAGAR",
-      "status": "Approved",
-      "asDate": "2026-11-16",
-      "source": "R6.12"
-    },
-    {
       "workCode": "1712005028/RS/VB/YD/22012035142231",
       "asDate": "2026-11-12",
       "source": "SECURE AS"
-    },
-    {
-      "workCode": "1712005029/WC/VB/YD/22012035355912",
-      "district": "SATNA",
-      "block": "RAMPUR BAGHELAN",
-      "panchayat": "BAKIYA TIWARIYAN",
-      "status": "Approved",
-      "asDate": "2026-12-01",
-      "source": "R6.12"
     },
     {
       "workCode": "1712005031/IF/VB/YD/22012035665467",
@@ -11881,33 +11623,6 @@
       "workCode": "1712005096/RS/VB/YD/22012035141943",
       "asDate": "2026-11-30",
       "source": "SECURE AS"
-    },
-    {
-      "workCode": "1712005096/WC/VB/YD/22012035355159",
-      "district": "SATNA",
-      "block": "RAMPUR BAGHELAN",
-      "panchayat": "JHAND",
-      "status": "Approved",
-      "asDate": "2026-12-10",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712005096/WC/VB/YD/22012035355168",
-      "district": "SATNA",
-      "block": "RAMPUR BAGHELAN",
-      "panchayat": "JHAND",
-      "status": "Approved",
-      "asDate": "2026-12-10",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712005096/WC/VB/YD/22012035355169",
-      "district": "SATNA",
-      "block": "RAMPUR BAGHELAN",
-      "panchayat": "JHAND",
-      "status": "Approved",
-      "asDate": "2026-12-10",
-      "source": "R6.12"
     },
     {
       "workCode": "1712006001/WC/VB/YD/22012035336256",
@@ -12765,54 +12480,9 @@
       "source": "SECURE AS"
     },
     {
-      "workCode": "1712008010/AV/VB/YD/22012034671601",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "DHANEDI KHURD",
-      "status": "Approved",
-      "asDate": "2026-11-03",
-      "source": "R6.12"
-    },
-    {
       "workCode": "1712008010/RS/VB/YD/22012035142570",
       "asDate": "2026-11-12",
       "source": "SECURE AS"
-    },
-    {
-      "workCode": "1712008016/RC/VB/YD/22012034857902",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "CHAUPADA",
-      "status": "Approved",
-      "asDate": "2026-11-18",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712008016/RC/VB/YD/22012034857903",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "CHAUPADA",
-      "status": "Approved",
-      "asDate": "2026-11-18",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712008016/WC/VB/YD/22012035354121",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "CHAUPADA",
-      "status": "Approved",
-      "asDate": "2026-12-10",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712008016/WC/VB/YD/22012035354125",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "CHAUPADA",
-      "status": "Approved",
-      "asDate": "2026-12-10",
-      "source": "R6.12"
     },
     {
       "workCode": "1712008017/WC/VB/YD/22012035347776",
@@ -12865,33 +12535,6 @@
       "source": "SECURE AS"
     },
     {
-      "workCode": "1712008031/RS/VB/YD/22012035141731",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "BARAHI",
-      "status": "Approved",
-      "asDate": "2026-10-30",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712008031/WC/VB/YD/22012035339675",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "BARAHI",
-      "status": "Approved",
-      "asDate": "2026-10-30",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712008031/WC/VB/YD/22012035339681",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "BARAHI",
-      "status": "Approved",
-      "asDate": "2026-10-30",
-      "source": "R6.12"
-    },
-    {
       "workCode": "1712008031/WC/VB/YD/22012035347278",
       "asDate": "2026-11-29",
       "source": "SECURE AS"
@@ -12902,15 +12545,6 @@
       "source": "SECURE AS"
     },
     {
-      "workCode": "1712008032/RC/VB/YD/22012034856902",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "SALAIYA",
-      "status": "Ongoing",
-      "asDate": "2026-10-23",
-      "source": "R6.12"
-    },
-    {
       "workCode": "1712008032/WC/VB/YD/22012035354644",
       "asDate": "2026-12-09",
       "source": "SECURE AS"
@@ -12919,24 +12553,6 @@
       "workCode": "1712008032/WC/VB/YD/22012035354655",
       "asDate": "2026-12-09",
       "source": "SECURE AS"
-    },
-    {
-      "workCode": "1712008032/WC/VB/YD/22012035354657",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "SALAIYA",
-      "status": "Approved",
-      "asDate": "2026-12-10",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712008032/WC/VB/YD/22012035354660",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "SALAIYA",
-      "status": "Approved",
-      "asDate": "2026-12-10",
-      "source": "R6.12"
     },
     {
       "workCode": "1712008033/WC/VB/YD/22012035344309",
@@ -12994,15 +12610,6 @@
       "source": "SECURE AS"
     },
     {
-      "workCode": "1712008046/RC/VB/YD/22012034858502",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "BHAISASUR",
-      "status": "Approved",
-      "asDate": "2026-11-03",
-      "source": "R6.12"
-    },
-    {
       "workCode": "1712008046/WC/VB/YD/22012035343296",
       "asDate": "2026-11-10",
       "source": "SECURE AS"
@@ -13016,15 +12623,6 @@
       "workCode": "1712008048/IF/VB/YD/22012035667841",
       "asDate": "2026-11-14",
       "source": "SECURE AS"
-    },
-    {
-      "workCode": "1712008048/WC/VB/YD/22012035336693",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "BHATIGAWAN",
-      "status": "Approved",
-      "asDate": "2026-10-15",
-      "source": "R6.12"
     },
     {
       "workCode": "1712008048/WC/VB/YD/22012035346010",
@@ -13137,15 +12735,6 @@
       "source": "SECURE AS"
     },
     {
-      "workCode": "1712008060/RS/VB/YD/22012035144358",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "BHADANPUR SW",
-      "status": "Approved",
-      "asDate": "2026-10-29",
-      "source": "R6.12"
-    },
-    {
       "workCode": "1712008060/WC/VB/YD/22012035348058",
       "asDate": "2026-11-30",
       "source": "SECURE AS"
@@ -13164,15 +12753,6 @@
       "workCode": "1712008061/WC/VB/YD/22012035347737",
       "asDate": "2026-12-05",
       "source": "SECURE AS"
-    },
-    {
-      "workCode": "1712008063/WC/VB/YD/22012035337153",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "MAGRAURA",
-      "status": "Approved",
-      "asDate": "2026-10-15",
-      "source": "R6.12"
     },
     {
       "workCode": "1712008063/WC/VB/YD/22012035346060",
@@ -13223,15 +12803,6 @@
       "workCode": "1712008073/WC/VB/YD/22012035341903",
       "asDate": "2026-12-05",
       "source": "SECURE AS"
-    },
-    {
-      "workCode": "1712008076/RS/VB/YD/22012035144290",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "PIPRAKALAN",
-      "status": "Approved",
-      "asDate": "2026-12-04",
-      "source": "R6.12"
     },
     {
       "workCode": "1712008078/WC/VB/YD/22012035347855",
@@ -13294,15 +12865,6 @@
       "source": "SECURE AS"
     },
     {
-      "workCode": "1712008094/RS/VB/YD/22012035142512",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "PAHADI",
-      "status": "Approved",
-      "asDate": "2026-11-05",
-      "source": "R6.12"
-    },
-    {
       "workCode": "1712008094/WC/VB/YD/22012035348151",
       "asDate": "2026-12-02",
       "source": "SECURE AS"
@@ -13346,15 +12908,6 @@
       "workCode": "1712008103/RC/VB/YD/22012034857673",
       "asDate": "2026-11-24",
       "source": "SECURE AS"
-    },
-    {
-      "workCode": "1712008104/WC/VB/YD/22012035337066",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "BARETHI",
-      "status": "Approved",
-      "asDate": "2026-10-15",
-      "source": "R6.12"
     },
     {
       "workCode": "1712008104/WC/VB/YD/22012035344169",
@@ -13442,15 +12995,6 @@
       "source": "SECURE AS"
     },
     {
-      "workCode": "1712008110/WC/VB/YD/22012035336694",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "GOBRI",
-      "status": "Approved",
-      "asDate": "2026-10-15",
-      "source": "R6.12"
-    },
-    {
       "workCode": "1712008110/WC/VB/YD/22012035352776",
       "asDate": "2026-12-05",
       "source": "SECURE AS"
@@ -13531,36 +13075,9 @@
       "source": "SECURE AS"
     },
     {
-      "workCode": "1712008120/RC/VB/YD/22012034858348",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "LODHAUTI",
-      "status": "Approved",
-      "asDate": "2026-12-07",
-      "source": "R6.12"
-    },
-    {
-      "workCode": "1712008120/RC/VB/YD/22012034858349",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "LODHAUTI",
-      "status": "Approved",
-      "asDate": "2026-12-07",
-      "source": "R6.12"
-    },
-    {
       "workCode": "1712008120/RS/VB/YD/22012035142198",
       "asDate": "2026-12-03",
       "source": "SECURE AS"
-    },
-    {
-      "workCode": "1712008120/RS/VB/YD/22012035143555",
-      "district": "SATNA",
-      "block": "MAIHAR",
-      "panchayat": "LODHAUTI",
-      "status": "Approved",
-      "asDate": "2026-12-07",
-      "source": "R6.12"
     },
     {
       "workCode": "1712008120/WC/VB/YD/22012035341966",
@@ -13570,22 +13087,22 @@
   ],
   "tsByBlock": {
     "1712006": 100,
-    "1712008": 199,
-    "1712001": 115,
+    "1712008": 185,
+    "1712001": 123,
     "1712003": 37,
-    "1712007": 74,
-    "1712005": 102,
-    "1712002": 119,
+    "1712007": 81,
+    "1712005": 103,
+    "1712002": 106,
     "1712004": 87
   },
   "asByBlock": {
     "1712001": 99,
-    "1712002": 101,
+    "1712002": 77,
     "1712003": 26,
-    "1712004": 69,
-    "1712005": 86,
+    "1712004": 67,
+    "1712005": 81,
     "1712006": 100,
     "1712007": 52,
-    "1712008": 162
+    "1712008": 140
   }
 }

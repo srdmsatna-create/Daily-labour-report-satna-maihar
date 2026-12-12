@@ -29,12 +29,18 @@ def build(rows):
         work_type = str(row.get("finalCategory") or row.get("type") or "Unmapped")
         work_status = str(row.get("status", "")).strip().upper()
         output.append({
+            "code": str(row.get("code") or ""),
             "district": district, "janpad": janpad,
             "engineer": str(row.get("engineer") or "Unmapped"),
             "panchayat": str(row.get("panchayat") or "Unmapped"),
             "workType": work_type,
+            "category": str(row.get("category") or work_type),
+            "subCategory": str(row.get("subCategory") or row.get("originalCategory") or "Unspecified"),
             "list": "CURRENT_JGSA3",
             "status": work_status,
+            "rfiStatus": str(row.get("rfiStatus") or work_status),
+            "asDate": str(row.get("asDate") or row.get("asSanctionDate") or ""),
+            "tsDate": str(row.get("tsDate") or row.get("tsSanctionDate") or ""),
             "sanction": float(row.get("sanction") or 0),
             "wageSanction": float(row.get("wageSanction") or 0),
             "materialSanction": float(row.get("materialSanction") or 0),

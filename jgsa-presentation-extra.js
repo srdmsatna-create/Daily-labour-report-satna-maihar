@@ -5,7 +5,7 @@
   const table=(headers,rows)=>'<table style="width:100%;border-collapse:collapse;font-size:15px"><thead><tr>'+headers.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td style="border:1px solid #9ab;padding:5px">'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
   const blocks=live.block||{}, hs=blocks.headers||[], raw=blocks.rows||[];
   const ix=p=>hs.findIndex(x=>p.test(String(x)));
-  const bi=ix(/block|janpad/i), ri=ix(/rank/i), si=ix(/score|marks/i);
+  const bi=ix(/block|janpad|जनपद|ब्लॉक/i), ri=ix(/rank|रैंक/i), si=ix(/score|marks|अंक|स्कोर/i);
   let ranked=[];
   if(live.verified&&bi>=0&&ri>=0&&si>=0) ranked=raw.map(r=>({name:r[bi],rank:Number(r[ri]),score:r[si]})).filter(x=>x.name&&Number.isFinite(x.rank));
   const district=n=>['AMARPATAN','MAIHAR','RAMNAGAR'].includes(String(n).toUpperCase())?'MAIHAR':'SATNA';
@@ -41,7 +41,7 @@
   currentFinancial.innerHTML=three(r=>r.list==='CURRENT_JGSA3');
   const detailed=summary(r=>r.list==='CURRENT_JGSA3',r=>r.district+' — '+r.janpad+' — '+r.engineer+' — '+r.workType).sort((a,b)=>Number(b[1])-Number(a[1])).slice(0,35);
   engineerFinancial.innerHTML=table(H,detailed)+'<p>Official Marks केवल official ranking source में उपलब्ध होने पर भरे जाएंगे; कोई अनुमान नहीं।</p>';
-  const gp=live.gp||{},gh=gp.headers||[],gr=gp.rows||[],gix=p=>gh.findIndex(x=>p.test(String(x))),gpi=gix(/gp|panchayat/i),gsi=gix(/score|marks/i);
+  const gp=live.gp||{},gh=gp.headers||[],gr=gp.rows||[],gix=p=>gh.findIndex(x=>p.test(String(x))),gpi=gix(/gp|panchayat|ग्राम पंचायत|पंचायत/i),gsi=gix(/score|marks|अंक|स्कोर/i);
   const gpScore=new Map(gpi>=0&&gsi>=0?gr.map(x=>[String(x[gpi]||'').trim().toUpperCase(),Number(x[gsi])]).filter(x=>x[0]&&Number.isFinite(x[1])):[]);
   const em=new Map;rows.filter(r=>r.list==='CURRENT_JGSA3').forEach(r=>{const p=String(r.panchayat||'').trim().toUpperCase(),e=String(r.engineer||'Unmapped'),k=[r.district,r.janpad,e].join('|||');if(!gpScore.has(p))return;if(!em.has(k))em.set(k,{district:r.district,janpad:r.janpad,e,gps:new Map});em.get(k).gps.set(p,gpScore.get(p))});
   const er=[...em.values()].map(x=>{const a=[...x.gps.values()];return{district:x.district,janpad:x.janpad,e:x.e,n:a.length,s:a.reduce((q,v)=>q+v,0)/a.length}}).sort((a,b)=>b.s-a.s).map((x,i)=>({...x,rank:i+1}));
@@ -67,4 +67,42 @@
   else add('info','MAPPING','उपयंत्री score mapping प्रतीक्षित','GP का official composite score और work-detail की Panchayat/Engineer mapping मिलने पर ही Top‑5/Bottom‑5 बनेगा।');
   add('info','DATA RULE','केवल current JGSA 3.0 data','PPT में official current /YD/ work rows और official ranking/score ही प्रकाशित हैं।');
   const alertSec=document.createElement('section');alertSec.className='slide';alertSec.innerHTML='<h1>Key Alerts एवं Action Points</h1><div class="key-alerts">'+alerts.join('')+'</div><p class="source-note">Alerts official refresh में उपलब्ध verified values पर आधारित हैं; blank या अनुमानित score प्रकाशित नहीं होता।</p>';document.body.insertBefore(alertSec,sec);
+})();
+
+/* Complete official JGSA 3.0 PPT sections.  Values come only from the two
+   verified data objects loaded above; no score or financial value is inferred. */
+(function(){
+ const live=window.JGSA3_LIVE||{}, mon=window.JGSA3_WORK_MONITOR||{}, rows=Array.isArray(mon.rows)?mon.rows:[];
+ const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const num=v=>Number(v||0), money=v=>num(v).toLocaleString('en-IN',{maximumFractionDigits:0});
+ const table=(h,rr)=>'<div class="table-wrap"><table><thead><tr>'+h.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rr.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ const insert=(title,html,note)=>{const s=document.createElement('section');s.className='slide';s.innerHTML='<h1>'+esc(title)+'</h1><div class="card">'+html+'</div>'+(note?'<p class="source">'+esc(note)+'</p>':'');document.body.insertBefore(s,document.currentScript);return s};
+ const aggregate=(filter,key)=>{const m=new Map;rows.filter(filter).forEach(r=>{const k=key(r),x=m.get(k)||{works:0,approved:0,ongoing:0,completed:0,physical:0,ws:0,ms:0,s:0,bw:0,bm:0,b:0};x.works++;let st=String(r.status||'').toUpperCase();if(st.includes('PHYS'))x.physical++;else if(st.includes('COMPLETE'))x.completed++;else if(st.includes('ONGOING'))x.ongoing++;else x.approved++;x.ws+=num(r.wageSanction);x.ms+=num(r.materialSanction);x.s+=num(r.sanction);x.bw+=num(r.bookedWage);x.bm+=num(r.bookedMaterial);x.b+=num(r.booked);m.set(k,x)});return [...m].map(([k,x])=>({k,...x,p:x.s?100*x.b/x.s:0,rem:Math.max(0,x.s-x.b)}))};
+ const financeRows=a=>a.map(x=>[esc(x.k),x.works,x.approved,x.ongoing,x.completed,x.physical,money(x.ws),money(x.ms),money(x.s),money(x.bw),money(x.bm),money(x.b),x.p.toFixed(2)+'%',money(x.rem)]);
+ const FH=['समूह','कार्य','Approved','Ongoing','Completed','Phy. Completed','Wage Sanction','Material Sanction','Total Sanction','Booked Wage','Booked Material','Total Booked','Exp %','Remaining'];
+ if(rows.length){
+  const districts=aggregate(()=>true,r=>r.district).sort((a,b)=>a.k.localeCompare(b.k));
+  const grand=aggregate(()=>true,()=> 'SATNA + MAIHAR TOTAL');
+  insert('जिलावार JGSA 3.0 कार्य एवं वित्तीय स्थिति',table(FH,financeRows(districts.concat(grand))),'Official current JGSA 3.0 work-detail: '+(mon.officialDate||'source date unavailable'));
+  const janpads=aggregate(()=>true,r=>r.district+' — '+r.janpad).sort((a,b)=>a.k.localeCompare(b.k));
+  insert('जनपदवार कार्य एवं वित्तीय स्थिति',table(FH,financeRows(janpads)),'सतना 5 जनपद, मैहर 3 जनपद');
+  const wt=aggregate(()=>true,r=>r.district+' — '+r.janpad+' — '+r.workType).sort((a,b)=>a.k.localeCompare(b.k));
+  for(let i=0;i<wt.length;i+=12)insert('जनपद एवं कार्य प्रकार सारांश '+(i/12+1),table(FH,financeRows(wt.slice(i,i+12))),'Official work type and financial breakup');
+  const eng=aggregate(()=>true,r=>r.district+' — '+r.janpad+' — '+r.engineer).sort((a,b)=>a.k.localeCompare(b.k));
+  for(let i=0;i<eng.length;i+=12)insert('उपयंत्रीवार कार्य एवं वित्तीय स्थिति '+(i/12+1),table(FH,financeRows(eng.slice(i,i+12))),'Official work-detail totals; score अलग official GP ranking mapping से');
+  const old=rows.filter(r=>r.list==='PRE_ABHIYAN');
+  if(old.length){const oa=aggregate(r=>r.list==='PRE_ABHIYAN',r=>r.district+' — '+r.janpad);insert('Pre-Abhiyan / Old Work अलग स्थिति',table(FH,financeRows(oa)),'Official fixed Pre-Abhiyan list');}
+  else insert('Pre-Abhiyan / Old Work अलग स्थिति','<div class="warning">Official fixed Pre-Abhiyan work list इस verified source snapshot में उपलब्ध नहीं है। Current JGSA 3.0 rows को Old Work मानकर नहीं दिखाया गया है।</div>','कोई JGSA 2.0 अथवा अनुमानित Old Work data शामिल नहीं');
+ }
+ const block=live.block||{},bh=block.headers||[],br=block.rows||[],find=(h,re)=>h.findIndex(x=>re.test(String(x))),bni=find(bh,/block|janpad|जनपद|ब्लॉक/i),bri=find(bh,/rank|रैंक/i),bsi=find(bh,/score|marks|अंक|स्कोर/i);
+ const district=n=>['AMARPATAN','MAIHAR','RAMNAGAR'].includes(String(n).trim().toUpperCase())?'MAIHAR':'SATNA';
+ if(live.verified&&bni>=0&&bri>=0&&bsi>=0){
+  const a=br.map(r=>({n:r[bni],rank:num(r[bri]),score:num(r[bsi])})).filter(x=>x.n&&Number.isFinite(x.rank)).sort((x,y)=>x.rank-y.rank);
+  for(const d of ['SATNA','MAIHAR','TOTAL']){const z=d==='TOTAL'?a:a.filter(x=>district(x.n)===d),out=z.slice(0,5).map(x=>['Top-5',esc(x.n),x.rank,x.score.toFixed(2)]).concat(z.slice(-5).reverse().map(x=>['Bottom-5',esc(x.n),x.rank,x.score.toFixed(2)]));insert(d+' जनपद Top-5 एवं Bottom-5',table(['भाग','जनपद','Official Rank','Official Score'],out),'Official JGSA 3.0 block ranking');}
+ }
+ const gp=live.gp||{},gh=gp.headers||[],gr=gp.rows||[],gni=find(gh,/gp|panchayat|ग्राम पंचायत|पंचायत/i),gri=find(gh,/rank|रैंक/i),gsi=find(gh,/score|marks|अंक|स्कोर/i),gbi=find(gh,/block|janpad|जनपद|ब्लॉक/i);
+ if(live.verified&&gni>=0&&gsi>=0){
+  const ga=gr.map(r=>({n:r[gni],j:gbi>=0?r[gbi]:'',rank:gri>=0?num(r[gri]):0,score:num(r[gsi])})).filter(x=>x.n&&Number.isFinite(x.score));
+  for(const d of ['SATNA','MAIHAR']){const z=ga.filter(x=>district(x.j)===d).sort((x,y)=>y.score-x.score),out=z.slice(0,5).map(x=>['Top-5',esc(x.j),esc(x.n),x.rank||'—',x.score.toFixed(2)]).concat(z.slice(-5).reverse().map(x=>['Bottom-5',esc(x.j),esc(x.n),x.rank||'—',x.score.toFixed(2)]));insert(d+' ग्राम पंचायत Top-5 एवं Bottom-5',table(['भाग','जनपद','ग्राम पंचायत','Rank','Score'],out),'Official GP composite score');}
+ }
 })();
