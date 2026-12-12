@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "method": "work-code union: SECURE register + R6.12 official sanction dates",
   "startDate": "2026-10-01",
-  "generatedAt": "2026-12-12T04:06:08.501988+00:00",
+  "generatedAt": "2026-12-12T06:51:29.309645+00:00",
   "tsWorks": [
     {
       "district": "Satna",
@@ -836,6 +836,18 @@
       "district": "Satna",
       "block": "Majhgawan",
       "blockCode": "1712001",
+      "panchayat": "JHONTA",
+      "panchayatCode": "1712001050",
+      "workCode": "1712001050/RS/VB/YD/22012035144867",
+      "workName": "Handpump Soak pit nirman budhi mata mandir ke pass",
+      "tsNo": "87036",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Majhgawan",
+      "blockCode": "1712001",
       "panchayat": "PAGARKHURD",
       "panchayatCode": "1712001051",
       "workCode": "1712001051/WC/VB/YD/22012035338468",
@@ -1502,6 +1514,15 @@
       "source": "SECURE TS"
     },
     {
+      "workCode": "1712002002/AV/VB/YD/22012034672766",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "SEMARIA",
+      "status": "Approved",
+      "tsDate": "2026-11-02",
+      "source": "R6.12"
+    },
+    {
       "district": "Satna",
       "block": "Sohawal",
       "blockCode": "1712002",
@@ -1512,6 +1533,15 @@
       "tsNo": "15887",
       "tsDate": "2026-10-31",
       "source": "SECURE TS"
+    },
+    {
+      "workCode": "1712002006/RC/VB/YD/22012034857914",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "MANAKAHARI",
+      "status": "Approved",
+      "tsDate": "2026-11-02",
+      "source": "R6.12"
     },
     {
       "district": "Satna",
@@ -1536,6 +1566,63 @@
       "tsNo": "71855",
       "tsDate": "2026-12-05",
       "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "RAIPUR",
+      "panchayatCode": "1712002007",
+      "workCode": "1712002007/WC/VB/YD/22012035355315",
+      "workName": "रैन रूफ वाटर हार्वेस्टिंग पंचायत भवन में  ग्राम पंचायत रायपुर",
+      "tsNo": "87105",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "RAIPUR",
+      "panchayatCode": "1712002007",
+      "workCode": "1712002007/WC/VB/YD/22012035355318",
+      "workName": "रैन रूफ वाटर हार्वेस्टिंग सामुदायिक भवन में  ग्राम पंचायत रायपुर",
+      "tsNo": "87106",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "RAIPUR",
+      "panchayatCode": "1712002007",
+      "workCode": "1712002007/WC/VB/YD/22012035355323",
+      "workName": "सोक पिट निर्माण दादू दाहिया के घर के पास ग्राम पंचायत रायपुर",
+      "tsNo": "87107",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "RAIPUR",
+      "panchayatCode": "1712002007",
+      "workCode": "1712002007/WC/VB/YD/22012035355328",
+      "workName": "सोक पिट निर्माण पंचायत भवन परिस ग्राम पंचायत रायपुर",
+      "tsNo": "87109",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "workCode": "1712002008/RC/VB/YD/22012034856426",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "PONDI",
+      "status": "Approved",
+      "tsDate": "2026-10-27",
+      "source": "R6.12"
     },
     {
       "district": "Satna",
@@ -1591,11 +1678,140 @@
       "blockCode": "1712002",
       "panchayat": "SEMRIKALA",
       "panchayatCode": "1712002009",
+      "workCode": "1712002009/IF/VB/YD/22012035677590",
+      "workName": "व्यक्तिगत वृक्षारोपण कार्य उमेन्द्र सिंह ग्राम पंचायत सेमरिकला",
+      "tsNo": "87112",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "SEMRIKALA",
+      "panchayatCode": "1712002009",
+      "workCode": "1712002009/IF/VB/YD/22012035677597",
+      "workName": "व्यक्तिगत वृक्षारोपण कार्य कमलेश  कुशवाहा ग्राम पंचायत सेमरिकला",
+      "tsNo": "87111",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "SEMRIKALA",
+      "panchayatCode": "1712002009",
       "workCode": "1712002009/WC/VB/YD/22012035339618",
       "workName": "मिनी परकोलेशन टैंक निर्माण कार्य ग्राम डेहुटा ग्रामपंचायत सिमरिकलां",
       "tsNo": "16711",
       "tsDate": "2026-11-01",
       "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "SEMRIKALA",
+      "panchayatCode": "1712002009",
+      "workCode": "1712002009/WC/VB/YD/22012035355262",
+      "workName": "हैण्डपंप रिचार्ज पिट मनभरन यादव के घर के पास ग्राम पंचायत सेमरिकला",
+      "tsNo": "87116",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "SEMRIKALA",
+      "panchayatCode": "1712002009",
+      "workCode": "1712002009/WC/VB/YD/22012035355268",
+      "workName": "हैण्डपंप रिचार्ज पिट रामदीन के घर के पास ग्राम पंचायत सेमरिकला",
+      "tsNo": "87119",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "SEMRIKALA",
+      "panchayatCode": "1712002009",
+      "workCode": "1712002009/WC/VB/YD/22012035355271",
+      "workName": "हैण्डपंप रिचार्ज पिट रावेन्द्र सिंह के घर के पास ग्राम पंचायत सेमरिकला",
+      "tsNo": "87120",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "SEMRIKALA",
+      "panchayatCode": "1712002009",
+      "workCode": "1712002009/WC/VB/YD/22012035355282",
+      "workName": "हैण्डपंप रिचार्ज पिट गोपाल गंगा परिसर में  ग्राम पंचायत सेमरिकला",
+      "tsNo": "87122",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "SEMRIKALA",
+      "panchayatCode": "1712002009",
+      "workCode": "1712002009/WC/VB/YD/22012035355290",
+      "workName": "रैन रूफ वाटर हार्वेस्टिंग सामुदायिक भवन  गोपाल गंगा परिसर में  ग्राम पंचायत सेमरिकला",
+      "tsNo": "87124",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "SEMRIKALA",
+      "panchayatCode": "1712002009",
+      "workCode": "1712002009/WC/VB/YD/22012035355296",
+      "workName": "रैन रूफ वाटर हार्वेस्टिंग सामुदायिकमाध्यमिक शाला डेहुटा में ग्राम पंचायत सेमरिकला",
+      "tsNo": "87125",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "SEMRIKALA",
+      "panchayatCode": "1712002009",
+      "workCode": "1712002009/WC/VB/YD/22012035355308",
+      "workName": "रैन रूफ वाटर हार्वेस्टिंग सामुदायिक भवन डेहुटा में ग्राम पंचायत सेमरिकला",
+      "tsNo": "87126",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "district": "Satna",
+      "block": "Sohawal",
+      "blockCode": "1712002",
+      "panchayat": "SEMRIKALA",
+      "panchayatCode": "1712002009",
+      "workCode": "1712002009/WC/VB/YD/22012035355311",
+      "workName": "रैन रूफ वाटर हार्वेस्टिंग आंगनवाड़ी भवन क्रमांक 240  में  पंचायत सेमरिकला",
+      "tsNo": "87128",
+      "tsDate": "2026-12-12",
+      "source": "SECURE TS"
+    },
+    {
+      "workCode": "1712002011/RC/VB/YD/22012034856532",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "UJARAUNDHA",
+      "status": "Ongoing",
+      "tsDate": "2026-10-27",
+      "source": "R6.12"
     },
     {
       "district": "Satna",
@@ -1658,6 +1874,15 @@
       "source": "SECURE TS"
     },
     {
+      "workCode": "1712002016/RC/VB/YD/22012034857942",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "PURAWA",
+      "status": "Approved",
+      "tsDate": "2026-10-30",
+      "source": "R6.12"
+    },
+    {
       "district": "Satna",
       "block": "Sohawal",
       "blockCode": "1712002",
@@ -1668,6 +1893,15 @@
       "tsNo": "14331",
       "tsDate": "2026-10-29",
       "source": "SECURE TS"
+    },
+    {
+      "workCode": "1712002017/RC/VB/YD/22012034856526",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "RANEHI",
+      "status": "Ongoing",
+      "tsDate": "2026-10-27",
+      "source": "R6.12"
     },
     {
       "district": "Satna",
@@ -1838,6 +2072,33 @@
       "source": "SECURE TS"
     },
     {
+      "workCode": "1712002026/RC/VB/YD/22012034856535",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "BARAHANA",
+      "status": "Ongoing",
+      "tsDate": "2026-10-27",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712002027/RC/VB/YD/22012034856108",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "GORAIYA",
+      "status": "Ongoing",
+      "tsDate": "2026-10-27",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712002028/RC/VB/YD/22012034856534",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "DIDAUNDH",
+      "status": "Ongoing",
+      "tsDate": "2026-10-27",
+      "source": "R6.12"
+    },
+    {
       "district": "Satna",
       "block": "Sohawal",
       "blockCode": "1712002",
@@ -1898,6 +2159,15 @@
       "source": "SECURE TS"
     },
     {
+      "workCode": "1712002033/RC/VB/YD/22012034857969",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "HATI",
+      "status": "Ongoing",
+      "tsDate": "2026-10-30",
+      "source": "R6.12"
+    },
+    {
       "district": "Satna",
       "block": "Sohawal",
       "blockCode": "1712002",
@@ -1920,6 +2190,24 @@
       "tsNo": "14663",
       "tsDate": "2026-10-30",
       "source": "SECURE TS"
+    },
+    {
+      "workCode": "1712002035/RC/VB/YD/22012034856668",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "DHAURAHARA",
+      "status": "Ongoing",
+      "tsDate": "2026-10-27",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712002036/RC/VB/YD/22012034856723",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "MUDAHA",
+      "status": "Ongoing",
+      "tsDate": "2026-10-27",
+      "source": "R6.12"
     },
     {
       "district": "Satna",
@@ -1994,6 +2282,42 @@
       "source": "SECURE TS"
     },
     {
+      "workCode": "1712002042/AV/VB/YD/22012034672751",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "MASANAHA",
+      "status": "Ongoing",
+      "tsDate": "2026-10-30",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712002043/AV/VB/YD/22012034673429",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "RAIGAON",
+      "status": "Ongoing",
+      "tsDate": "2026-11-10",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712002043/RC/VB/YD/22012034858580",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "RAIGAON",
+      "status": "Ongoing",
+      "tsDate": "2026-11-10",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712002044/RC/VB/YD/22012034858574",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "DANDITOLA",
+      "status": "Ongoing",
+      "tsDate": "2026-11-16",
+      "source": "R6.12"
+    },
+    {
       "district": "Satna",
       "block": "Sohawal",
       "blockCode": "1712002",
@@ -2030,6 +2354,33 @@
       "source": "SECURE TS"
     },
     {
+      "workCode": "1712002046/AV/VB/YD/22012034673181",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "NARAYANPUR",
+      "status": "Ongoing",
+      "tsDate": "2026-11-05",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712002047/RC/VB/YD/22012034857965",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "DELAURA",
+      "status": "Ongoing",
+      "tsDate": "2026-10-30",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712002050/RC/VB/YD/22012034857918",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "NACHANAURA",
+      "status": "Approved",
+      "tsDate": "2026-10-30",
+      "source": "R6.12"
+    },
+    {
       "district": "Satna",
       "block": "Sohawal",
       "blockCode": "1712002",
@@ -2040,6 +2391,15 @@
       "tsNo": "12389",
       "tsDate": "2026-10-24",
       "source": "SECURE TS"
+    },
+    {
+      "workCode": "1712002051/RC/VB/YD/22012034857908",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "BHAINSWAR",
+      "status": "Ongoing",
+      "tsDate": "2026-11-02",
+      "source": "R6.12"
     },
     {
       "district": "Satna",
@@ -2076,6 +2436,15 @@
       "tsNo": "11713",
       "tsDate": "2026-10-17",
       "source": "SECURE TS"
+    },
+    {
+      "workCode": "1712002054/AV/VB/YD/22012034672846",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "DELAURI",
+      "status": "Ongoing",
+      "tsDate": "2026-10-30",
+      "source": "R6.12"
     },
     {
       "district": "Satna",
@@ -2196,6 +2565,15 @@
       "tsNo": "63529",
       "tsDate": "2026-11-28",
       "source": "SECURE TS"
+    },
+    {
+      "workCode": "1712002062/AV/VB/YD/22012034672755",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "ITMA",
+      "status": "Ongoing",
+      "tsDate": "2026-10-30",
+      "source": "R6.12"
     },
     {
       "district": "Satna",
@@ -2810,6 +3188,24 @@
       "source": "SECURE TS"
     },
     {
+      "workCode": "1712003005/WC/VB/YD/22012035338981",
+      "district": "SATNA",
+      "block": "NAGOD",
+      "panchayat": "JADAVPUR",
+      "status": "Approved",
+      "tsDate": "2026-10-28",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712003008/RS/VB/YD/22012035141571",
+      "district": "SATNA",
+      "block": "NAGOD",
+      "panchayat": "SURDAHA KHURD",
+      "status": "Ongoing",
+      "tsDate": "2026-10-28",
+      "source": "R6.12"
+    },
+    {
       "district": "Satna",
       "block": "Nagod",
       "blockCode": "1712003",
@@ -2832,6 +3228,15 @@
       "tsNo": "47490",
       "tsDate": "2026-11-13",
       "source": "SECURE TS"
+    },
+    {
+      "workCode": "1712003016/RS/VB/YD/22012035142199",
+      "district": "SATNA",
+      "block": "NAGOD",
+      "panchayat": "MADA TOLA",
+      "status": "Approved",
+      "tsDate": "2026-11-16",
+      "source": "R6.12"
     },
     {
       "district": "Satna",
@@ -2954,6 +3359,33 @@
       "source": "SECURE TS"
     },
     {
+      "workCode": "1712003029/AV/VB/YD/22012034670712",
+      "district": "SATNA",
+      "block": "NAGOD",
+      "panchayat": "BASUDHA",
+      "status": "Ongoing",
+      "tsDate": "2026-10-28",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712003029/RC/VB/YD/22012034856068",
+      "district": "SATNA",
+      "block": "NAGOD",
+      "panchayat": "BASUDHA",
+      "status": "Ongoing",
+      "tsDate": "2026-10-28",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712003029/WC/VB/YD/22012035339177",
+      "district": "SATNA",
+      "block": "NAGOD",
+      "panchayat": "BASUDHA",
+      "status": "Ongoing",
+      "tsDate": "2026-10-28",
+      "source": "R6.12"
+    },
+    {
       "district": "Satna",
       "block": "Nagod",
       "blockCode": "1712003",
@@ -2966,6 +3398,15 @@
       "source": "SECURE TS"
     },
     {
+      "workCode": "1712003030/WC/VB/YD/22012035339282",
+      "district": "SATNA",
+      "block": "NAGOD",
+      "panchayat": "UMARAHAT",
+      "status": "Ongoing",
+      "tsDate": "2026-10-28",
+      "source": "R6.12"
+    },
+    {
       "district": "Satna",
       "block": "Nagod",
       "blockCode": "1712003",
@@ -2976,6 +3417,15 @@
       "tsNo": "47468",
       "tsDate": "2026-11-13",
       "source": "SECURE TS"
+    },
+    {
+      "workCode": "1712003032/RS/VB/YD/22012035142626",
+      "district": "SATNA",
+      "block": "NAGOD",
+      "panchayat": "HILOUNDHA",
+      "status": "Ongoing",
+      "tsDate": "2026-11-04",
+      "source": "R6.12"
     },
     {
       "district": "Satna",
@@ -3000,6 +3450,15 @@
       "tsNo": "16060",
       "tsDate": "2026-10-31",
       "source": "SECURE TS"
+    },
+    {
+      "workCode": "1712003044/RC/VB/YD/22012034855106",
+      "district": "SATNA",
+      "block": "NAGOD",
+      "panchayat": "ATARAURA",
+      "status": "Ongoing",
+      "tsDate": "2026-11-04",
+      "source": "R6.12"
     },
     {
       "district": "Satna",
@@ -3050,6 +3509,15 @@
       "source": "SECURE TS"
     },
     {
+      "workCode": "1712003051/AV/VB/YD/22012034670825",
+      "district": "SATNA",
+      "block": "NAGOD",
+      "panchayat": "LALPUR",
+      "status": "Ongoing",
+      "tsDate": "2026-10-28",
+      "source": "R6.12"
+    },
+    {
       "district": "Satna",
       "block": "Nagod",
       "blockCode": "1712003",
@@ -3060,6 +3528,15 @@
       "tsNo": "54405",
       "tsDate": "2026-11-19",
       "source": "SECURE TS"
+    },
+    {
+      "workCode": "1712003051/RC/VB/YD/22012034856208",
+      "district": "SATNA",
+      "block": "NAGOD",
+      "panchayat": "LALPUR",
+      "status": "Ongoing",
+      "tsDate": "2026-10-28",
+      "source": "R6.12"
     },
     {
       "district": "Satna",
@@ -3096,6 +3573,42 @@
       "tsNo": "14499",
       "tsDate": "2026-10-30",
       "source": "SECURE TS"
+    },
+    {
+      "workCode": "1712003055/AV/VB/YD/22012034670940",
+      "district": "SATNA",
+      "block": "NAGOD",
+      "panchayat": "BACHBAI",
+      "status": "Ongoing",
+      "tsDate": "2026-11-04",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712003056/RC/VB/YD/22012034856185",
+      "district": "SATNA",
+      "block": "NAGOD",
+      "panchayat": "RAJARWARA",
+      "status": "Ongoing",
+      "tsDate": "2026-10-30",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712003056/RS/VB/YD/22012035140712",
+      "district": "SATNA",
+      "block": "NAGOD",
+      "panchayat": "RAJARWARA",
+      "status": "Ongoing",
+      "tsDate": "2026-10-30",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712003057/WC/VB/YD/22012035339190",
+      "district": "SATNA",
+      "block": "NAGOD",
+      "panchayat": "NAUWASTA",
+      "status": "Ongoing",
+      "tsDate": "2026-10-28",
+      "source": "R6.12"
     },
     {
       "district": "Satna",
@@ -3168,6 +3681,15 @@
       "tsNo": "12398",
       "tsDate": "2026-10-24",
       "source": "SECURE TS"
+    },
+    {
+      "workCode": "1712003071/RC/VB/YD/22012034856121",
+      "district": "SATNA",
+      "block": "NAGOD",
+      "panchayat": "DAMHA",
+      "status": "Ongoing",
+      "tsDate": "2026-10-28",
+      "source": "R6.12"
     },
     {
       "district": "Satna",
@@ -3434,15 +3956,6 @@
       "source": "SECURE TS"
     },
     {
-      "workCode": "1712004015/RC/VB/YD/22012034858570",
-      "district": "SATNA",
-      "block": "UNCHAHARA",
-      "panchayat": "JIGANAHAT",
-      "status": "Approved",
-      "tsDate": "2026-11-25",
-      "source": "R6.12"
-    },
-    {
       "district": "Satna",
       "block": "Unchahara",
       "blockCode": "1712004",
@@ -3575,15 +4088,6 @@
       "source": "SECURE TS"
     },
     {
-      "workCode": "1712004026/RC/VB/YD/22012034856972",
-      "district": "SATNA",
-      "block": "UNCHAHARA",
-      "panchayat": "BAABOOPUR",
-      "status": "Approved",
-      "tsDate": "2026-11-25",
-      "source": "R6.12"
-    },
-    {
       "district": "Satna",
       "block": "Unchahara",
       "blockCode": "1712004",
@@ -3666,15 +4170,6 @@
       "tsNo": "81917",
       "tsDate": "2026-12-10",
       "source": "SECURE TS"
-    },
-    {
-      "workCode": "1712004032/RC/VB/YD/22012034857740",
-      "district": "SATNA",
-      "block": "UNCHAHARA",
-      "panchayat": "LAGARAGAVA",
-      "status": "Approved",
-      "tsDate": "2026-11-17",
-      "source": "R6.12"
     },
     {
       "district": "Satna",
@@ -7961,6 +8456,15 @@
       "source": "SECURE TS"
     },
     {
+      "workCode": "1712008010/AV/VB/YD/22012034671601",
+      "district": "SATNA",
+      "block": "MAIHAR",
+      "panchayat": "DHANEDI KHURD",
+      "status": "Approved",
+      "tsDate": "2026-11-02",
+      "source": "R6.12"
+    },
+    {
       "district": "Maihar",
       "block": "Maihar",
       "blockCode": "1712008",
@@ -7983,6 +8487,24 @@
       "tsNo": "41911",
       "tsDate": "2026-11-12",
       "source": "SECURE TS"
+    },
+    {
+      "workCode": "1712008016/RC/VB/YD/22012034857902",
+      "district": "SATNA",
+      "block": "MAIHAR",
+      "panchayat": "CHAUPADA",
+      "status": "Approved",
+      "tsDate": "2026-11-16",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712008016/RC/VB/YD/22012034857903",
+      "district": "SATNA",
+      "block": "MAIHAR",
+      "panchayat": "CHAUPADA",
+      "status": "Approved",
+      "tsDate": "2026-11-16",
+      "source": "R6.12"
     },
     {
       "district": "Maihar",
@@ -8141,6 +8663,33 @@
       "source": "SECURE TS"
     },
     {
+      "workCode": "1712008031/RS/VB/YD/22012035141731",
+      "district": "SATNA",
+      "block": "MAIHAR",
+      "panchayat": "BARAHI",
+      "status": "Approved",
+      "tsDate": "2026-10-27",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712008031/WC/VB/YD/22012035339675",
+      "district": "SATNA",
+      "block": "MAIHAR",
+      "panchayat": "BARAHI",
+      "status": "Approved",
+      "tsDate": "2026-10-27",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712008031/WC/VB/YD/22012035339681",
+      "district": "SATNA",
+      "block": "MAIHAR",
+      "panchayat": "BARAHI",
+      "status": "Approved",
+      "tsDate": "2026-10-27",
+      "source": "R6.12"
+    },
+    {
       "district": "Maihar",
       "block": "Maihar",
       "blockCode": "1712008",
@@ -8163,6 +8712,15 @@
       "tsNo": "64483",
       "tsDate": "2026-11-29",
       "source": "SECURE TS"
+    },
+    {
+      "workCode": "1712008032/RC/VB/YD/22012034856902",
+      "district": "SATNA",
+      "block": "MAIHAR",
+      "panchayat": "SALAIYA",
+      "status": "Ongoing",
+      "tsDate": "2026-10-22",
+      "source": "R6.12"
     },
     {
       "district": "Maihar",
@@ -8489,6 +9047,15 @@
       "source": "SECURE TS"
     },
     {
+      "workCode": "1712008046/RC/VB/YD/22012034858502",
+      "district": "SATNA",
+      "block": "MAIHAR",
+      "panchayat": "BHAISASUR",
+      "status": "Approved",
+      "tsDate": "2026-11-02",
+      "source": "R6.12"
+    },
+    {
       "district": "Maihar",
       "block": "Maihar",
       "blockCode": "1712008",
@@ -8559,6 +9126,15 @@
       "tsNo": "48863",
       "tsDate": "2026-11-14",
       "source": "SECURE TS"
+    },
+    {
+      "workCode": "1712008048/WC/VB/YD/22012035336693",
+      "district": "SATNA",
+      "block": "MAIHAR",
+      "panchayat": "BHATIGAWAN",
+      "status": "Approved",
+      "tsDate": "2026-10-09",
+      "source": "R6.12"
     },
     {
       "district": "Maihar",
@@ -8873,6 +9449,15 @@
       "source": "SECURE TS"
     },
     {
+      "workCode": "1712008060/RS/VB/YD/22012035144358",
+      "district": "SATNA",
+      "block": "MAIHAR",
+      "panchayat": "BHADANPUR SW",
+      "status": "Approved",
+      "tsDate": "2026-10-28",
+      "source": "R6.12"
+    },
+    {
       "district": "Maihar",
       "block": "Maihar",
       "blockCode": "1712008",
@@ -8919,6 +9504,15 @@
       "tsNo": "59092",
       "tsDate": "2026-11-24",
       "source": "SECURE TS"
+    },
+    {
+      "workCode": "1712008063/WC/VB/YD/22012035337153",
+      "district": "SATNA",
+      "block": "MAIHAR",
+      "panchayat": "MAGRAURA",
+      "status": "Approved",
+      "tsDate": "2026-10-09",
+      "source": "R6.12"
     },
     {
       "district": "Maihar",
@@ -9063,6 +9657,15 @@
       "tsNo": "52349",
       "tsDate": "2026-11-18",
       "source": "SECURE TS"
+    },
+    {
+      "workCode": "1712008076/RS/VB/YD/22012035144290",
+      "district": "SATNA",
+      "block": "MAIHAR",
+      "panchayat": "PIPRAKALAN",
+      "status": "Approved",
+      "tsDate": "2026-11-02",
+      "source": "R6.12"
     },
     {
       "district": "Maihar",
@@ -9257,6 +9860,15 @@
       "source": "SECURE TS"
     },
     {
+      "workCode": "1712008094/RS/VB/YD/22012035142512",
+      "district": "SATNA",
+      "block": "MAIHAR",
+      "panchayat": "PAHADI",
+      "status": "Approved",
+      "tsDate": "2026-11-04",
+      "source": "R6.12"
+    },
+    {
       "district": "Maihar",
       "block": "Maihar",
       "blockCode": "1712008",
@@ -9411,6 +10023,15 @@
       "tsNo": "55784",
       "tsDate": "2026-11-21",
       "source": "SECURE TS"
+    },
+    {
+      "workCode": "1712008104/WC/VB/YD/22012035337066",
+      "district": "SATNA",
+      "block": "MAIHAR",
+      "panchayat": "BARETHI",
+      "status": "Approved",
+      "tsDate": "2026-10-09",
+      "source": "R6.12"
     },
     {
       "district": "Maihar",
@@ -9641,6 +10262,15 @@
       "source": "SECURE TS"
     },
     {
+      "workCode": "1712008110/WC/VB/YD/22012035336694",
+      "district": "SATNA",
+      "block": "MAIHAR",
+      "panchayat": "GOBRI",
+      "status": "Approved",
+      "tsDate": "2026-10-09",
+      "source": "R6.12"
+    },
+    {
       "district": "Maihar",
       "block": "Maihar",
       "blockCode": "1712008",
@@ -9859,6 +10489,31 @@
   ],
   "asWorks": [
     {
+      "workCode": "1712001001/WC/VB/YD/22012035355173",
+      "asDate": "2026-12-11",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712001001/WC/VB/YD/22012035355179",
+      "asDate": "2026-12-11",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712001001/WC/VB/YD/22012035355181",
+      "asDate": "2026-12-11",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712001001/WC/VB/YD/22012035355184",
+      "asDate": "2026-12-11",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712001001/WC/VB/YD/22012035355185",
+      "asDate": "2026-12-11",
+      "source": "SECURE AS"
+    },
+    {
       "workCode": "1712001003/IC/VB/YD/22012034893493",
       "asDate": "2026-10-25",
       "source": "SECURE AS"
@@ -9976,6 +10631,11 @@
     {
       "workCode": "1712001019/WC/VB/YD/22012035349970",
       "asDate": "2026-11-29",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712001020/IF/VB/YD/22012035677002",
+      "asDate": "2026-12-11",
       "source": "SECURE AS"
     },
     {
@@ -10106,6 +10766,16 @@
     {
       "workCode": "1712001041/RS/VB/YD/22012035141485",
       "asDate": "2026-10-30",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712001042/WC/VB/YD/22012035345140",
+      "asDate": "2026-12-10",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712001044/WC/VB/YD/22012035346207",
+      "asDate": "2026-12-11",
       "source": "SECURE AS"
     },
     {
@@ -10323,6 +10993,11 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712001089/WC/VB/YD/22012035351419",
+      "asDate": "2026-12-10",
+      "source": "SECURE AS"
+    },
+    {
       "workCode": "1712001090/WC/VB/YD/22012035340700",
       "asDate": "2026-11-14",
       "source": "SECURE AS"
@@ -10353,6 +11028,16 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712001093/WC/VB/YD/22012035356045",
+      "asDate": "2026-12-11",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712001093/WC/VB/YD/22012035356052",
+      "asDate": "2026-12-11",
+      "source": "SECURE AS"
+    },
+    {
       "workCode": "1712001095/WC/VB/YD/22012035341969",
       "asDate": "2026-11-12",
       "source": "SECURE AS"
@@ -10368,14 +11053,41 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712002002/AV/VB/YD/22012034672766",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "SEMARIA",
+      "status": "Approved",
+      "asDate": "2026-11-12",
+      "source": "R6.12"
+    },
+    {
       "workCode": "1712002002/RS/VB/YD/22012035141494",
       "asDate": "2026-11-02",
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712002006/RC/VB/YD/22012034857914",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "MANAKAHARI",
+      "status": "Approved",
+      "asDate": "2026-11-03",
+      "source": "R6.12"
+    },
+    {
       "workCode": "1712002006/RS/VB/YD/22012035141708",
       "asDate": "2026-11-17",
       "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712002008/RC/VB/YD/22012034856426",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "PONDI",
+      "status": "Approved",
+      "asDate": "2026-10-30",
+      "source": "R6.12"
     },
     {
       "workCode": "1712002008/RS/VB/YD/22012035141638",
@@ -10403,6 +11115,15 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712002011/RC/VB/YD/22012034856532",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "UJARAUNDHA",
+      "status": "Ongoing",
+      "asDate": "2026-10-28",
+      "source": "R6.12"
+    },
+    {
       "workCode": "1712002014/RS/VB/YD/22012035140714",
       "asDate": "2026-10-16",
       "source": "SECURE AS"
@@ -10418,13 +11139,46 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712002016/RC/VB/YD/22012034857942",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "PURAWA",
+      "status": "Approved",
+      "asDate": "2026-11-10",
+      "source": "R6.12"
+    },
+    {
       "workCode": "1712002016/WC/VB/YD/22012035339290",
       "asDate": "2026-11-14",
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712002017/RC/VB/YD/22012034856526",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "RANEHI",
+      "status": "Ongoing",
+      "asDate": "2026-10-28",
+      "source": "R6.12"
+    },
+    {
       "workCode": "1712002018/RS/VB/YD/22012035141814",
       "asDate": "2026-11-17",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712002018/WC/VB/YD/22012035356305",
+      "asDate": "2026-12-11",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712002018/WC/VB/YD/22012035356308",
+      "asDate": "2026-12-11",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712002018/WC/VB/YD/22012035356310",
+      "asDate": "2026-12-11",
       "source": "SECURE AS"
     },
     {
@@ -10473,6 +11227,38 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712002025/RS/VB/YD/22012035144389",
+      "asDate": "2026-12-11",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712002026/RC/VB/YD/22012034856535",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "BARAHANA",
+      "status": "Ongoing",
+      "asDate": "2026-10-28",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712002027/RC/VB/YD/22012034856108",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "GORAIYA",
+      "status": "Ongoing",
+      "asDate": "2026-10-28",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712002028/RC/VB/YD/22012034856534",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "DIDAUNDH",
+      "status": "Ongoing",
+      "asDate": "2026-10-28",
+      "source": "R6.12"
+    },
+    {
       "workCode": "1712002029/IF/VB/YD/22012035672282",
       "asDate": "2026-11-18",
       "source": "SECURE AS"
@@ -10480,6 +11266,11 @@
     {
       "workCode": "1712002030/RS/VB/YD/22012035144093",
       "asDate": "2026-11-30",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712002030/WC/VB/YD/22012035355690",
+      "asDate": "2026-12-11",
       "source": "SECURE AS"
     },
     {
@@ -10493,9 +11284,36 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712002033/RC/VB/YD/22012034857969",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "HATI",
+      "status": "Ongoing",
+      "asDate": "2026-11-15",
+      "source": "R6.12"
+    },
+    {
       "workCode": "1712002034/RS/VB/YD/22012035141509",
       "asDate": "2026-11-05",
       "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712002035/RC/VB/YD/22012034856668",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "DHAURAHARA",
+      "status": "Ongoing",
+      "asDate": "2026-11-02",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712002036/RC/VB/YD/22012034856723",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "MUDAHA",
+      "status": "Ongoing",
+      "asDate": "2026-10-30",
+      "source": "R6.12"
     },
     {
       "workCode": "1712002036/RS/VB/YD/22012035142144",
@@ -10523,14 +11341,95 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712002042/AV/VB/YD/22012034672751",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "MASANAHA",
+      "status": "Ongoing",
+      "asDate": "2026-11-10",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712002043/AV/VB/YD/22012034673429",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "RAIGAON",
+      "status": "Ongoing",
+      "asDate": "2026-11-12",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712002043/RC/VB/YD/22012034858580",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "RAIGAON",
+      "status": "Ongoing",
+      "asDate": "2026-11-12",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712002044/RC/VB/YD/22012034858574",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "DANDITOLA",
+      "status": "Ongoing",
+      "asDate": "2026-11-30",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712002046/AV/VB/YD/22012034673181",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "NARAYANPUR",
+      "status": "Ongoing",
+      "asDate": "2026-11-20",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712002047/RC/VB/YD/22012034857965",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "DELAURA",
+      "status": "Ongoing",
+      "asDate": "2026-11-05",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712002050/RC/VB/YD/22012034857918",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "NACHANAURA",
+      "status": "Approved",
+      "asDate": "2026-11-05",
+      "source": "R6.12"
+    },
+    {
       "workCode": "1712002050/WC/VB/YD/22012035336949",
       "asDate": "2026-10-29",
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712002051/RC/VB/YD/22012034857908",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "BHAINSWAR",
+      "status": "Ongoing",
+      "asDate": "2026-11-16",
+      "source": "R6.12"
+    },
+    {
       "workCode": "1712002053/WC/VB/YD/22012035336952",
       "asDate": "2026-11-02",
       "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712002054/AV/VB/YD/22012034672846",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "DELAURI",
+      "status": "Ongoing",
+      "asDate": "2026-11-05",
+      "source": "R6.12"
     },
     {
       "workCode": "1712002055/RS/VB/YD/22012035141611",
@@ -10558,6 +11457,11 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712002058/AV/VB/YD/22012034673568",
+      "asDate": "2026-12-10",
+      "source": "SECURE AS"
+    },
+    {
       "workCode": "1712002059/RS/VB/YD/22012035141809",
       "asDate": "2026-11-01",
       "source": "SECURE AS"
@@ -10578,6 +11482,15 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712002062/AV/VB/YD/22012034672755",
+      "district": "SATNA",
+      "block": "SATNA",
+      "panchayat": "ITMA",
+      "status": "Ongoing",
+      "asDate": "2026-11-10",
+      "source": "R6.12"
+    },
+    {
       "workCode": "1712002063/RS/VB/YD/22012035141492",
       "asDate": "2026-11-02",
       "source": "SECURE AS"
@@ -10588,6 +11501,11 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712002065/AV/VB/YD/22012034671373",
+      "asDate": "2026-12-10",
+      "source": "SECURE AS"
+    },
+    {
       "workCode": "1712002065/RS/VB/YD/22012035142221",
       "asDate": "2026-11-28",
       "source": "SECURE AS"
@@ -10595,6 +11513,21 @@
     {
       "workCode": "1712002066/RS/VB/YD/22012035142046",
       "asDate": "2026-11-28",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712002066/WC/VB/YD/22012035355767",
+      "asDate": "2026-12-11",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712002066/WC/VB/YD/22012035355928",
+      "asDate": "2026-12-11",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712002066/WC/VB/YD/22012035355930",
+      "asDate": "2026-12-11",
       "source": "SECURE AS"
     },
     {
@@ -10678,8 +11611,23 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712002081/WC/VB/YD/22012035355865",
+      "asDate": "2026-12-11",
+      "source": "SECURE AS"
+    },
+    {
       "workCode": "1712002082/RS/VB/YD/22012035143097",
       "asDate": "2026-12-06",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712002083/RS/VB/YD/22012035141876",
+      "asDate": "2026-12-11",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712002083/RS/VB/YD/22012035144379",
+      "asDate": "2026-12-11",
       "source": "SECURE AS"
     },
     {
@@ -10690,6 +11638,16 @@
     {
       "workCode": "1712002085/RS/VB/YD/22012035144091",
       "asDate": "2026-11-30",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712002085/WC/VB/YD/22012035355133",
+      "asDate": "2026-12-11",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712002085/WC/VB/YD/22012035355621",
+      "asDate": "2026-12-11",
       "source": "SECURE AS"
     },
     {
@@ -10705,6 +11663,16 @@
     {
       "workCode": "1712002087/RS/VB/YD/22012035144094",
       "asDate": "2026-12-06",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712002087/WC/VB/YD/22012035355757",
+      "asDate": "2026-12-11",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712002087/WC/VB/YD/22012035355761",
+      "asDate": "2026-12-11",
       "source": "SECURE AS"
     },
     {
@@ -10738,6 +11706,11 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712002092/WC/VB/YD/22012035356329",
+      "asDate": "2026-12-12",
+      "source": "SECURE AS"
+    },
+    {
       "workCode": "1712002093/RS/VB/YD/22012035144092",
       "asDate": "2026-11-30",
       "source": "SECURE AS"
@@ -10758,9 +11731,36 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712003005/WC/VB/YD/22012035338981",
+      "district": "SATNA",
+      "block": "NAGOD",
+      "panchayat": "JADAVPUR",
+      "status": "Approved",
+      "asDate": "2026-10-28",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712003008/RS/VB/YD/22012035141571",
+      "district": "SATNA",
+      "block": "NAGOD",
+      "panchayat": "SURDAHA KHURD",
+      "status": "Ongoing",
+      "asDate": "2026-10-28",
+      "source": "R6.12"
+    },
+    {
       "workCode": "1712003015/RS/VB/YD/22012035141358",
       "asDate": "2026-11-16",
       "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712003016/RS/VB/YD/22012035142199",
+      "district": "SATNA",
+      "block": "NAGOD",
+      "panchayat": "MADA TOLA",
+      "status": "Approved",
+      "asDate": "2026-11-16",
+      "source": "R6.12"
     },
     {
       "workCode": "1712003019/RS/VB/YD/22012035141610",
@@ -10788,9 +11788,41 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712003027/WC/VB/YD/22012035355800",
+      "asDate": "2026-12-11",
+      "source": "SECURE AS"
+    },
+    {
       "workCode": "1712003028/RS/VB/YD/22012035142157",
       "asDate": "2026-11-16",
       "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712003029/AV/VB/YD/22012034670712",
+      "district": "SATNA",
+      "block": "NAGOD",
+      "panchayat": "BASUDHA",
+      "status": "Ongoing",
+      "asDate": "2026-10-29",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712003029/RC/VB/YD/22012034856068",
+      "district": "SATNA",
+      "block": "NAGOD",
+      "panchayat": "BASUDHA",
+      "status": "Ongoing",
+      "asDate": "2026-10-29",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712003029/WC/VB/YD/22012035339177",
+      "district": "SATNA",
+      "block": "NAGOD",
+      "panchayat": "BASUDHA",
+      "status": "Ongoing",
+      "asDate": "2026-10-29",
+      "source": "R6.12"
     },
     {
       "workCode": "1712003030/RS/VB/YD/22012035140460",
@@ -10798,9 +11830,27 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712003030/WC/VB/YD/22012035339282",
+      "district": "SATNA",
+      "block": "NAGOD",
+      "panchayat": "UMARAHAT",
+      "status": "Ongoing",
+      "asDate": "2026-10-29",
+      "source": "R6.12"
+    },
+    {
       "workCode": "1712003031/RS/VB/YD/22012035142200",
       "asDate": "2026-11-14",
       "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712003032/RS/VB/YD/22012035142626",
+      "district": "SATNA",
+      "block": "NAGOD",
+      "panchayat": "HILOUNDHA",
+      "status": "Ongoing",
+      "asDate": "2026-11-04",
+      "source": "R6.12"
     },
     {
       "workCode": "1712003038/RS/VB/YD/22012035141728",
@@ -10811,6 +11861,15 @@
       "workCode": "1712003041/RS/VB/YD/22012035141794",
       "asDate": "2026-11-01",
       "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712003044/RC/VB/YD/22012034855106",
+      "district": "SATNA",
+      "block": "NAGOD",
+      "panchayat": "ATARAURA",
+      "status": "Ongoing",
+      "asDate": "2026-11-05",
+      "source": "R6.12"
     },
     {
       "workCode": "1712003045/AV/VB/YD/22012034670761",
@@ -10828,9 +11887,27 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712003051/AV/VB/YD/22012034670825",
+      "district": "SATNA",
+      "block": "NAGOD",
+      "panchayat": "LALPUR",
+      "status": "Ongoing",
+      "asDate": "2026-10-30",
+      "source": "R6.12"
+    },
+    {
       "workCode": "1712003051/AV/VB/YD/22012034670833",
       "asDate": "2026-11-20",
       "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712003051/RC/VB/YD/22012034856208",
+      "district": "SATNA",
+      "block": "NAGOD",
+      "panchayat": "LALPUR",
+      "status": "Ongoing",
+      "asDate": "2026-10-30",
+      "source": "R6.12"
     },
     {
       "workCode": "1712003052/WC/VB/YD/22012035338731",
@@ -10848,6 +11925,42 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712003055/AV/VB/YD/22012034670940",
+      "district": "SATNA",
+      "block": "NAGOD",
+      "panchayat": "BACHBAI",
+      "status": "Ongoing",
+      "asDate": "2026-11-04",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712003056/RC/VB/YD/22012034856185",
+      "district": "SATNA",
+      "block": "NAGOD",
+      "panchayat": "RAJARWARA",
+      "status": "Ongoing",
+      "asDate": "2026-10-30",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712003056/RS/VB/YD/22012035140712",
+      "district": "SATNA",
+      "block": "NAGOD",
+      "panchayat": "RAJARWARA",
+      "status": "Ongoing",
+      "asDate": "2026-10-30",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712003057/WC/VB/YD/22012035339190",
+      "district": "SATNA",
+      "block": "NAGOD",
+      "panchayat": "NAUWASTA",
+      "status": "Ongoing",
+      "asDate": "2026-10-29",
+      "source": "R6.12"
+    },
+    {
       "workCode": "1712003064/RS/VB/YD/22012035141192",
       "asDate": "2026-12-07",
       "source": "SECURE AS"
@@ -10863,8 +11976,27 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712003070/WC/VB/YD/22012035355929",
+      "asDate": "2026-12-11",
+      "source": "SECURE AS"
+    },
+    {
       "workCode": "1712003071/AV/VB/YD/22012034670265",
       "asDate": "2026-10-24",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712003071/RC/VB/YD/22012034856121",
+      "district": "SATNA",
+      "block": "NAGOD",
+      "panchayat": "DAMHA",
+      "status": "Ongoing",
+      "asDate": "2026-10-29",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712003088/WC/VB/YD/22012035355710",
+      "asDate": "2026-12-11",
       "source": "SECURE AS"
     },
     {
@@ -10948,18 +12080,19 @@
       "source": "SECURE AS"
     },
     {
-      "workCode": "1712004014/RS/VB/YD/22012035142962",
-      "asDate": "2026-11-25",
+      "workCode": "1712004012/WC/VB/YD/22012035355430",
+      "asDate": "2026-12-10",
       "source": "SECURE AS"
     },
     {
-      "workCode": "1712004015/RC/VB/YD/22012034858570",
-      "district": "SATNA",
-      "block": "UNCHAHARA",
-      "panchayat": "JIGANAHAT",
-      "status": "Approved",
-      "asDate": "2026-11-27",
-      "source": "R6.12"
+      "workCode": "1712004012/WC/VB/YD/22012035355436",
+      "asDate": "2026-12-10",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712004014/RS/VB/YD/22012035142962",
+      "asDate": "2026-11-25",
+      "source": "SECURE AS"
     },
     {
       "workCode": "1712004015/WC/VB/YD/22012035336544",
@@ -10982,6 +12115,21 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712004020/WC/VB/YD/22012035353422",
+      "asDate": "2026-12-10",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712004020/WC/VB/YD/22012035353423",
+      "asDate": "2026-12-10",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712004020/WC/VB/YD/22012035353425",
+      "asDate": "2026-12-10",
+      "source": "SECURE AS"
+    },
+    {
       "workCode": "1712004021/RS/VB/YD/22012035144219",
       "asDate": "2026-12-07",
       "source": "SECURE AS"
@@ -10995,15 +12143,6 @@
       "workCode": "1712004022/WC/VB/YD/22012035350187",
       "asDate": "2026-12-09",
       "source": "SECURE AS"
-    },
-    {
-      "workCode": "1712004026/RC/VB/YD/22012034856972",
-      "district": "SATNA",
-      "block": "UNCHAHARA",
-      "panchayat": "BAABOOPUR",
-      "status": "Approved",
-      "asDate": "2026-11-27",
-      "source": "R6.12"
     },
     {
       "workCode": "1712004027/WC/VB/YD/22012035345703",
@@ -11034,15 +12173,6 @@
       "workCode": "1712004031/RS/VB/YD/22012035142215",
       "asDate": "2026-11-28",
       "source": "SECURE AS"
-    },
-    {
-      "workCode": "1712004032/RC/VB/YD/22012034857740",
-      "district": "SATNA",
-      "block": "UNCHAHARA",
-      "panchayat": "LAGARAGAVA",
-      "status": "Approved",
-      "asDate": "2026-11-19",
-      "source": "R6.12"
     },
     {
       "workCode": "1712004032/WC/VB/YD/22012035346431",
@@ -11082,6 +12212,16 @@
     {
       "workCode": "1712004037/WC/VB/YD/22012035345758",
       "asDate": "2026-11-23",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712004038/WC/VB/YD/22012035354723",
+      "asDate": "2026-12-10",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712004038/WC/VB/YD/22012035354726",
+      "asDate": "2026-12-10",
       "source": "SECURE AS"
     },
     {
@@ -11185,6 +12325,16 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712004060/WC/VB/YD/22012035349877",
+      "asDate": "2026-12-11",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712004060/WC/VB/YD/22012035349881",
+      "asDate": "2026-12-11",
+      "source": "SECURE AS"
+    },
+    {
       "workCode": "1712004061/RS/VB/YD/22012035141503",
       "asDate": "2026-11-25",
       "source": "SECURE AS"
@@ -11217,6 +12367,11 @@
     {
       "workCode": "1712004069/WC/VB/YD/22012035347870",
       "asDate": "2026-11-23",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712004070/WC/VB/YD/22012035352214",
+      "asDate": "2026-12-11",
       "source": "SECURE AS"
     },
     {
@@ -11282,6 +12437,31 @@
     {
       "workCode": "1712005025/RS/VB/YD/22012035141490",
       "asDate": "2026-12-05",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712005027/WC/VB/YD/22012035355641",
+      "asDate": "2026-12-12",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712005027/WC/VB/YD/22012035355645",
+      "asDate": "2026-12-12",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712005027/WC/VB/YD/22012035355662",
+      "asDate": "2026-12-12",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712005027/WC/VB/YD/22012035356377",
+      "asDate": "2026-12-12",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712005027/WC/VB/YD/22012035356382",
+      "asDate": "2026-12-12",
       "source": "SECURE AS"
     },
     {
@@ -11422,6 +12602,11 @@
     {
       "workCode": "1712005051/RS/VB/YD/22012035141944",
       "asDate": "2026-12-03",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712005051/WC/VB/YD/22012035348330",
+      "asDate": "2026-12-11",
       "source": "SECURE AS"
     },
     {
@@ -11595,6 +12780,11 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712005086/WC/VB/YD/22012035355649",
+      "asDate": "2026-12-10",
+      "source": "SECURE AS"
+    },
+    {
       "workCode": "1712005087/WC/VB/YD/22012035352144",
       "asDate": "2026-12-03",
       "source": "SECURE AS"
@@ -11622,6 +12812,21 @@
     {
       "workCode": "1712005096/RS/VB/YD/22012035141943",
       "asDate": "2026-11-30",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712005096/WC/VB/YD/22012035355159",
+      "asDate": "2026-12-10",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712005096/WC/VB/YD/22012035355168",
+      "asDate": "2026-12-10",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712005096/WC/VB/YD/22012035355169",
+      "asDate": "2026-12-10",
       "source": "SECURE AS"
     },
     {
@@ -12345,6 +13550,11 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712007058/WC/VB/YD/22012035342326",
+      "asDate": "2026-12-11",
+      "source": "SECURE AS"
+    },
+    {
       "workCode": "1712007060/RS/VB/YD/22012035142275",
       "asDate": "2026-11-18",
       "source": "SECURE AS"
@@ -12372,6 +13582,11 @@
     {
       "workCode": "1712007064/WC/VB/YD/22012035350644",
       "asDate": "2026-12-09",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712007067/WC/VB/YD/22012035350641",
+      "asDate": "2026-12-10",
       "source": "SECURE AS"
     },
     {
@@ -12480,8 +13695,45 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712008010/AV/VB/YD/22012034671601",
+      "district": "SATNA",
+      "block": "MAIHAR",
+      "panchayat": "DHANEDI KHURD",
+      "status": "Approved",
+      "asDate": "2026-11-03",
+      "source": "R6.12"
+    },
+    {
       "workCode": "1712008010/RS/VB/YD/22012035142570",
       "asDate": "2026-11-12",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712008016/RC/VB/YD/22012034857902",
+      "district": "SATNA",
+      "block": "MAIHAR",
+      "panchayat": "CHAUPADA",
+      "status": "Approved",
+      "asDate": "2026-11-18",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712008016/RC/VB/YD/22012034857903",
+      "district": "SATNA",
+      "block": "MAIHAR",
+      "panchayat": "CHAUPADA",
+      "status": "Approved",
+      "asDate": "2026-11-18",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712008016/WC/VB/YD/22012035354121",
+      "asDate": "2026-12-10",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712008016/WC/VB/YD/22012035354125",
+      "asDate": "2026-12-10",
       "source": "SECURE AS"
     },
     {
@@ -12535,6 +13787,33 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712008031/RS/VB/YD/22012035141731",
+      "district": "SATNA",
+      "block": "MAIHAR",
+      "panchayat": "BARAHI",
+      "status": "Approved",
+      "asDate": "2026-10-30",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712008031/WC/VB/YD/22012035339675",
+      "district": "SATNA",
+      "block": "MAIHAR",
+      "panchayat": "BARAHI",
+      "status": "Approved",
+      "asDate": "2026-10-30",
+      "source": "R6.12"
+    },
+    {
+      "workCode": "1712008031/WC/VB/YD/22012035339681",
+      "district": "SATNA",
+      "block": "MAIHAR",
+      "panchayat": "BARAHI",
+      "status": "Approved",
+      "asDate": "2026-10-30",
+      "source": "R6.12"
+    },
+    {
       "workCode": "1712008031/WC/VB/YD/22012035347278",
       "asDate": "2026-11-29",
       "source": "SECURE AS"
@@ -12543,6 +13822,15 @@
       "workCode": "1712008031/WC/VB/YD/22012035347283",
       "asDate": "2026-11-29",
       "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712008032/RC/VB/YD/22012034856902",
+      "district": "SATNA",
+      "block": "MAIHAR",
+      "panchayat": "SALAIYA",
+      "status": "Ongoing",
+      "asDate": "2026-10-23",
+      "source": "R6.12"
     },
     {
       "workCode": "1712008032/WC/VB/YD/22012035354644",
@@ -12555,8 +13843,28 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712008032/WC/VB/YD/22012035354657",
+      "asDate": "2026-12-10",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712008032/WC/VB/YD/22012035354660",
+      "asDate": "2026-12-10",
+      "source": "SECURE AS"
+    },
+    {
       "workCode": "1712008033/WC/VB/YD/22012035344309",
       "asDate": "2026-12-04",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712008034/WC/VB/YD/22012035353589",
+      "asDate": "2026-12-11",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712008034/WC/VB/YD/22012035353600",
+      "asDate": "2026-12-11",
       "source": "SECURE AS"
     },
     {
@@ -12585,6 +13893,11 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712008040/WC/VB/YD/22012035354124",
+      "asDate": "2026-12-11",
+      "source": "SECURE AS"
+    },
+    {
       "workCode": "1712008042/WC/VB/YD/22012035339347",
       "asDate": "2026-11-11",
       "source": "SECURE AS"
@@ -12610,6 +13923,15 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712008046/RC/VB/YD/22012034858502",
+      "district": "SATNA",
+      "block": "MAIHAR",
+      "panchayat": "BHAISASUR",
+      "status": "Approved",
+      "asDate": "2026-11-03",
+      "source": "R6.12"
+    },
+    {
       "workCode": "1712008046/WC/VB/YD/22012035343296",
       "asDate": "2026-11-10",
       "source": "SECURE AS"
@@ -12623,6 +13945,15 @@
       "workCode": "1712008048/IF/VB/YD/22012035667841",
       "asDate": "2026-11-14",
       "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712008048/WC/VB/YD/22012035336693",
+      "district": "SATNA",
+      "block": "MAIHAR",
+      "panchayat": "BHATIGAWAN",
+      "status": "Approved",
+      "asDate": "2026-10-15",
+      "source": "R6.12"
     },
     {
       "workCode": "1712008048/WC/VB/YD/22012035346010",
@@ -12667,6 +13998,16 @@
     {
       "workCode": "1712008054/WC/VB/YD/22012035352986",
       "asDate": "2026-12-06",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712008055/WC/VB/YD/22012035351893",
+      "asDate": "2026-12-10",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712008055/WC/VB/YD/22012035351898",
+      "asDate": "2026-12-10",
       "source": "SECURE AS"
     },
     {
@@ -12735,6 +14076,15 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712008060/RS/VB/YD/22012035144358",
+      "district": "SATNA",
+      "block": "MAIHAR",
+      "panchayat": "BHADANPUR SW",
+      "status": "Approved",
+      "asDate": "2026-10-29",
+      "source": "R6.12"
+    },
+    {
       "workCode": "1712008060/WC/VB/YD/22012035348058",
       "asDate": "2026-11-30",
       "source": "SECURE AS"
@@ -12753,6 +14103,15 @@
       "workCode": "1712008061/WC/VB/YD/22012035347737",
       "asDate": "2026-12-05",
       "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712008063/WC/VB/YD/22012035337153",
+      "district": "SATNA",
+      "block": "MAIHAR",
+      "panchayat": "MAGRAURA",
+      "status": "Approved",
+      "asDate": "2026-10-15",
+      "source": "R6.12"
     },
     {
       "workCode": "1712008063/WC/VB/YD/22012035346060",
@@ -12803,6 +14162,15 @@
       "workCode": "1712008073/WC/VB/YD/22012035341903",
       "asDate": "2026-12-05",
       "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712008076/RS/VB/YD/22012035144290",
+      "district": "SATNA",
+      "block": "MAIHAR",
+      "panchayat": "PIPRAKALAN",
+      "status": "Approved",
+      "asDate": "2026-12-04",
+      "source": "R6.12"
     },
     {
       "workCode": "1712008078/WC/VB/YD/22012035347855",
@@ -12865,6 +14233,15 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712008094/RS/VB/YD/22012035142512",
+      "district": "SATNA",
+      "block": "MAIHAR",
+      "panchayat": "PAHADI",
+      "status": "Approved",
+      "asDate": "2026-11-05",
+      "source": "R6.12"
+    },
+    {
       "workCode": "1712008094/WC/VB/YD/22012035348151",
       "asDate": "2026-12-02",
       "source": "SECURE AS"
@@ -12908,6 +14285,15 @@
       "workCode": "1712008103/RC/VB/YD/22012034857673",
       "asDate": "2026-11-24",
       "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712008104/WC/VB/YD/22012035337066",
+      "district": "SATNA",
+      "block": "MAIHAR",
+      "panchayat": "BARETHI",
+      "status": "Approved",
+      "asDate": "2026-10-15",
+      "source": "R6.12"
     },
     {
       "workCode": "1712008104/WC/VB/YD/22012035344169",
@@ -12993,6 +14379,15 @@
       "workCode": "1712008107/WC/VB/YD/22012035341945",
       "asDate": "2026-11-05",
       "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712008110/WC/VB/YD/22012035336694",
+      "district": "SATNA",
+      "block": "MAIHAR",
+      "panchayat": "GOBRI",
+      "status": "Approved",
+      "asDate": "2026-10-15",
+      "source": "R6.12"
     },
     {
       "workCode": "1712008110/WC/VB/YD/22012035352776",
@@ -13087,22 +14482,22 @@
   ],
   "tsByBlock": {
     "1712006": 100,
-    "1712008": 185,
-    "1712001": 123,
-    "1712003": 37,
+    "1712008": 200,
+    "1712001": 124,
+    "1712003": 53,
     "1712007": 81,
     "1712005": 103,
-    "1712002": 106,
-    "1712004": 87
+    "1712002": 142,
+    "1712004": 84
   },
   "asByBlock": {
-    "1712001": 99,
-    "1712002": 77,
-    "1712003": 26,
-    "1712004": 67,
-    "1712005": 81,
+    "1712001": 110,
+    "1712002": 117,
+    "1712003": 45,
+    "1712004": 74,
+    "1712005": 91,
     "1712006": 100,
-    "1712007": 52,
-    "1712008": 140
+    "1712007": 54,
+    "1712008": 164
   }
 }

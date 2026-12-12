@@ -32,6 +32,7 @@ GROUPS=[
  ('statistics_ekyc_material',[['scripts_local/update_statistics_ekyc_material.py']],['data/statistics-ekyc-material-latest.json']),
  ('mis_612',[['scripts_local/update_mis_612_work_details.py']],['data/Ongoing_Works_dynamic_work_details_latest.csv','data/mis-6.12-status.json','ongoing-details.js','ongoing-details.json.gz','r612-yd-convergence.js']),
  ('pmay_janpad_summary',[['scripts_local/update_pmay_janpad_summary.py']],['pmay-janpad-summary-data.js']),
+ ('yuktdhara_today_sources',[['scripts_local/refresh_yuktdhara_today_sources.py','--url',GP_URL]],['shramik-gp-progress-data.js','gp-emuster-data.js']),
  ('yuktdhara_mr_labour_history', [['scripts_local/update_yuktdhara_mr_labour_history.py']], ['data/yuktdhara-mr-labour-history.json']),
  ('pmayg_physical',[['scripts_local/update_pmayg_physical.py']],['data/pmayg-physical-latest.json']),
  ('pmayg',[['scripts_local/update_pmayg.py']],['data/pmayg-latest.json']),
@@ -121,7 +122,7 @@ def validate(group,root):
   if datetime.fromisoformat(s.get('mis612UpdatedAt','')).astimezone(IST).date()!=today:raise ValueError('Current-day MIS 6.12 source required')
   expected=today.strftime('%d-%m-%Y')
   source_dates={'R33.1':s.get('yuktdharaDataDate'),'e-Muster':s.get('emusterDataDate'),'workers':s.get('workersDataDate')}
-  stale=[f'{name}={value or "missing"}' for name,value in source_dates.items() if str(value or '').replace('/','-')!=expected]
+  stale=[f'{name}={value}' for name,value in source_dates.items() if str(value).replace('/','-')!=expected]
   if stale:raise ValueError(f'Current source date {expected} required; '+', '.join(stale))
   codes=[w.get('code') for r in s['rows'] for w in r.get('matchedWorks',[]) if w.get('code')]
   if len(codes)!=len(set(codes)) or len(codes)!=int(s.get('totalOngoingWorksWithIssuedMR',-1)):raise ValueError('Matched MR work-code list does not reconcile')
@@ -129,6 +130,12 @@ def validate(group,root):
    if r.get('mrIssuedWithoutConvergence') is None or r.get('mrIssuedWithConvergence') is None or r.get('totalNewWorksCreated') is None:raise ValueError('R6.12 Is Secure categories and R33.1 new-work total are required')
    if int(r['mrIssuedWithoutConvergence'])+int(r['mrIssuedWithConvergence'])!=int(r['ongoingWorksWithIssuedMR']):raise ValueError('R6.12 Is Secure MR categories do not reconcile')
   if sum(int(r['totalNewWorksCreated']) for r in s['rows'])!=int(s.get('totalNewWorksCreated',-1)):raise ValueError('R33.1 total new works do not reconcile')
+ elif group=='yuktdhara_today_sources':
+  today=datetime.now(IST).strftime('%d-%m-%Y');gp=data(root/'shramik-gp-progress-data.js');em=data(root/'gp-emuster-data.js')
+  if gp.get('date')!=today or em.get('date')!=today:raise ValueError('Today portal GP e-Muster/workers source required')
+  if not gp.get('gpProgressVerified') or not em.get('gpProgressVerified') or len(gp.get('rows',[]))!=695 or len(em.get('rows',[]))!=695:raise ValueError('All 695 verified GP source rows required')
+  works=em.get('works',[])
+  if not works or len({str(w.get('code')) for w in works if w.get('code')})!=len(works):raise ValueError('Current unique e-Muster work-code list required')
  elif group=='pmayg_physical':
   runpy.run_path(str(root/'scripts_local/update_pmayg_physical.py'))['validate'](data(root/'data/pmayg-physical-latest.json'))
  elif group=='pmayg':
@@ -301,7 +308,7 @@ def refresh_group(group,commands,files,root=ROOT,executor=None,validator=validat
  try:
   for command in commands:
    if executor:executor(command,root)
-   else:run_logged(command,root,group,timeout=7200 if command[0] in ('scripts_local/update_gp_emuster.py','scripts_local/update_secure_ts.py','scripts_local/update_pending_mr_fto.py','scripts_local/update_ek_bagiya_payment.py','scripts_local/update_emb_pending.py') else 1800 if command[0] in ('scripts_local/update_yuktdhara_received.py','scripts_local/update_mis_612_work_details.py','scripts_local/update_pmayg_physical.py','scripts_local/update_pmayg.py','scripts_local/update_above75.py') else 900)
+   else:run_logged(command,root,group,timeout=7200 if command[0] in ('scripts_local/update_gp_emuster.py','scripts_local/refresh_yuktdhara_today_sources.py','scripts_local/update_secure_ts.py','scripts_local/update_pending_mr_fto.py','scripts_local/update_ek_bagiya_payment.py','scripts_local/update_emb_pending.py') else 1800 if command[0] in ('scripts_local/update_yuktdhara_received.py','scripts_local/update_mis_612_work_details.py','scripts_local/update_pmayg_physical.py','scripts_local/update_pmayg.py','scripts_local/update_above75.py') else 900)
   runpy.run_path(str(root/'scripts_local/apply_sector_allocations.py'))['apply'](root,files)
   validator(group,root)
   result={'success':True,'files':files}
