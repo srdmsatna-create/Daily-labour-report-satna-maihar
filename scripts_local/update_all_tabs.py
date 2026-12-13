@@ -360,6 +360,11 @@ def refresh_group(group,commands,files,root=ROOT,executor=None,validator=validat
 def main():
  states={}
  prior={}
+ # PMAY-G pulls thousands of work/person-day rows and was taking nearly two
+ # hours.  The normal office run keeps its last verified snapshot.  Run it
+ # only on demand with: set SRDM_FULL_PMAY=1
+ heavy_optional={'pmayg','pmayg_physical','pmay_janpad_summary'}
+ full_pmay=os.environ.get('SRDM_FULL_PMAY','').strip()=='1'
  try:
   old=json.loads((ROOT/'all-tabs-auto-status.json').read_text(encoding='utf-8'))
   checked=datetime.fromisoformat(old.get('checkedAt','')).astimezone(IST).date()
@@ -367,6 +372,10 @@ def main():
  except Exception:pass
  for i,(group,commands,files) in enumerate(GROUPS,1):
   print(f'[{i}/{len(GROUPS)}] Check {group}',flush=True)
+  if group in heavy_optional and not full_pmay:
+   states[group]={'success':True,'skipped':True,'optional':True,'message':'FAST DAILY: retained last verified PMAY-G snapshot; weekly/on-demand only','files':files}
+   print(group+': FAST DAILY SKIP — last verified snapshot retained (set SRDM_FULL_PMAY=1 for full refresh)',flush=True)
+   continue
   # A restarted updater must not repeat a report that already has a complete
   # current-day verified snapshot.  Validation is the gate: stale, partial or
   # failed sources still run normally and retain the previous verified files

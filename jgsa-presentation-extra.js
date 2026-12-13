@@ -1,3 +1,13 @@
+/* Official JGSA labels include qualifiers, for example
+   "AMARPATAN MWC SATNA, 75 GPs" and "PAGARKHURD SVS MAJHGAWAN, SATNA".
+   Keep one parser for every slide so those qualifiers never break district or
+   Panchayat-to-engineer mapping. */
+const JGSA_JANPADS=['RAMPUR BAGHELAN','AMARPATAN','MAJHGAWAN','UNCHAHARA','RAMNAGAR','MAIHAR','NAGOD','SATNA'];
+const jgsaNorm=v=>String(v??'').trim().replace(/\s+/g,' ').toUpperCase();
+function jgsaBlockLabel(v){const s=jgsaNorm(v);return JGSA_JANPADS.find(x=>s===x||s.startsWith(x+' ')||s.includes(' '+x+' '))||s.split(',')[0];}
+function jgsaGpLabel(v){const raw=jgsaNorm(v),pre=raw.split(',')[0].trim();let janpad=JGSA_JANPADS.find(j=>pre===j||pre.endsWith(' '+j))||'';let gp=pre;if(janpad&&gp.length>janpad.length)gp=gp.slice(0,gp.length-janpad.length);gp=gp.replace(/\b(?:MWC|SVS)\b/g,' ').replace(/[,\s]+$/g,'').replace(/\s+/g,' ').trim();return{gp,janpad};}
+function jgsaDistrict(j){return ['AMARPATAN','MAIHAR','RAMNAGAR'].includes(jgsaBlockLabel(j))?'MAIHAR':'SATNA';}
+
 (function(){
   const live=window.JGSA3_LIVE||{}, monitor=window.JGSA3_WORK_MONITOR||{},scope=document.body.dataset.pptScope||'COMBINED';
   const money=v=>Number(v||0).toLocaleString('en-IN',{maximumFractionDigits:0});
@@ -7,8 +17,8 @@
   const ix=p=>hs.findIndex(x=>p.test(String(x)));
   const bi=ix(/block|janpad|जनपद|ब्लॉक/i), ri=ix(/rank|रैंक/i), si=ix(/score|marks|अंक|स्कोर/i);
   let ranked=[];
-  if(live.verified&&bi>=0&&ri>=0&&si>=0) ranked=raw.map(r=>({name:r[bi],rank:Number(r[ri]),score:r[si]})).filter(x=>x.name&&Number.isFinite(x.rank));
-  const district=n=>['AMARPATAN','MAIHAR','RAMNAGAR'].includes(String(n).toUpperCase())?'MAIHAR':'SATNA';
+  if(live.verified&&bi>=0&&ri>=0&&si>=0) ranked=raw.map(r=>({name:jgsaBlockLabel(r[bi]),rank:Number(r[ri]),score:r[si]})).filter(x=>x.name&&Number.isFinite(x.rank));
+  const district=jgsaDistrict;
   if(ranked.length){
     ranked.sort((a,b)=>a.rank-b.rank);
     rankSlides.innerHTML=table(['जिला','जनपद','Rank','Official Score'],ranked.map(x=>[district(x.name),esc(x.name),x.rank,esc(x.score)]));
@@ -43,8 +53,8 @@
   const detailed=summary(r=>r.list==='CURRENT_JGSA3',r=>r.district+' — '+r.janpad+' — '+r.engineer+' — '+r.workType).sort((a,b)=>Number(b[1])-Number(a[1])).slice(0,35);
   engineerFinancial.innerHTML=table(H,detailed)+'<p>Official Marks केवल official ranking source में उपलब्ध होने पर भरे जाएंगे; कोई अनुमान नहीं।</p>';
   const gp=live.gp||{},gh=gp.headers||[],gr=gp.rows||[],gix=p=>gh.findIndex(x=>p.test(String(x))),gpi=gix(/gp|panchayat|ग्राम पंचायत|पंचायत/i),gsi=gix(/score|marks|अंक|स्कोर/i);
-  const gpScore=new Map(gpi>=0&&gsi>=0?gr.map(x=>[String(x[gpi]||'').trim().toUpperCase(),Number(x[gsi])]).filter(x=>x[0]&&Number.isFinite(x[1])):[]);
-  const em=new Map;rows.filter(r=>r.list==='CURRENT_JGSA3').forEach(r=>{const p=String(r.panchayat||'').trim().toUpperCase(),e=String(r.engineer||'Unmapped'),k=[r.district,r.janpad,e].join('|||');if(!gpScore.has(p))return;if(!em.has(k))em.set(k,{district:r.district,janpad:r.janpad,e,gps:new Map});em.get(k).gps.set(p,gpScore.get(p))});
+  const gpScore=new Map(gpi>=0&&gsi>=0?gr.map(x=>[jgsaGpLabel(x[gpi]).gp,Number(x[gsi])]).filter(x=>x[0]&&Number.isFinite(x[1])):[]);
+  const em=new Map;((window.JGSA_ENGINEER_CLUSTER_MAP||{}).rows||[]).forEach(r=>{const p=jgsaNorm(r.panchayat),e=String(r.engineer||'Unmapped'),j=jgsaBlockLabel(r.janpad),d=jgsaDistrict(j),k=[d,j,e].join('|||');if(!gpScore.has(p))return;if(!em.has(k))em.set(k,{district:d,janpad:j,e,gps:new Map});em.get(k).gps.set(p,gpScore.get(p))});
   const er=[...em.values()].map(x=>{const a=[...x.gps.values()];return{district:x.district,janpad:x.janpad,e:x.e,n:a.length,s:a.reduce((q,v)=>q+v,0)/a.length}}).sort((a,b)=>b.s-a.s).map((x,i)=>({...x,rank:i+1}));
   const grade=s=>s>=85?'A+':s>=80?'A':s>=70?'B':s>=60?'C':'D';
   const scoreRows=er.map(x=>[x.rank,esc(x.district),esc(x.janpad),esc(x.e),x.n,x.s.toFixed(2),grade(x.s)]);
@@ -76,7 +86,7 @@
  const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),norm=v=>String(v??'').trim().toUpperCase(),ix=re=>h.findIndex(x=>re.test(String(x)));
  const ni=ix(/gp|panchayat|ग्राम पंचायत|पंचायत/i),ri=ix(/rank|रैंक/i),ci0=ix(/composite|total score|कुल अंक|समग्र/i),ci=ci0>=0?ci0:ix(/^score$|^marks$|स्कोर/i);
  if(!live.verified||ni<0||ci<0||!map.length)return;
- const scores=new Map(raw.map(r=>[norm(r[ni]),{score:Number(r[ci]),rank:ri>=0?Number(r[ri]):null}]).filter(x=>x[0]&&Number.isFinite(x[1].score)));
+ const scores=new Map(raw.map(r=>[jgsaGpLabel(r[ni]).gp,{score:Number(r[ci]),rank:ri>=0?Number(r[ri]):null}]).filter(x=>x[0]&&Number.isFinite(x[1].score)));
  const rows=map.map(r=>{const s=scores.get(norm(r.panchayat));return s?{district:norm(r.district),janpad:norm(r.janpad),cluster:r.cluster,engineer:String(r.engineer||'Unmapped'),gp:r.panchayat,score:s.score,gpRank:s.rank}:null}).filter(Boolean);
  const grade=s=>s>=85?'A+':s>=80?'A':s>=70?'B':s>=60?'C':'D',table=(head,body)=>'<table><thead><tr>'+head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+body.map(r=>'<tr>'+r.map((x,i)=>'<td'+(i===0||typeof x==='number'?' style="font-size:17px;font-weight:900"':'')+'>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>',add=(title,html,note)=>{const s=document.createElement('section');s.className='slide';s.innerHTML='<h1>'+esc(title)+'</h1><div class="card">'+html+'</div><p class="source">'+esc(note)+'</p>';document.body.insertBefore(s,document.currentScript)};
  const cm=new Map;for(const r of rows){const k=[r.district,r.janpad,r.cluster,r.engineer].join('|||'),x=cm.get(k)||{...r,scores:[]};x.scores.push(r.score);cm.set(k,x)}
@@ -112,14 +122,14 @@
   else insert('Pre-Abhiyan / Old Work अलग स्थिति','<div class="warning">Official fixed Pre-Abhiyan work list इस verified source snapshot में उपलब्ध नहीं है। Current JGSA 3.0 rows को Old Work मानकर नहीं दिखाया गया है।</div>','कोई JGSA 2.0 अथवा अनुमानित Old Work data शामिल नहीं');
  }
  const block=live.block||{},bh=block.headers||[],br=block.rows||[],find=(h,re)=>h.findIndex(x=>re.test(String(x))),bni=find(bh,/block|janpad|जनपद|ब्लॉक/i),bri=find(bh,/rank|रैंक/i),bsi=find(bh,/score|marks|अंक|स्कोर/i);
- const district=n=>['AMARPATAN','MAIHAR','RAMNAGAR'].includes(String(n).trim().toUpperCase())?'MAIHAR':'SATNA';
+ const district=jgsaDistrict;
  if(live.verified&&bni>=0&&bri>=0&&bsi>=0){
-  const a=br.map(r=>({n:r[bni],rank:num(r[bri]),score:num(r[bsi])})).filter(x=>x.n&&Number.isFinite(x.rank)).sort((x,y)=>x.rank-y.rank);
+  const a=br.map(r=>({n:jgsaBlockLabel(r[bni]),rank:num(r[bri]),score:num(r[bsi])})).filter(x=>x.n&&Number.isFinite(x.rank)).sort((x,y)=>x.rank-y.rank);
   for(const d of (scope==='COMBINED'?['SATNA','MAIHAR','TOTAL']:[scope])){const z=d==='TOTAL'?a:a.filter(x=>district(x.n)===d),out=z.slice(0,5).map(x=>['Top-5',esc(x.n),x.rank,x.score.toFixed(2)]).concat(z.slice(-5).reverse().map(x=>['Bottom-5',esc(x.n),x.rank,x.score.toFixed(2)]));insert(d+' जनपद Top-5 एवं Bottom-5',table(['भाग','जनपद','Official Rank','Official Score'],out),'Official JGSA 3.0 block ranking');}
  }
  const gp=live.gp||{},gh=gp.headers||[],gr=gp.rows||[],gni=find(gh,/gp|panchayat|ग्राम पंचायत|पंचायत/i),gri=find(gh,/rank|रैंक/i),gsi=find(gh,/score|marks|अंक|स्कोर/i),gbi=find(gh,/block|janpad|जनपद|ब्लॉक/i);
  if(live.verified&&gni>=0&&gsi>=0){
-  const ga=gr.map(r=>({n:r[gni],j:gbi>=0?r[gbi]:'',rank:gri>=0?num(r[gri]):0,score:num(r[gsi])})).filter(x=>x.n&&Number.isFinite(x.score));
+  const ga=gr.map(r=>{const p=jgsaGpLabel(r[gni]);return{n:p.gp,j:p.janpad||(gbi>=0?jgsaBlockLabel(r[gbi]):''),rank:gri>=0?num(r[gri]):0,score:num(r[gsi])}}).filter(x=>x.n&&Number.isFinite(x.score));
   for(const d of (scope==='COMBINED'?['SATNA','MAIHAR']:[scope])){const z=ga.filter(x=>district(x.j)===d).sort((x,y)=>y.score-x.score),out=z.slice(0,5).map(x=>['Top-5',esc(x.j),esc(x.n),x.rank||'—',x.score.toFixed(2)]).concat(z.slice(-5).reverse().map(x=>['Bottom-5',esc(x.j),esc(x.n),x.rank||'—',x.score.toFixed(2)]));insert(d+' ग्राम पंचायत Top-5 एवं Bottom-5',table(['भाग','जनपद','ग्राम पंचायत','Rank','Score'],out),'Official GP composite score');}
  }
 })();

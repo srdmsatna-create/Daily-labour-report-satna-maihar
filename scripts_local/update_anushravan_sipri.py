@@ -33,6 +33,12 @@ def source_config():
 def payload(token,dist,engineer='0'):
  return {'token':token,'dist_cd':dist,'b_cd':'0','lgd_gp_cd':'0','sub_engg_id':str(engineer),'category_id':'0','sub_category_id':'0','from_date':'','to_date':'','approval_status':'0'}
 
+def pick(row,*names,default=''):
+ for name in names:
+  value=row.get(name)
+  if value not in (None,''):return value
+ return default
+
 def main():
  base,token=source_config();api=base+'/JalRekhaAnushrawan'
  janpads=[];engineers=[];detail_rows=[]
@@ -50,16 +56,19 @@ def main():
  master={}
  with (ROOT/'gp-sector-engineer-master-01-11-2026.csv').open(encoding='utf-8-sig',newline='') as f:
   for r in csv.DictReader(f):master[str(r['GP_LGD_Code']).strip()]=(r['Sub_Engineer'].strip() or 'Unmapped',r['Sector'].strip())
- grouped={}; category_grouped={}; engineer_category_grouped={}
+ grouped={}; category_grouped={}; engineer_category_grouped={};official_details=[]
  for r in detail_rows:
-  district=DISTRICTS.get(str(r.get('dist_cd')),'UNMAPPED');janpad=str(r.get('block') or '').strip();gpcode=str(r.get('lgd_gp_cd') or '').strip()
+  district=DISTRICTS.get(str(pick(r,'dist_cd','district_code')),'UNMAPPED');janpad=str(pick(r,'block_nm','block','janpad_name')).strip();gpcode=str(pick(r,'lgd_gp_cd','gp_code')).strip()
   engineer,sector=master.get(gpcode,('Unassigned / GP mapping unavailable',''))
   key=(district,janpad,engineer,sector);x=grouped.setdefault(key,{'district':district,'janpad':janpad,'engineer':engineer,'sector':sector,'raised':0,'pending':0,'approved':0,'rejected':0})
-  x['raised']+=1;status=str(r.get('approval_status') or '').strip().casefold()
+  x['raised']+=1;status=str(pick(r,'approval_status','approvalStatus','rfi_status','status')).strip().casefold()
   if status=='approved':x['approved']+=1
   elif status=='rejected':x['rejected']+=1
   else:x['pending']+=1
-  category=str(r.get('category') or 'Unspecified').strip();sub_category=str(r.get('subCategory') or 'Unspecified').strip()
+  category=str(pick(r,'category_nm','category_name','categoryName','category',default='Unspecified')).strip();sub_category=str(pick(r,'sub_category_nm','sub_category_name','subCategoryName','subCategory',default='Unspecified')).strip()
+  gp_name=str(pick(r,'gp_nm','gp_name','gram_panchayat','panchayat_name')).strip()
+  rfi_date=str(pick(r,'rfi_date','created_date','inspection_date','entry_date','createdAt')).strip()
+  official_details.append({'district':district,'janpad':janpad,'gp':gp_name,'gpCode':gpcode,'engineer':engineer,'sector':sector,'category':category,'subCategory':sub_category,'status':status or 'pending','date':rfi_date})
   ck=(district,janpad,category,sub_category);c=category_grouped.setdefault(ck,{'district':district,'janpad':janpad,'category':category,'subCategory':sub_category,'raised':0,'pending':0,'approved':0,'rejected':0})
   ek=(district,janpad,engineer,sector,category,sub_category);e=engineer_category_grouped.setdefault(ek,{'district':district,'janpad':janpad,'engineer':engineer,'sector':sector,'category':category,'subCategory':sub_category,'raised':0,'pending':0,'approved':0,'rejected':0})
   for y in (c,e):
@@ -79,7 +88,7 @@ def main():
    z=[r for r in collection if r['district']==d]
    for k in ('raised','pending','approved','rejected'):
     if sum(r[k] for r in z)!=sum(r[k] for r in j):raise RuntimeError(f'{d} {label} totals do not reconcile for {k}')
- data={'verified':True,'officialDate':datetime.now(IST).strftime('%d-%m-%Y'),'fetchedAt':datetime.now(timezone.utc).isoformat(),'source':HOME,'sourceLabel':'Official SIPRI Anushravan API; Sub Engineer from verified GP allocation master','janpadRows':sorted(janpads,key=lambda r:(r['district'],r['janpad'])),'engineerRows':sorted(engineers,key=lambda r:(r['district'],r['janpad'],r['engineer'].casefold(),r['sector'])),'categoryRows':sorted(category_rows,key=lambda r:(r['district'],r['janpad'],r['category'],r['subCategory'])),'engineerCategoryRows':sorted(engineer_category_rows,key=lambda r:(r['district'],r['janpad'],r['engineer'].casefold(),r['category'],r['subCategory']))}
+ data={'verified':True,'officialDate':datetime.now(IST).strftime('%d-%m-%Y'),'fetchedAt':datetime.now(timezone.utc).isoformat(),'source':HOME,'sourceLabel':'Official SIPRI Anushravan API; Sub Engineer from verified GP allocation master','janpadRows':sorted(janpads,key=lambda r:(r['district'],r['janpad'])),'engineerRows':sorted(engineers,key=lambda r:(r['district'],r['janpad'],r['engineer'].casefold(),r['sector'])),'categoryRows':sorted(category_rows,key=lambda r:(r['district'],r['janpad'],r['category'],r['subCategory'])),'engineerCategoryRows':sorted(engineer_category_rows,key=lambda r:(r['district'],r['janpad'],r['engineer'].casefold(),r['category'],r['subCategory'])),'detailRows':official_details}
  out=ROOT/'anushravan-sipri-data.js';tmp=out.with_suffix('.tmp');tmp.write_text('window.ANUSHRAVAN_SIPRI='+json.dumps(data,ensure_ascii=False,separators=(',',':'))+';\n',encoding='utf-8');tmp.replace(out)
  print('SUCCESS: SIPRI Anushravan',len(janpads),'Janpads and',len(engineers),'Sub Engineer/Janpad rows')
 

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "method": "work-code union: SECURE register + R6.12 official sanction dates",
   "startDate": "2026-10-01",
-  "generatedAt": "2026-12-12T16:50:07.860907+00:00",
+  "generatedAt": "2026-12-13T03:35:21.070099+00:00",
   "tsWorks": [
     {
       "district": "Satna",
@@ -11090,6 +11090,11 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712001050/RS/VB/YD/22012035144867",
+      "asDate": "2026-12-12",
+      "source": "SECURE AS"
+    },
+    {
       "workCode": "1712001051/WC/VB/YD/22012035338468",
       "asDate": "2026-10-27",
       "source": "SECURE AS"
@@ -12384,6 +12389,11 @@
       "status": "Ongoing",
       "asDate": "2026-10-29",
       "source": "R6.12"
+    },
+    {
+      "workCode": "1712003071/WC/VB/YD/22012035356703",
+      "asDate": "2026-12-12",
+      "source": "SECURE AS"
     },
     {
       "workCode": "1712003088/WC/VB/YD/22012035355710",
@@ -13993,6 +14003,16 @@
       "source": "SECURE AS"
     },
     {
+      "workCode": "1712007058/RS/VB/YD/22012035144124",
+      "asDate": "2026-12-13",
+      "source": "SECURE AS"
+    },
+    {
+      "workCode": "1712007058/RS/VB/YD/22012035144128",
+      "asDate": "2026-12-13",
+      "source": "SECURE AS"
+    },
+    {
       "workCode": "1712007058/WC/VB/YD/22012035342326",
       "asDate": "2026-12-11",
       "source": "SECURE AS"
@@ -14939,13 +14959,13 @@
     "1712004": 87
   },
   "asByBlock": {
-    "1712001": 112,
+    "1712001": 113,
     "1712002": 135,
-    "1712003": 45,
+    "1712003": 46,
     "1712004": 77,
     "1712005": 96,
     "1712006": 100,
-    "1712007": 54,
+    "1712007": 56,
     "1712008": 165
   }
 }

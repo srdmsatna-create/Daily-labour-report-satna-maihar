@@ -1,10 +1,16 @@
 from pathlib import Path
+import re
 
 root=Path(__file__).resolve().parents[1]
 page=root/'index.html'
 if not page.is_file():
     raise SystemExit('index.html not found')
 text=page.read_text(encoding='utf-8')
+# Physically remove static interactive entries first.  The runtime guard below
+# also catches cards that another module creates later.
+for code in ('R-3.4','R-3.7','R-3.9','R-7.9'):
+    q=code.replace('.',r'\.')
+    text=re.sub(r'<(?:a|button)\b[^>]*>(?:(?!</?(?:a|button)\b).)*?'+q+r'(?:(?!</?(?:a|button)\b).)*?</(?:a|button)>','',text,flags=re.I|re.S)
 start='<!-- SRDM_REMOVE_OBSOLETE_REPORTS_START -->'
 end='<!-- SRDM_REMOVE_OBSOLETE_REPORTS_END -->'
 block=r'''<!-- SRDM_REMOVE_OBSOLETE_REPORTS_START -->
@@ -43,4 +49,9 @@ for name in ('yuktdhara-subengineer.js','yuktdhara-module.js'):
     else:
         source=source.replace('<a class="yukt-btn secondary" href="yuktdhara-state.html">R-3.4 — युक्तधारा • 52 जिले</a>','')
     path.write_text(source,encoding='utf-8')
+final=page.read_text(encoding='utf-8')
+for code in ('R-3.4','R-3.7','R-3.9','R-7.9'):
+    q=code.replace('.',r'\.')
+    if re.search(r'<(?:a|button)\b[^>]*>[^<]*'+q,final,re.I|re.S):
+        raise RuntimeError('Obsolete interactive tab remains: '+code)
 print('Removed menu cards: R-3.4, R-3.7, R-3.9, R-7.9')
