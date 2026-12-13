@@ -46,7 +46,8 @@ GROUPS=[
  # verified snapshot here instead of downloading the same large report again.
  ('as_geotag_before',[['scripts_local/update_as_geotag_before.py'],['scripts_local/apply_secure_ts_counts.py']],['data/as-geotag-before-latest.json','data/yuktdhara-sanction-dates.json','data/Ongoing_Works_dynamic_work_details_latest.csv','as-geotag-before-data.js']),
  ('ek_bagiya_payment',[['scripts_local/update_ek_bagiya_payment.py']],['data/ek-bagiya-payment-latest.json']),
- ('rejected_wage',[['scripts/update_rejected_wage.py']],['data/rejected-wage-latest.json'])
+ ('rejected_wage',[['scripts/update_rejected_wage.py']],['data/rejected-wage-latest.json']),
+ ('material_rejected',[['scripts_local/build_material_rejected.py']],['data/material-rejected-latest.json'])
 ]
 # SIPRI reports are normal daily groups.  Keeping them here prevents the
 # installer from downloading them a second time after the all-report pass.
@@ -62,10 +63,20 @@ def data(path):
  s=path.read_text(encoding='utf-8-sig').strip()
  return json.loads(s.split('=',1)[1].strip().rstrip(';') if path.suffix=='.js' else s)
 def validate(group,root):
+ if group=='material_rejected':
+  d=data(root/'data/material-rejected-latest.json');rows=d.get('rows',[])
+  if not d.get('verified') or d.get('officialDate')!=datetime.now(IST).date().isoformat() or len(rows)!=32:
+   raise ValueError('Current verified Material Rejected/Reprocessed 32-row snapshot required')
+  if not any(int(r.get('rejectedCount') or 0) or float(r.get('rejectedAmount') or 0) for r in rows):
+   raise ValueError('All-zero Material Rejected snapshot rejected')
  if group=='anushravan_sipri':
   d=data(root/'anushravan-sipri-data.js')
   if not d.get('verified') or d.get('officialDate')!=datetime.now(IST).strftime('%d-%m-%Y'):raise ValueError('Current official SIPRI Anushravan snapshot required')
-  if len(d.get('janpadRows',[]))!=8 or not d.get('engineerRows') or not d.get('categoryRows') or not d.get('engineerCategoryRows'):raise ValueError('Anushravan Janpad/Sub Engineer/category detail incomplete')
+  rows=d.get('janpadRows',[]);details=d.get('detailRows',[])
+  satna=sum(int(r.get('raised') or 0) for r in rows if r.get('district')=='SATNA')
+  satna_details=sum(1 for r in details if r.get('district')=='SATNA')
+  if len(rows)!=8 or satna<=0 or satna_details!=satna or not d.get('engineerRows') or not d.get('categoryRows') or not d.get('engineerCategoryRows'):
+   raise ValueError('Anushravan zero/partial data rejected: current Satna Janpad/Sub Engineer/category detail required')
  elif group=='sugam_samparkta':
   d=data(root/'sugam-samparkta-data.js')
   if not d.get('verified') or d.get('officialDate')!=datetime.now(IST).strftime('%d-%m-%Y'):raise ValueError('Current official Sugam Samparkta snapshot required')

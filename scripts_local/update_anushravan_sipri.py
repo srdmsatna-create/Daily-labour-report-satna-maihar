@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fetch official SIPRI Anushravan RFI totals for Satna and Maihar."""
-import csv, json, re, urllib.request
+import csv, json, re, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -21,6 +21,17 @@ def post(url,payload):
   if str(data.get('message','')).strip().casefold()=='list not found':return []
   raise RuntimeError(data.get('message') or 'SIPRI API failed')
  return data.get('data') or []
+
+def post_ready(url,body,ready,what,attempts=8):
+ """SIPRI sometimes returns an empty/zero warm-up response before real data."""
+ last=[]
+ for attempt in range(1,attempts+1):
+  last=post(url,body)
+  if ready(last):return last
+  if attempt<attempts:
+   print(f'WAIT: {what} warm-up response {attempt}/{attempts}; retrying in 5 seconds',flush=True)
+   time.sleep(5)
+ raise RuntimeError(f'{what} remained empty/zero after {attempts} official API attempts')
 
 def source_config():
  html=get(HOME);m=re.search(r'src=["\']([^"\']*main-[^"\']+\.js)',html,re.I)
@@ -43,14 +54,24 @@ def main():
  base,token=source_config();api=base+'/JalRekhaAnushrawan'
  janpads=[];engineers=[];detail_rows=[]
  for dist,district in DISTRICTS.items():
-  rows=post(api+'/Get_DistrictSummary_JRAnushr',payload(token,dist))
+  # Satna has live RFIs and must never be accepted as an all-zero response.
+  # Maihar is currently legitimately zero on the official district dashboard.
+  ready=(lambda rows:any(int(r.get('rfi_raised') or 0)>0 for r in rows)) if district=='SATNA' else (lambda rows:len(rows)==3)
+  rows=post_ready(api+'/Get_DistrictSummary_JRAnushr',payload(token,dist),ready,f'{district} Janpad summary')
   for r in rows:
    janpads.append({'district':district,'janpad':r['block_nm'],'blockCode':str(r['block_cd']),'raised':int(r.get('rfi_raised') or 0),'pending':int(r.get('pending_se') or 0),'approved':int(r.get('approved') or 0),'rejected':int(r.get('rejected') or 0)})
  def block_details(j):
-  return post(api+'/Get_DashbordList_JRAnushr',{'token':token,'dist_cd':'429' if j['district']=='SATNA' else '784','b_cd':j['blockCode'],'lgd_gp_cd':'0','sub_engg_id':0,'category_id':0,'sub_category_id':0,'from_date':'','to_date':'','approval_status':'0'})
+  body={'token':token,'dist_cd':'429' if j['district']=='SATNA' else '784','b_cd':j['blockCode'],'lgd_gp_cd':'0','sub_engg_id':0,'category_id':0,'sub_category_id':0,'from_date':'','to_date':'','approval_status':'0'}
+  expected_count=int(j['raised'])
+  rows=post_ready(api+'/Get_DashbordList_JRAnushr',body,lambda rows:len(rows)>=expected_count,f"{j['district']} / {j['janpad']} detail") if expected_count else []
+  return j,rows
  with ThreadPoolExecutor(max_workers=8) as pool:
   futures={pool.submit(block_details,j):j for j in janpads}
-  for f in as_completed(futures):detail_rows.extend(f.result())
+  for f in as_completed(futures):
+   j,rows=f.result()
+   for row in rows:
+    row['_district']=j['district'];row['_janpad']=j['janpad']
+   detail_rows.extend(rows)
  expected={'SATNA':5,'MAIHAR':3}
  if {d:sum(r['district']==d for r in janpads) for d in expected}!=expected:raise RuntimeError('SIPRI did not return all 8 Janpads')
  master={}
@@ -58,7 +79,7 @@ def main():
   for r in csv.DictReader(f):master[str(r['GP_LGD_Code']).strip()]=(r['Sub_Engineer'].strip() or 'Unmapped',r['Sector'].strip())
  grouped={}; category_grouped={}; engineer_category_grouped={};official_details=[]
  for r in detail_rows:
-  district=DISTRICTS.get(str(pick(r,'dist_cd','district_code')),'UNMAPPED');janpad=str(pick(r,'block_nm','block','janpad_name')).strip();gpcode=str(pick(r,'lgd_gp_cd','gp_code')).strip()
+  district=str(r.get('_district') or DISTRICTS.get(str(pick(r,'dist_cd','district_code')),'UNMAPPED'));janpad=str(r.get('_janpad') or pick(r,'block_nm','block','janpad_name')).strip();gpcode=str(pick(r,'lgd_gp_cd','gp_code')).strip()
   engineer,sector=master.get(gpcode,('Unassigned / GP mapping unavailable',''))
   key=(district,janpad,engineer,sector);x=grouped.setdefault(key,{'district':district,'janpad':janpad,'engineer':engineer,'sector':sector,'raised':0,'pending':0,'approved':0,'rejected':0})
   x['raised']+=1;status=str(pick(r,'approval_status','approvalStatus','rfi_status','status')).strip().casefold()
@@ -77,6 +98,10 @@ def main():
    elif status=='rejected':y['rejected']+=1
    else:y['pending']+=1
  engineers=list(grouped.values())
+ satna_total=sum(r['raised'] for r in janpads if r['district']=='SATNA')
+ if satna_total<=0:raise RuntimeError('Satna official Janpad total is zero; refusing to publish a false zero report')
+ if len([r for r in detail_rows if r.get('_district')=='SATNA'])!=satna_total:
+  raise RuntimeError('Satna detail count does not match official Janpad total')
  for d in expected:
   j=[r for r in janpads if r['district']==d];e=[r for r in engineers if r['district']==d]
   for k in ('raised','pending','approved','rejected'):

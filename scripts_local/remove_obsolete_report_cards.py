@@ -6,11 +6,17 @@ page=root/'index.html'
 if not page.is_file():
     raise SystemExit('index.html not found')
 text=page.read_text(encoding='utf-8')
-# Physically remove static interactive entries first.  The runtime guard below
-# also catches cards that another module creates later.
-for code in ('R-3.4','R-3.7','R-3.9','R-7.9'):
-    q=code.replace('.',r'\.')
-    text=re.sub(r'<(?:a|button)\b[^>]*>(?:(?!</?(?:a|button)\b).)*?'+q+r'(?:(?!</?(?:a|button)\b).)*?</(?:a|button)>','',text,flags=re.I|re.S)
+# These cards receive their R-numbers later in JavaScript, so matching visible
+# "R-3.4" text is insufficient.  Remove the stable element identity/href from
+# the source HTML itself.
+physical_patterns=(
+ r'<button\b[^>]*\bid=["\']yuktdharaLauncher["\'][^>]*>.*?</button>',
+ r'<(?:a|button)\b[^>]*\bid=["\']yuktdharaStateLauncher["\'][^>]*>.*?</(?:a|button)>',
+ r'<a\b[^>]*\bhref=["\'][^"\']*yuktdhara-r33-1\.html[^"\']*["\'][^>]*>.*?</a>',
+ r'<a\b[^>]*\bdata-report=["\']final-r104-to-r8["\'][^>]*>.*?</a>',
+ r'<(?:a|button)\b[^>]*\bdata-report-code-fixed=["\'](?:3\.4|3\.7|3\.9|7\.9)["\'][^>]*>.*?</(?:a|button)>',
+)
+for pattern in physical_patterns:text=re.sub(pattern,'',text,flags=re.I|re.S)
 start='<!-- SRDM_REMOVE_OBSOLETE_REPORTS_START -->'
 end='<!-- SRDM_REMOVE_OBSOLETE_REPORTS_END -->'
 block=r'''<!-- SRDM_REMOVE_OBSOLETE_REPORTS_START -->
@@ -20,7 +26,8 @@ block=r'''<!-- SRDM_REMOVE_OBSOLETE_REPORTS_START -->
  function removeObsolete(){
   document.querySelectorAll('a,button,[data-report],.report-card,.menu-card,.card').forEach(el=>{
    const text=(el.textContent||'').replace(/\s+/g,' ').trim().toUpperCase();
-   const hit=[...obsolete].find(code=>new RegExp('^'+code.replace('.','\\.')+'(?:\\s|$)').test(text));
+   const fixed=String(el.dataset.reportCode||el.dataset.reportCodeFixed||'').toUpperCase();
+   const hit=[...obsolete].find(code=>fixed===code||fixed===code.slice(2)||new RegExp('(?:^|\\s)'+code.replace('.','\\.')+'(?:\\s|$)').test(text));
    if(!hit)return;
    const card=el.closest('.report-card,.menu-card,.card,li,tr')||el;
    card.remove();
@@ -50,8 +57,7 @@ for name in ('yuktdhara-subengineer.js','yuktdhara-module.js'):
         source=source.replace('<a class="yukt-btn secondary" href="yuktdhara-state.html">R-3.4 — युक्तधारा • 52 जिले</a>','')
     path.write_text(source,encoding='utf-8')
 final=page.read_text(encoding='utf-8')
-for code in ('R-3.4','R-3.7','R-3.9','R-7.9'):
-    q=code.replace('.',r'\.')
-    if re.search(r'<(?:a|button)\b[^>]*>[^<]*'+q,final,re.I|re.S):
-        raise RuntimeError('Obsolete interactive tab remains: '+code)
+checks=(r'<(?:a|button)\b[^>]*\bid=["\'](?:yuktdharaLauncher|yuktdharaStateLauncher)["\']',r'<a\b[^>]*\bhref=["\'][^"\']*yuktdhara-r33-1\.html',r'<a\b[^>]*\bdata-report=["\']final-r104-to-r8["\']',r'<(?:a|button)\b[^>]*\bdata-report-code-fixed=["\'](?:3\.4|3\.7|3\.9|7\.9)["\']')
+for pattern in checks:
+    if re.search(pattern,final,re.I):raise RuntimeError('Obsolete interactive tab remains: '+pattern)
 print('Removed menu cards: R-3.4, R-3.7, R-3.9, R-7.9')
