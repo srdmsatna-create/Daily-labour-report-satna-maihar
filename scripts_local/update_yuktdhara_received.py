@@ -1,5 +1,5 @@
 """Fetch official received-work GP counts; never substitute Bhuvan planning counts."""
-import json, os, re, sys, time
+import csv, json, os, re, sys, time
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -100,7 +100,21 @@ def work_types(tables, expected):
         raise RuntimeError('Work types missing or do not reconcile with received works')
     return candidates[0]
 
-def aggregate(blocks, details, mapping):
+def load_finance():
+    path=ROOT/'data'/'Ongoing_Works_dynamic_work_details_latest.csv'
+    if not path.is_file():return {}
+    out={}
+    with path.open(encoding='utf-8-sig',newline='') as stream:
+        for row in csv.DictReader(stream):
+            code=str(row.get('Work Code') or '').strip().upper()
+            if not code:continue
+            def amount(name):
+                try:return float(str(row.get(name) or 0).replace(',',''))
+                except ValueError:return 0.0
+            out[code]={'sanction':amount('Total Sanction (Rs)'),'booked':amount('Booked Since Inception Wages (Rs)')+amount('Booked Since Inception Material (Rs)')}
+    return out
+
+def aggregate(blocks, details, mapping, finance):
     master={}
     for m in mapping:
         k=(jan(m['janpad']),norm(m['gp']))
@@ -108,7 +122,7 @@ def aggregate(blocks, details, mapping):
         if not engineer or engineer.lower()=='unmapped':continue
         if k in master and master[k]!=engineer:raise RuntimeError('Conflicting GP engineer mapping: '+str(k))
         master[k]=engineer
-    sums=defaultdict(lambda:{'gpReceived':0,'worksReceived':0,'workTypes':{},'typesComplete':True,'worksCreated':0,'createdWorkTypes':{},'createdTypesComplete':True,'yetToStart':0})
+    sums=defaultdict(lambda:{'gpReceived':0,'worksReceived':0,'workTypes':{},'typesComplete':True,'worksCreated':0,'createdWorkTypes':{},'createdTypesComplete':True,'yetToStart':0,'ongoing':0,'sanction':0.0,'booked':0.0,'financialComplete':True,'financialWorkCodes':0})
     for block in blocks:
         b=jan(block['block']); rows=details[b]
         if sum(r['worksReceived'] for r in rows)!=block['worksReceived'] or sum(r['worksReceived']>0 for r in rows)!=block['gpReceived']:
@@ -121,7 +135,12 @@ def aggregate(blocks, details, mapping):
             if not r['worksReceived']:continue
             k=(b,norm(r['gp']))
             if k not in master:raise RuntimeError('Received GP has no exact engineer mapping: '+str(k))
-            a=sums[(b,master[k])];a['gpReceived']+=1;a['worksReceived']+=r['worksReceived'];a['worksCreated']+=r['worksCreated']
+            a=sums[(b,master[k])];a['gpReceived']+=1;a['worksReceived']+=r['worksReceived'];a['worksCreated']+=r['worksCreated'];a['ongoing']+=r.get('ongoing',0)
+            codes=sorted(set(str(code).strip().upper() for code in r.get('ongoingCodes',[]) if str(code).strip()))
+            matched=[finance[code] for code in codes if code in finance]
+            if len(codes)!=r.get('ongoing',0) or len(matched)!=len(codes):a['financialComplete']=False
+            else:
+                a['sanction']+=sum(x['sanction'] for x in matched);a['booked']+=sum(x['booked'] for x in matched);a['financialWorkCodes']+=len(codes)
             if 'yetToStart' not in r or a['yetToStart'] is None:a['yetToStart']=None
             else:a['yetToStart']+=r['yetToStart']
             if r.get('worksCreated',0):
@@ -133,7 +152,12 @@ def aggregate(blocks, details, mapping):
                 for label,count in r['workTypes'].items():a['workTypes'][label]=a['workTypes'].get(label,0)+count
     # Explicit validated zeros for engineers with no receiving GP.
     for (b,g),e in master.items():sums[(b,e)]
-    return [{'janpad':b,'engineer':e,**v} for (b,e),v in sorted(sums.items())]
+    result=[]
+    for (b,e),v in sorted(sums.items()):
+        v['expPct']=round(v['booked']*100/v['sanction'],2) if v['financialComplete'] and v['sanction'] else (0.0 if v['financialComplete'] else None)
+        v['remainingAmount']=max(0.0,v['sanction']-v['booked']) if v['financialComplete'] else None
+        result.append({'janpad':b,'engineer':e,**v})
+    return result
 
 
 def block_counts(tables, previous):
@@ -264,7 +288,7 @@ def collect():
                                     print('  '+field+' attempt '+str(attempt)+': '+str(e)[:160],flush=True)
                             if field in gp:break
                     (debug/'work-details.json').write_text(json.dumps(work_debug,ensure_ascii=False),encoding='utf-8')
-            rows=aggregate(blocks,details,mapping)
+            rows=aggregate(blocks,details,mapping,load_finance())
         finally:browser.close()
     (ROOT/'yuktdhara-official-data.js').write_text('window.YUKTDHARA_REPORT='+json.dumps(summary,ensure_ascii=False,separators=(',',':'))+';\n',encoding='utf-8')
     return {'success':True,'updatedAt':datetime.now(timezone.utc).isoformat(),'officialDate':summary.get('officialDate'),'blocks':blocks,'rows':rows,'gpProgress':{b:[{k:r.get(k,[]) for k in ('gp','worksReceived','worksCreated','ongoing','ongoingCodes')} for r in rr] for b,rr in details.items()},'source':summary['source']}
