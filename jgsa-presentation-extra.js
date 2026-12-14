@@ -7,6 +7,7 @@ const jgsaNorm=v=>String(v??'').trim().replace(/\s+/g,' ').toUpperCase();
 function jgsaBlockLabel(v){const s=jgsaNorm(v);return JGSA_JANPADS.find(x=>s===x||s.startsWith(x+' ')||s.includes(' '+x+' '))||s.split(',')[0];}
 function jgsaGpLabel(v){const raw=jgsaNorm(v),pre=raw.split(',')[0].trim();let janpad=JGSA_JANPADS.find(j=>pre===j||pre.endsWith(' '+j))||'';let gp=pre;if(janpad&&gp.length>janpad.length)gp=gp.slice(0,gp.length-janpad.length);gp=gp.replace(/\b(?:MWC|SVS)\b/g,' ').replace(/[,\s]+$/g,'').replace(/\s+/g,' ').trim();return{gp,janpad};}
 function jgsaDistrict(j){return ['AMARPATAN','MAIHAR','RAMNAGAR'].includes(jgsaBlockLabel(j))?'MAIHAR':'SATNA';}
+function jgsaOfficialRows(mon){const a=Array.isArray(mon&&mon.rows)?mon.rows:[],s=new Set(a.map(r=>r.list));return mon&&mon.verified===true&&mon.campaign==='JGSA 3.0'&&s.size===2&&s.has('PRE_ABHIYAN')&&s.has('CURRENT_JGSA3')&&a.every(r=>r.officialSource==='JGSA3_WORK_MONITOR')?a:[];}
 const JGSA_ASC=(new URLSearchParams(location.search).get('order')||'desc').toLowerCase()==='asc';
 const JGSA_JANPAD_FILTER=jgsaNorm(new URLSearchParams(location.search).get('janpad')||'ALL');
 /* Official ranks can contain a movement marker such as "86▲8" or "31▼2".
@@ -35,7 +36,7 @@ function jgsaRank(v){const m=String(v??'').replace(/,/g,'').match(/^\s*(\d+(?:\.
     });
     topBottomSlides.innerHTML=parts.join('');
   }
-  const rows=(Array.isArray(monitor.rows)?monitor.rows:[]).filter(r=>r.list==='CURRENT_JGSA3');
+  const rows=jgsaOfficialRows(monitor).filter(r=>r.list==='CURRENT_JGSA3');
   function summary(filter,key){
     const m=new Map;
     rows.filter(filter).forEach(r=>{
@@ -115,7 +116,7 @@ function jgsaRank(v){const m=String(v??'').replace(/,/g,'').match(/^\s*(\d+(?:\.
 /* Complete official JGSA 3.0 PPT sections.  Values come only from the two
    verified data objects loaded above; no score or financial value is inferred. */
 (function(){
- const live=window.JGSA3_LIVE||{}, mon=window.JGSA3_WORK_MONITOR||{}, rows=(Array.isArray(mon.rows)?mon.rows:[]).filter(r=>r.list==='CURRENT_JGSA3'),scope=document.body.dataset.pptScope||'COMBINED';
+ const live=window.JGSA3_LIVE||{}, mon=window.JGSA3_WORK_MONITOR||{}, rows=jgsaOfficialRows(mon).filter(r=>r.list==='CURRENT_JGSA3'),scope=document.body.dataset.pptScope||'COMBINED';
  const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const num=v=>Number(v||0), money=v=>num(v).toLocaleString('en-IN',{maximumFractionDigits:0});
  const table=(h,rr)=>'<div class="table-wrap"><table><thead><tr>'+h.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rr.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
@@ -149,7 +150,7 @@ function jgsaRank(v){const m=String(v??'').replace(/,/g,'').match(/^\s*(\d+(?:\.
 
 /* Official JGSA 3.0 Pre-Abhiyan/Old works: never inferred from MIS names. */
 (function(){
- const mon=window.JGSA3_WORK_MONITOR||{},rows=(mon.rows||[]).filter(r=>r.list==='PRE_ABHIYAN'&&r.officialSource==='JGSA3_WORK_MONITOR');
+ const mon=window.JGSA3_WORK_MONITOR||{},rows=jgsaOfficialRows(mon).filter(r=>r.list==='PRE_ABHIYAN'&&r.officialSource==='JGSA3_WORK_MONITOR');
  if(!rows.length)return;
  const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),num=v=>Number(v||0),money=v=>num(v).toLocaleString('en-IN',{maximumFractionDigits:0});
  const groups=new Map;for(const r of rows){const k=r.district+' — '+r.janpad,x=groups.get(k)||{n:0,s:0,b:0,o:0,c:0,p:0};x.n++;x.s+=num(r.sanction);x.b+=num(r.booked);const st=String(r.status||'').toUpperCase();if(st.includes('PHYS'))x.p++;else if(st.includes('COMPLETE'))x.c++;else x.o++;groups.set(k,x)}
