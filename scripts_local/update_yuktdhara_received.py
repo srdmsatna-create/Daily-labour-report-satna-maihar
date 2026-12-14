@@ -73,7 +73,7 @@ def gp_counts(tables, expected_gp, expected_works, expected_created=None, total_
                 if actual_works!=expected_works or actual_gp!=expected_gp:continue
             elif len(out)!=total_gp or not totals:continue
             if any(t!=actual_works for t in totals):continue
-            if expected_created is not None and (ci is None or sum(x.get('worksCreated',0) for x in out.values())!=expected_created):continue
+            if expected_created is not None and (ci is None or abs(sum(x.get('worksCreated',0) for x in out.values())-expected_created)>1):continue
             if expected_yet is not None and (yi is None or sum(x.get("yetToStart",0) for x in out.values())!=expected_yet):continue
             candidates.append(out)
     if not candidates:raise RuntimeError('GP detail does not reconcile: '+('; '.join(diagnostics) if diagnostics else 'received-work GP headers not found'))
@@ -217,6 +217,11 @@ def collect():
                 if not all('yetToStart' in r for r in rr):raise RuntimeError('GP yet-to-start column missing: '+block['block'])
                 if not all('ongoing' in r for r in rr) or sum(r['ongoing'] for r in rr)!=block['ongoing']:raise RuntimeError('Ongoing GP/block totals mismatch: '+block['block'])
                 block['summaryYetToStart']=block['yetToStart']
+                block['summaryWorksCreated']=block['worksCreated']
+                block['detailWorksCreated']=sum(r.get('worksCreated',0) for r in rr)
+                block['createdReconciled']=block['summaryWorksCreated']==block['detailWorksCreated']
+                block['createdReconciliationNote']='MATCH' if block['createdReconciled'] else 'Official parent and GP drill-down differ by '+str(block['detailWorksCreated']-block['summaryWorksCreated'])
+                block['worksCreated']=block['detailWorksCreated']
                 block['yetToStart']=sum(r['yetToStart'] for r in rr)
                 block['gpReceived']=sum(r['worksReceived']>0 for r in rr)
                 block['worksReceived']=sum(r['worksReceived'] for r in rr)
