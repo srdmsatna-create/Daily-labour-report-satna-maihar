@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-14T15:20:48.615731+00:00",
+  "checkedAt": "2026-12-14T16:15:52.129936+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "jgsa3_official": {
@@ -217,10 +217,26 @@
       "attempts": 1,
       "resumed": true
     },
+    "anushravan_sipri": {
+      "success": true,
+      "files": [
+        "anushravan-sipri-data.js"
+      ],
+      "attempts": 1,
+      "resumed": true
+    },
+    "sugam_samparkta": {
+      "success": true,
+      "files": [
+        "sugam-samparkta-data.js"
+      ],
+      "attempts": 1,
+      "resumed": true
+    },
     "jgsa3_work_monitor": {
       "success": false,
       "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_jgsa3_official_works.py']' returned non-zero exit status 1.",
-      "errorTail": "\nCOMMAND ['scripts_local/update_jgsa3_official_works.py']\nTraceback (most recent call last):\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Temp\\SRDM_DAILY_ai_6b6jt\\report\\scripts_local\\update_jgsa3_official_works.py\", line 99, in <module>\r\n    if __name__==\"__main__\":main()\r\n                            ~~~~^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Temp\\SRDM_DAILY_ai_6b6jt\\report\\scripts_local\\update_jgsa3_official_works.py\", line 57, in main\r\n    doc=html.fromstring(get(url))\r\n                        ~~~^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Temp\\SRDM_DAILY_ai_6b6jt\\report\\scripts_local\\update_jgsa3_official_works.py\", line 22, in get\r\n    with urllib.request.urlopen(req,timeout=180) as r:\r\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 187, in urlopen\r\n    return opener.open(url, data, timeout)\r\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 493, in open\r\n    response = meth(req, response)\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 602, in http_response\r\n    response = self.parent.error(\r\n        'http', request, response, code, msg, hdrs)\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 531, in error\r\n    return self._call_chain(*args)\r\n           ~~~~~~~~~~~~~~~~^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 464, in _call_chain\r\n    result = func(*args)\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\urllib\\request.py\", line 611, in http_error_default\r\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\r\nurllib.error.HTTPError: HTTP Error 404: Not Found\r\n",
+      "errorTail": "\nCOMMAND ['scripts_local/update_jgsa3_official_works.py']\nTraceback (most recent call last):\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Temp\\SRDM_DAILY_o3vjr_86\\report\\scripts_local\\update_jgsa3_official_works.py\", line 109, in <module>\r\n    if __name__==\"__main__\":main()\r\n                            ~~~~^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Temp\\SRDM_DAILY_o3vjr_86\\report\\scripts_local\\update_jgsa3_official_works.py\", line 62, in main\r\n    if body is None:raise RuntimeError(\"official JGSA 3.0 Work Monitor unavailable; \"+\"; \".join(errors))\r\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nRuntimeError: official JGSA 3.0 Work Monitor unavailable; https://jgsa.nregsmp.org/work-monitor.php?date=2026-12-14: HTTP Error 404: Not Found; https://jgsa.nregsmp.org/work-monitor.php: HTTP Error 404: Not Found\r\n",
       "files": [
         "data/jgsa3-official-works-latest.json",
         "jgsa3-work-monitor-data.js"
@@ -228,9 +244,7 @@
       "attempts": 1
     },
     "shramik_complete": {
-      "success": false,
-      "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_shramik_approved.py']' returned non-zero exit status 1.",
-      "errorTail": "rified\r\n  PAWAIYA: 1 works verified\r\n  PHUTAUNDHA: 2 works verified\r\n  PHUTAUNDHI: 1 works verified\r\n  POINDHAKALA: 4 works verified\r\n  PONDI: 6 works verified\r\n  PURAWA: 1 works verified\r\n  RAGAULE: 1 works verified\r\n  RAIGAON: 0 works verified\r\n  RAIPUR: 1 works verified\r\n  RAMASTHAN: 3 works verified\r\n  RAMPUR CHAURASI: 3 works verified\r\n  RANEHI: 25 works verified\r\n  SAGMA: 2 works verified\r\n  SAKARIYA: 1 works verified\r\n  SEMARIA: 1 works verified\r\n  SEMRIKALA: 3 works verified\r\n  SHIVPUR: 5 works verified\r\n  SIJAHATA: 2 works verified\r\n  SOHAS: 1 works verified\r\n  SOHAULA: 13 works verified\r\n  SOHAWAL: 33 works verified\r\n  TIKAR: 13 works verified\r\n  UDAYSAGAR: 1 works verified\r\n  UJARAUNDHA: 1 works verified\r\nJanpad: UNCHAHARA\r\n  AALAMAPUR: 1 works verified\r\n  AKAHA: 1 works verified\r\n  AMADAREE: 4 works verified\r\n  ATARA: 1 works verified\r\n  BAABOOPUR: 1 works verified\r\n  BAANDHEEMAUHAAR: 1 works verified\r\n  BAD_AKHURA: 1 works verified\r\n  BADAKHERA: 11 works verified\r\n  BADARAHA: 2 works verified\r\n  BEERAPUR: 1 works verified\r\n  BHARAHATA: 3 works verified\r\n  BHARAHUT: 2 works verified\r\n  BHATANAVARA: 0 works verified\r\n  BIHATA: 1 works verified\r\n  BRHAREE: 2 works verified\r\n  DEVAAR: 8 works verified\r\n  DEVAGUNA: 5 works verified\r\n  DHANENH: 12 works verified\r\n  GADAULEE: 3 works verified\r\n  GADHAUT: 2 works verified\r\n  GOVARAAVAKALA: 1 works verified\r\n  GOVARAAVAKHURD: 1 works verified\r\n  GUDHA: 7 works verified\r\n  GUDHUVA: 1 works verified\r\n  ICHAUL: 1 works verified\r\n  ITAHAKHOKHARRA: 4 works verified\r\n  JAANKHEE: 1 works verified\r\n  JIGANAHAT: 1 works verified\r\n  KARAHEEKALA: 12 works verified\r\n  KARAHEEKHURD: 4 works verified\r\n  KHAIREE: 1 works verified\r\n  KHOOJHA: 1 works verified\r\n  KORABARA: 0 works verified\r\n  KUDAHAREEKALA: 9 works verified\r\n  KULAGADHEE: 3 works verified\r\n  KULHARIYAAKHURD: 1 works verified\r\n  LAALAPUR: 3 works verified\r\n  LAGARAGAVA: 1 works verified\r\n  LOHARAURA: 1 works verified\r\n  MAANIKAPUR: 1 works verified\r\n  MAHAARAAJAPUR: 1 works verified\r\n  MATAREEPATAURA: 3 works verified\r\n  NANDAHA: 1 works verified\r\n  NARAHATHEE: 1 works verified\r\n  PAHAADEE: 11 works verified\r\n  PARASAMANIYA: 14 works verified\r\n  PATAURA: 1 works verified\r\n  PATHARAHATA: 9 works verified\r\n  PATHARAUDHA: 1 works verified\r\n  PATIHAT: 4 works verified\r\n  PIPAREEKALA: 3 works verified\r\n  PIPARIYA: 9 works verified\r\n  PIPAROKHAR: 0 works verified\r\n  PITHAURAABAAD: 1 works verified\r\n  PODEEGARADA: 1 works verified\r\n  PONDEE: 5 works verified\r\n  PURAINA: 4 works verified\r\n  RAGALA: 1 works verified\r\n  RAMAPURAPATHA: 1 works verified\r\n  RAMAPURAVA: 1 works verified\r\n  SAHIJANAAUBAAREE: 1 works verified\r\n  SAKHAUNHAAKHURD: 4 works verified\r\n  SEMAREE: 1 works verified\r\n  SEMAREE DUBE: 2 works verified\r\n  SHYAAMANAGAR: 2 works verified\r\n  TIGHARA: 2 works verified\r\n  TIGHARAPATHA: 1 works verified\r\n  TUSHAGAVA: 3 works verified\r\n  URADANA: 16 works verified\r\n  VICHAVA: 3 works verified\r\nSUCCESS: 695 current GP details, progress/labour/MR totals validated against 8 Janpads\r\nSUCCESS: 695 GP, 4030 unique MR-issued works, all master work categories. C:\\Users\\welcome\\AppData\\Local\\Temp\\SRDM_DAILY_ai_6b6jt\\report\\gp-emuster-data.js\r\n\nCOMMAND ['scripts_local/update_shramik_niyojan.py']\nShramik Niyojan updated: 8 Janpads, 59 Sub Engineer rows, 695 GP live mandays rows, as on 14-12-2026\r\n\nCOMMAND ['scripts_local/update_shramik_state.py']\nSUCCESS: 52-district Persondays refreshed; labour/MR refreshed\r\n\nCOMMAND ['scripts_local/update_shramik_approved.py']\nTraceback (most recent call last):\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Temp\\SRDM_DAILY_ai_6b6jt\\report\\scripts_local\\update_shramik_approved.py\", line 55, in <module>\r\n    main()\r\n    ~~~~^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Temp\\SRDM_DAILY_ai_6b6jt\\report\\scripts_local\\update_shramik_approved.py\", line 40, in main\r\n    page.goto(satna_link, wait_until=\"domcontentloaded\", timeout=90000)\r\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\playwright\\sync_api\\_generated.py\", line 9875, in goto\r\n    self._sync(\r\n    ~~~~~~~~~~^\r\n        self._impl_obj.goto(\r\n        ^^^^^^^^^^^^^^^^^^^^\r\n    ...<4 lines>...\r\n        )\r\n        ^\r\n    )\r\n    ^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\playwright\\_impl\\_sync_base.py\", line 115, in _sync\r\n    return task.result()\r\n           ~~~~~~~~~~~^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\playwright\\_impl\\_page.py\", line 560, in goto\r\n    return await self._main_frame.goto(**locals_to_params(locals()))\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\playwright\\_impl\\_frame.py\", line 156, in goto\r\n    await self._channel.send(\r\n        \"goto\", self._navigation_timeout, locals_to_params(locals())\r\n    )\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 76, in send\r\n    return await self._connection.wrap_api_call(\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n    ...<3 lines>...\r\n    )\r\n    ^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 632, in wrap_api_call\r\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\r\nplaywright._impl._errors.Error: Page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\r\nCall log:\r\n  - navigating to \"allwrkexp_dtl_main.aspx?payload=EHCDJh5JbQXu-0x0fPh6PlW4_2pA2Fwgo5Lsc1ojEwnLIDMqgNHlUiBBX89ForAhHh5yft7Jg2b_LN5euhL6-JvuwF-RZJBESPhgf_1WDvveCffrN-n5ikJ0ZiefEgp2ectwhhwkf7uoSGffOkuB11rOOiaqese4FhXcmQIuWBTIiqElM4lB9taKD0PB3c4-fkjgDN4mvkc6mdQFB6WR7om5S42JKbF8CQA4ar_iBeodsJbj7-UxbuVi0N8EBybmoPQ8yi4BEB6p-e__wnHchD9MnZLyIwLObSjMIS1YA3OKUruP17_nQMrjlto-2CiV\", waiting until \"domcontentloaded\"\r\n\r\n",
+      "success": true,
       "files": [
         "auto-data.js",
         "auto-status.js",
@@ -244,12 +258,13 @@
         "shramik-refresh-status.js",
         "shramik-approved-live.js"
       ],
+      "r69GpSourceDate": "14-12-2026",
+      "r69GpRetrievedDate": "14-12-2026",
+      "r69GpCurrent": true,
       "attempts": 1
     },
     "yuktdhara": {
-      "success": false,
-      "message": "Current verified Yuktdhara GP/engineer detail required: RAMPURBAGHELAN: RAMPURBAGHELAN attempt 1: GP detail does not reconcile: received GPs 94/94, received works 308/308, created works 188/187, created column True; RAMPURBAGHELAN attempt 2: GP detail does not reconcile: received GPs 94/94, received works 308/308, created works 188/187, created column True; RAMPURBAGHELAN attempt 3: GP detail does not reconcile: received GPs 94/94, received works 308/308, created works 188/187, created column True",
-      "errorTail": "\nCOMMAND ['scripts_local/update_yuktdhara_monitoring.py', '--official-only']\nYuktdhara official data updated: 8 blocks\r\n\nCOMMAND ['scripts_local/update_yuktdhara_received.py']\nUsing current browser-session Yuktdhara parent totals for all 8 blocks\r\nRAMPURBAGHELAN attempt 1: GP detail does not reconcile: received GPs 94/94, received works 308/308, created works 188/187, created column True\r\nRAMPURBAGHELAN attempt 2: GP detail does not reconcile: received GPs 94/94, received works 308/308, created works 188/187, created column True\r\nRAMPURBAGHELAN attempt 3: GP detail does not reconcile: received GPs 94/94, received works 308/308, created works 188/187, created column True\r\nYUKTDHARA RECEIVED NOT REFRESHED: RAMPURBAGHELAN: RAMPURBAGHELAN attempt 1: GP detail does not reconcile: received GPs 94/94, received works 308/308, created works 188/187, created column True; RAMPURBAGHELAN attempt 2: GP detail does not reconcile: received GPs 94/94, received works 308/308, created works 188/187, created column True; RAMPURBAGHELAN attempt 3: GP detail does not reconcile: received GPs 94/94, received works 308/308, created works 188/187, created column True; previous detail retained with its original date.\r\n",
+      "success": true,
       "files": [
         "yuktdhara-official-data.js",
         "yuktdhara-received-data.js"
@@ -257,9 +272,7 @@
       "attempts": 1
     },
     "mis_612": {
-      "success": false,
-      "message": "R6.12 convergence feed does not match validated MIS data",
-      "errorTail": "\nCOMMAND ['scripts_local/update_mis_612_work_details.py']\nMIS 6.12 AMARPATAN Approved: 717 rows\r\nMIS 6.12 AMARPATAN Ongoing: 1593 rows\r\nMIS 6.12 AMARPATAN Completed: 10 rows\r\nMIS 6.12 AMARPATAN Physically Completed: 298 rows\r\nMIS 6.12 MAIHAR Approved: 1535 rows\r\nMIS 6.12 MAIHAR Ongoing: 2605 rows\r\nMIS 6.12 MAIHAR Completed: 44 rows\r\nMIS 6.12 MAIHAR Physically Completed: 432 rows\r\nMIS 6.12 RAMNAGAR Approved: 794 rows\r\nMIS 6.12 RAMNAGAR Ongoing: 1089 rows\r\nMIS 6.12 RAMNAGAR Completed: 220 rows\r\nMIS 6.12 RAMNAGAR Physically Completed: 304 rows\r\nMIS 6.12 MAJHGAWAN Approved: 2079 rows\r\nMIS 6.12 MAJHGAWAN Ongoing: 2288 rows\r\nMIS 6.12 MAJHGAWAN Completed: 12 rows\r\nMIS 6.12 MAJHGAWAN Physically Completed: 393 rows\r\nMIS 6.12 NAGOD Approved: 1569 rows\r\nMIS 6.12 NAGOD Ongoing: 2941 rows\r\nMIS 6.12 NAGOD Completed: 91 rows\r\nMIS 6.12 NAGOD Physically Completed: 308 rows\r\nMIS 6.12 RAMPURBAGHELAN Approved: 2055 rows\r\nMIS 6.12 RAMPURBAGHELAN Ongoing: 3703 rows\r\nMIS 6.12 RAMPURBAGHELAN Completed: 108 rows\r\nMIS 6.12 RAMPURBAGHELAN Physically Completed: 551 rows\r\nMIS 6.12 SOHAWAL Approved: 801 rows\r\nMIS 6.12 SOHAWAL Ongoing: 1265 rows\r\nMIS 6.12 SOHAWAL Completed: 3 rows\r\nMIS 6.12 SOHAWAL Physically Completed: 135 rows\r\nMIS 6.12 UNCHAHARA Approved: 1001 rows\r\nMIS 6.12 UNCHAHARA Ongoing: 1787 rows\r\nMIS 6.12 UNCHAHARA Completed: 63 rows\r\nMIS 6.12 UNCHAHARA Physically Completed: 297 rows\r\nLoaded legacy NREGA cutoff master: 16981 work codes\r\nUpdated MIS 6.12 work details: 31091 works; engineer mapping 31091/31091; status={'APPROVED': 10551, 'COMPLETED': 551, 'DELETED': 0, 'NEW': 0, 'ONGOING': 17271, 'PHYSICALLY COMPLETED': 2718, 'SUSPENDED': 0}; legacy matched=16981; booked restored=15020; Apr-Jun restored=11269; 2026-12-14T15:19:56.012487+00:00\r\nSUCCESS: MIS 6.12 live work list updated: 31091 rows\r\n",
+      "success": true,
       "files": [
         "data/Ongoing_Works_dynamic_work_details_latest.csv",
         "data/mis-6.12-status.json",
@@ -270,25 +283,9 @@
       "attempts": 1
     },
     "yuktdhara_mr_labour_history": {
-      "success": false,
-      "message": "Current-day MIS 6.12 source required",
-      "errorTail": "\nCOMMAND ['scripts_local/update_yuktdhara_mr_labour_history.py']\nRecorded 2026-12-14: R33.1 ongoing 460; R6.12 FY2026-27 /YD/ ongoing 415; with issued MR 214\r\n",
+      "success": true,
       "files": [
         "data/yuktdhara-mr-labour-history.json"
-      ],
-      "attempts": 1
-    },
-    "anushravan_sipri": {
-      "success": true,
-      "files": [
-        "anushravan-sipri-data.js"
-      ],
-      "attempts": 1
-    },
-    "sugam_samparkta": {
-      "success": true,
-      "files": [
-        "sugam-samparkta-data.js"
       ],
       "attempts": 1
     }
