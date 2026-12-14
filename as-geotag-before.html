@@ -153,7 +153,7 @@ async function start(){
   const controller=new AbortController();
   const timeout=setTimeout(()=>controller.abort(),25000);
   try{
-   const response=await fetch(path,{cache:'no-cache',signal:controller.signal});
+   const fresh=path+(path.includes('?')?'&':'?')+'_='+Date.now();const response=await fetch(fresh,{cache:'no-store',signal:controller.signal});
    if(!response.ok)throw Error(path+' HTTP '+response.status);
    return await response[type]();
   }finally{clearTimeout(timeout);}
