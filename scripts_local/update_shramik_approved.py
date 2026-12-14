@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Refresh the morning-approved Shramik report from official S5.8 Ongoing Works."""
 import json, re
+from urllib.parse import urljoin
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -37,7 +38,7 @@ def main():
         satna_link = page.locator("a", has_text=re.compile(r"^SATNA$", re.I)).first.get_attribute("href")
         if not satna_link:
             raise RuntimeError("SATNA district link missing from official S5.8 report")
-        page.goto(satna_link, wait_until="domcontentloaded", timeout=90000)
+        page.goto(urljoin(SOURCE, satna_link), wait_until="domcontentloaded", timeout=90000)
         data = rows(page.content())
         browser.close()
     if set(data) != BLOCKS:
