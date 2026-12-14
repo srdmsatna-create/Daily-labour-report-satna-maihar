@@ -51,14 +51,25 @@ if not exist "%SRDM_STAGE%\scripts_local\run_daily_unified.py" (
  goto cleanup
 )
 
-echo STEP 3: Refresh and publish all report tabs...
+echo STEP 3: Check required Python reader...
+%SRDM_PY% -c "import lxml" >nul 2>nul
+if errorlevel 1 (
+ echo Installing required official-report reader lxml...
+ %SRDM_PY% -m pip install "lxml>=5.3"
+ if errorlevel 1 (
+  echo FAILED: lxml installation failed. JGSA official Work Monitor cannot run.
+  goto cleanup
+ )
+)
+
+echo STEP 4: Refresh and publish all report tabs...
 set "SRDM_DAILY_REPO=%SRDM_REPO%"
 set "SRDM_DAILY_LOG=%SRDM_REPO%\SRDM_DAILY_LAST_RUN.log"
 %SRDM_PY% -u "%SRDM_STAGE%\scripts_local\run_daily_unified.py" --publish --publish-verified
 set "SRDM_CODE=%ERRORLEVEL%"
 
 :cleanup
-echo STEP 4: Remove temporary updater only...
+echo STEP 5: Remove temporary updater only...
 git -C "%SRDM_REPO%" worktree remove --force "%SRDM_STAGE%" >nul 2>nul
 git -C "%SRDM_REPO%" worktree prune >nul 2>nul
 
