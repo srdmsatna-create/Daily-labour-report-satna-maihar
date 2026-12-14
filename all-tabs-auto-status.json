@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-14T16:15:52.129936+00:00",
+  "checkedAt": "2026-12-14T17:01:34.108294+00:00",
   "schedule": "08:00 Asia/Kolkata",
   "reports": {
     "jgsa3_official": {
@@ -23,6 +23,27 @@
       "files": [
         "shramik-r511-persondays.js"
       ],
+      "attempts": 1,
+      "resumed": true
+    },
+    "shramik_complete": {
+      "success": true,
+      "files": [
+        "auto-data.js",
+        "auto-status.js",
+        "data/official-summary.csv",
+        "data/fetch-status.json",
+        "shramik-gp-progress-data.js",
+        "gp-emuster-data.js",
+        "shramik-niyojan-data.js",
+        "shramik-district-reports.js",
+        "shramik-state-refresh-status.js",
+        "shramik-refresh-status.js",
+        "shramik-approved-live.js"
+      ],
+      "r69GpSourceDate": "14-12-2026",
+      "r69GpRetrievedDate": "14-12-2026",
+      "r69GpCurrent": true,
       "attempts": 1,
       "resumed": true
     },
@@ -107,6 +128,18 @@
       "attempts": 1,
       "resumed": true
     },
+    "mis_612": {
+      "success": true,
+      "files": [
+        "data/Ongoing_Works_dynamic_work_details_latest.csv",
+        "data/mis-6.12-status.json",
+        "ongoing-details.js",
+        "ongoing-details.json.gz",
+        "r612-yd-convergence.js"
+      ],
+      "attempts": 1,
+      "resumed": true
+    },
     "pmay_janpad_summary": {
       "success": true,
       "files": [
@@ -120,6 +153,14 @@
       "files": [
         "shramik-gp-progress-data.js",
         "gp-emuster-data.js"
+      ],
+      "attempts": 1,
+      "resumed": true
+    },
+    "yuktdhara_mr_labour_history": {
+      "success": true,
+      "files": [
+        "data/yuktdhara-mr-labour-history.json"
       ],
       "attempts": 1,
       "resumed": true
@@ -236,56 +277,24 @@
     "jgsa3_work_monitor": {
       "success": false,
       "message": "Command '['C:\\\\Users\\\\welcome\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe', '-u', 'scripts_local/update_jgsa3_official_works.py']' returned non-zero exit status 1.",
-      "errorTail": "\nCOMMAND ['scripts_local/update_jgsa3_official_works.py']\nTraceback (most recent call last):\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Temp\\SRDM_DAILY_o3vjr_86\\report\\scripts_local\\update_jgsa3_official_works.py\", line 109, in <module>\r\n    if __name__==\"__main__\":main()\r\n                            ~~~~^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Temp\\SRDM_DAILY_o3vjr_86\\report\\scripts_local\\update_jgsa3_official_works.py\", line 62, in main\r\n    if body is None:raise RuntimeError(\"official JGSA 3.0 Work Monitor unavailable; \"+\"; \".join(errors))\r\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nRuntimeError: official JGSA 3.0 Work Monitor unavailable; https://jgsa.nregsmp.org/work-monitor.php?date=2026-12-14: HTTP Error 404: Not Found; https://jgsa.nregsmp.org/work-monitor.php: HTTP Error 404: Not Found\r\n",
+      "errorTail": "\nCOMMAND ['scripts_local/update_jgsa3_official_works.py']\nTraceback (most recent call last):\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Temp\\SRDM_DAILY_zoxuelab\\report\\scripts_local\\update_jgsa3_official_works.py\", line 109, in <module>\r\n    if __name__==\"__main__\":main()\r\n                            ~~~~^^\r\n  File \"C:\\Users\\welcome\\AppData\\Local\\Temp\\SRDM_DAILY_zoxuelab\\report\\scripts_local\\update_jgsa3_official_works.py\", line 62, in main\r\n    if body is None:raise RuntimeError(\"official JGSA 3.0 Work Monitor unavailable; \"+\"; \".join(errors))\r\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nRuntimeError: official JGSA 3.0 Work Monitor unavailable; https://jgsa.nregsmp.org/work-monitor.php?date=2026-12-14: HTTP Error 404: Not Found; https://jgsa.nregsmp.org/work-monitor.php: HTTP Error 404: Not Found\r\n",
       "files": [
         "data/jgsa3-official-works-latest.json",
         "jgsa3-work-monitor-data.js"
       ],
       "attempts": 1
     },
-    "shramik_complete": {
-      "success": true,
-      "files": [
-        "auto-data.js",
-        "auto-status.js",
-        "data/official-summary.csv",
-        "data/fetch-status.json",
-        "shramik-gp-progress-data.js",
-        "gp-emuster-data.js",
-        "shramik-niyojan-data.js",
-        "shramik-district-reports.js",
-        "shramik-state-refresh-status.js",
-        "shramik-refresh-status.js",
-        "shramik-approved-live.js"
-      ],
-      "r69GpSourceDate": "14-12-2026",
-      "r69GpRetrievedDate": "14-12-2026",
-      "r69GpCurrent": true,
-      "attempts": 1
-    },
     "yuktdhara": {
       "success": true,
       "files": [
-        "yuktdhara-official-data.js",
+        "yuktdhara-official-data.js"
+      ],
+      "attempts": 1
+    },
+    "yuktdhara_received": {
+      "success": true,
+      "files": [
         "yuktdhara-received-data.js"
-      ],
-      "attempts": 1
-    },
-    "mis_612": {
-      "success": true,
-      "files": [
-        "data/Ongoing_Works_dynamic_work_details_latest.csv",
-        "data/mis-6.12-status.json",
-        "ongoing-details.js",
-        "ongoing-details.json.gz",
-        "r612-yd-convergence.js"
-      ],
-      "attempts": 1
-    },
-    "yuktdhara_mr_labour_history": {
-      "success": true,
-      "files": [
-        "data/yuktdhara-mr-labour-history.json"
       ],
       "attempts": 1
     }
