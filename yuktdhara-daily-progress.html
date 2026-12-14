@@ -171,7 +171,7 @@ td:first-child,td:nth-child(2),td:nth-child(3){text-align:left}
 <div id="progressPanel" class="report-panel">
 <section><h2>Yuktdhara कार्य प्रगति — जिला / जनपदवार सारांश</h2><p class="status" id="feedStatus">Daily Updater की Yuktdhara फ़ीड लोड हो रही है…</p><p class="status" id="mrHistoryStatus"></p><div id="summaryCards" class="cards summary-cards"></div>
 <div class="table-wrap"><table class="janpad-progress-table"><colgroup><col style="width:4%"><col style="width:10%"><col style="width:9%"><col style="width:11%"><col style="width:11%"><col style="width:9%"><col style="width:9%"><col style="width:10%"><col style="width:10%"><col style="width:17%"></colgroup><thead><tr><th rowspan="2">जिला</th><th rowspan="2">जनपद</th><th rowspan="2">प्राप्त पंचायतें</th><th rowspan="2">Yuktdhara से प्राप्त कार्य</th><th rowspan="2">VBGRAMG में बने कार्य</th><th rowspan="2">शुरू नहीं हुए</th><th rowspan="2">प्रगतिरत</th><th colspan="3">R-6.9 &amp; 6.12 के अनुसार Is Secure के अनुसार MR स्थिति</th></tr><tr><th>बिना अभिसरण<br>(Is Secure=YES)<br>MR जारी काम</th><th>अभिसरण<br>(Is Secure=NO)<br>MR जारी काम</th><th>MR जारी / Total New Works (%)<br>• संलग्न श्रमिक</th></tr></thead><tbody id="janpadBody"></tbody></table></div></section>
-<section id="engineerPanel"><h2>जनपद / उपयंत्रीवार प्रगति</h2><div class="table-wrap"><table class="engineer-progress-table"><colgroup><col style="width:52px"><col style="width:128px"><col><col><col><col><col></colgroup><thead><tr><th>जिला</th><th>जनपद</th><th>क्लस्टर</th><th>उपयंत्री</th><th>प्राप्त पंचायतें</th><th>Yuktdhara से प्राप्त कार्य</th><th>VBGRAMG में बने कार्य</th></tr></thead><tbody id="engineerBody"></tbody></table></div></section>
+<section id="engineerPanel"><h2>जनपद / उपयंत्रीवार प्रगति एवं वित्तीय स्थिति</h2><div class="table-wrap"><table class="engineer-progress-table"><colgroup><col style="width:52px"><col style="width:110px"><col><col><col><col><col><col><col><col><col><col></colgroup><thead><tr><th>जिला</th><th>जनपद</th><th>क्लस्टर</th><th>उपयंत्री</th><th>प्राप्त पंचायतें</th><th>Yuktdhara से प्राप्त कार्य</th><th>VBGRAMG में बने कार्य</th><th>प्रगतिरत</th><th>Sanction ₹ Lakh</th><th>Booked ₹ Lakh</th><th>Exp %</th><th>Remaining ₹ Lakh</th></tr></thead><tbody id="engineerBody"></tbody></table></div></section>
 
 </div>
 <div id="panchayatPanel" class="report-panel" hidden>
@@ -268,6 +268,7 @@ function renderEngineers(current){
   if(assigned)keys=keys.filter(k=>k===janpadKey((gp||baseGp).janpad)+"|"+norm(assigned));
  }
  const names=["gpReceived","worksReceived","worksCreated"],clusterMap=new Map();
+ const financeCells=list=>{const complete=list.length&&list.every(x=>x&&x.financialComplete===true&&Number.isFinite(Number(x.sanction))&&Number.isFinite(Number(x.booked)));if(!complete)return '<td>'+fmt(list.reduce((n,x)=>n+Number(x?.ongoing||0),0))+'</td><td colspan="4">Verified work-code financial mapping incomplete</td>';const sanction=list.reduce((n,x)=>n+Number(x.sanction||0),0),booked=list.reduce((n,x)=>n+Number(x.booked||0),0),pct=sanction?booked*100/sanction:0,remaining=Math.max(0,sanction-booked);return '<td>'+fmt(list.reduce((n,x)=>n+Number(x.ongoing||0),0))+'</td><td>'+fmt((sanction/100000).toFixed(2))+'</td><td>'+fmt((booked/100000).toFixed(2))+'</td><td>'+pct.toFixed(2)+'%</td><td>'+fmt((remaining/100000).toFixed(2))+'</td>';};
  // The panchayat feed uses SATNA for the block reported as SOHAWAL in the progress feed.
  const clusterKey=(janpad,engineer)=>{
   const block=janpadKey(janpad);
@@ -301,18 +302,18 @@ function renderEngineers(current){
   const districtJanpads=janpads.filter(j=>(JANPAD_DISTRICT[janpadKey(j)]||"Satna")===d);
   districtJanpads.forEach(j=>{
    const selected=keys.filter(k=>janpadKey((now.get(k)||old.get(k)).janpad)===janpadKey(j));
-   selected.forEach(k=>{const a=old.get(k)||{},b=now.get(k)||{},r=b.janpad?b:a;html+='<tr><td>'+toHindiPlace(d)+'</td><td>'+toHindiPlace(r.janpad==="SATNA"?"Sohawal":r.janpad)+'</td><td>'+clusterName(r.janpad,r.engineer,!now.has(k))+'</td><td>'+r.engineer+'</td>'+metricCells(names,a,b)+'</tr>';});
+   selected.forEach(k=>{const a=old.get(k)||{},b=now.get(k)||{},r=b.janpad?b:a;html+='<tr><td>'+toHindiPlace(d)+'</td><td>'+toHindiPlace(r.janpad==="SATNA"?"Sohawal":r.janpad)+'</td><td>'+clusterName(r.janpad,r.engineer,!now.has(k))+'</td><td>'+r.engineer+'</td>'+metricCells(names,a,b)+financeCells([b])+'</tr>';});
    const t=aggregateMaps(names,old,now,selected);
-   html+='<tr class="total-row '+janpadTotalClass(j)+'"><td>'+toHindiPlace(d)+'</td><td>'+toHindiPlace(j==="SATNA"?"Sohawal":j)+'</td><td colspan="2">जनपद योग</td>'+metricCells(names,t.a,t.b)+'</tr>';
+   html+='<tr class="total-row '+janpadTotalClass(j)+'"><td>'+toHindiPlace(d)+'</td><td>'+toHindiPlace(j==="SATNA"?"Sohawal":j)+'</td><td colspan="2">जनपद योग</td>'+metricCells(names,t.a,t.b)+financeCells(selected.map(k=>now.get(k)||{}))+'</tr>';
   });
   if(districtJanpads.length){
    const selected=keys.filter(k=>(JANPAD_DISTRICT[janpadKey((now.get(k)||old.get(k)).janpad)]||"Satna")===d);
    const t=aggregateMaps(names,old,now,selected);
-   html+='<tr class="total-row district-total district-total-'+d.toLowerCase()+'"><td>'+toHindiPlace(d)+'</td><td colspan="3">जिला योग</td>'+metricCells(names,t.a,t.b)+'</tr>';
+   html+='<tr class="total-row district-total district-total-'+d.toLowerCase()+'"><td>'+toHindiPlace(d)+'</td><td colspan="3">जिला योग</td>'+metricCells(names,t.a,t.b)+financeCells(selected.map(k=>now.get(k)||{}))+'</tr>';
   }
  });
- if(keys.length){const t=aggregateMaps(names,old,now,keys);html+='<tr class="total-row grand-total"><td colspan="4">कुल योग</td>'+metricCells(names,t.a,t.b)+'</tr>';}
- $("engineerBody").innerHTML=html||'<tr><td class="empty" colspan="7">डेटा उपलब्ध नहीं है।</td></tr>';
+ if(keys.length){const t=aggregateMaps(names,old,now,keys);html+='<tr class="total-row grand-total"><td colspan="4">कुल योग</td>'+metricCells(names,t.a,t.b)+financeCells(keys.map(k=>now.get(k)||{}))+'</tr>';}
+ $("engineerBody").innerHTML=html||'<tr><td class="empty" colspan="12">डेटा उपलब्ध नहीं है।</td></tr>';
 }
 function renderGps(currentData){
  const district=$("districtFilter").value,janpad=$("janpadFilter").value,engineer=$("engineerFilter").value,panchayat=$("panchayatFilter").value;
