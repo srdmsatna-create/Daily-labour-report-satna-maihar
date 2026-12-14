@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parent.parent
 GP_URL=os.environ.get('VBGRAM_DAILY_REPORT_URL','').strip() or runpy.run_path(str(ROOT/'scripts_local/local_auto_update.py'),run_name='source_config')['REPORT_URL']
 GROUPS=[
  ('jgsa3_official',[['scripts_local/update_jgsa3_official.py']],['jgsa3-live-data.js']),
- ('jgsa3_work_monitor',[['scripts_local/update_jgsa3_work_monitor.py']],['jgsa3-work-monitor-data.js']),
+ ('jgsa3_work_monitor',[["scripts_local/update_jgsa3_official_works.py"],["scripts_local/update_jgsa3_work_monitor.py"]],['data/jgsa3-official-works-latest.json','jgsa3-work-monitor-data.js']),
  ('shramik_s58_ongoing',[['scripts_local/update_shramik_s58.py']],['shramik-s58-ongoing.js']),
  ('shramik_r511_persondays',[['scripts_local/update_shramik_persondays.py']],['shramik-r511-persondays.js']),
  ('shramik_complete',[
