@@ -146,3 +146,14 @@ function jgsaRank(v){const m=String(v??'').replace(/,/g,'').match(/^\s*(\d+(?:\.
   for(const d of (scope==='COMBINED'?['SATNA','MAIHAR']:[scope])){const z=ga.filter(x=>district(x.j)===d).sort((x,y)=>y.score-x.score),out=z.slice(0,5).map(x=>['Top-5',esc(x.j),esc(x.n),x.rank||'—',x.score.toFixed(2)]).concat(z.slice(-5).reverse().map(x=>['Bottom-5',esc(x.j),esc(x.n),x.rank||'—',x.score.toFixed(2)]));insert(d+' ग्राम पंचायत Top-5 एवं Bottom-5',table(['भाग','जनपद','ग्राम पंचायत','Rank','Score'],out),'Official GP composite score');}
  }
 })();
+
+/* Official JGSA 3.0 Pre-Abhiyan/Old works: never inferred from MIS names. */
+(function(){
+ const mon=window.JGSA3_WORK_MONITOR||{},rows=(mon.rows||[]).filter(r=>r.list==='PRE_ABHIYAN'&&r.officialSource==='JGSA3_WORK_MONITOR');
+ if(!rows.length)return;
+ const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),num=v=>Number(v||0),money=v=>num(v).toLocaleString('en-IN',{maximumFractionDigits:0});
+ const groups=new Map;for(const r of rows){const k=r.district+' — '+r.janpad,x=groups.get(k)||{n:0,s:0,b:0,o:0,c:0,p:0};x.n++;x.s+=num(r.sanction);x.b+=num(r.booked);const st=String(r.status||'').toUpperCase();if(st.includes('PHYS'))x.p++;else if(st.includes('COMPLETE'))x.c++;else x.o++;groups.set(k,x)}
+ const rr=[...groups].map(([k,x])=>[esc(k),x.n,x.o,x.c,x.p,money(x.s),money(x.b),(x.s?100*x.b/x.s:0).toFixed(2)+'%',money(Math.max(0,x.s-x.b))]);
+ const table='<table><thead><tr>'+['जिला — जनपद','Old Work','Ongoing','Completed','Phy. Completed','Sanction','Booked','Exp %','Remaining'].map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rr.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ const s=document.createElement('section');s.className='slide';s.dataset.module='official-old-work';s.innerHTML='<h1>Official JGSA 3.0 Pre-Abhiyan / Old Work स्थिति</h1><div class="card">'+table+'</div><p class="source">स्रोत: Official JGSA 3.0 Work Monitor का स्पष्ट Pre-Abhiyan group • JGSA 2.0 और अनुमानित MIS rows शामिल नहीं हैं।</p>';document.body.insertBefore(s,document.currentScript);
+})();
