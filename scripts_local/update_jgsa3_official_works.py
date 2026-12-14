@@ -51,10 +51,20 @@ def group_of(row,context):
  if NEW.search(text):return "CURRENT_JGSA3"
  return ""
 def main():
- url=BASE
- sep="&" if "?" in url else "?"
- if "date=" not in url:url+=sep+urllib.parse.urlencode({"date":TODAY})
- doc=html.fromstring(get(url))
+ dated=BASE
+ sep="&" if "?" in dated else "?"
+ if "date=" not in dated:dated+=sep+urllib.parse.urlencode({"date":TODAY})
+ body=None;url=None;errors=[]
+ for candidate in dict.fromkeys((dated,BASE)):
+  try:
+   body=get(candidate);url=candidate;break
+  except Exception as exc:errors.append(candidate+": "+str(exc))
+ if body is None:raise RuntimeError("official JGSA 3.0 Work Monitor unavailable; "+"; ".join(errors))
+ doc=html.fromstring(body)
+ page_text=norm(" ".join(doc.xpath("//body//text()")))
+ date_tokens=set(re.findall(r"(?:20\\d{2}[-/]\\d{2}[-/]\\d{2}|\\d{2}[-/]\\d{2}[-/]20\\d{2})",page_text))
+ today_alt={TODAY,datetime.now(IST).strftime("%d-%m-%Y"),datetime.now(IST).strftime("%d/%m/%Y")}
+ if date_tokens and not (date_tokens & today_alt):raise RuntimeError("official Work Monitor is not current-day JGSA 3.0: "+", ".join(sorted(date_tokens)))
  rows=[]
  for table in doc.xpath("//table"):
   heads=[norm(" ".join(x.xpath(".//text()"))) for x in table.xpath(".//thead//th")]
