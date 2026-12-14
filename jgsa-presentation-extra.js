@@ -35,7 +35,7 @@ function jgsaRank(v){const m=String(v??'').replace(/,/g,'').match(/^\s*(\d+(?:\.
     });
     topBottomSlides.innerHTML=parts.join('');
   }
-  const rows=Array.isArray(monitor.rows)?monitor.rows:[];
+  const rows=(Array.isArray(monitor.rows)?monitor.rows:[]).filter(r=>r.list==='CURRENT_JGSA3');
   function summary(filter,key){
     const m=new Map;
     rows.filter(filter).forEach(r=>{
@@ -115,7 +115,7 @@ function jgsaRank(v){const m=String(v??'').replace(/,/g,'').match(/^\s*(\d+(?:\.
 /* Complete official JGSA 3.0 PPT sections.  Values come only from the two
    verified data objects loaded above; no score or financial value is inferred. */
 (function(){
- const live=window.JGSA3_LIVE||{}, mon=window.JGSA3_WORK_MONITOR||{}, rows=Array.isArray(mon.rows)?mon.rows:[],scope=document.body.dataset.pptScope||'COMBINED';
+ const live=window.JGSA3_LIVE||{}, mon=window.JGSA3_WORK_MONITOR||{}, rows=(Array.isArray(mon.rows)?mon.rows:[]).filter(r=>r.list==='CURRENT_JGSA3'),scope=document.body.dataset.pptScope||'COMBINED';
  const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const num=v=>Number(v||0), money=v=>num(v).toLocaleString('en-IN',{maximumFractionDigits:0});
  const table=(h,rr)=>'<div class="table-wrap"><table><thead><tr>'+h.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rr.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
@@ -133,9 +133,6 @@ function jgsaRank(v){const m=String(v??'').replace(/,/g,'').match(/^\s*(\d+(?:\.
   for(let i=0;i<wt.length;i+=12)insert('जनपद एवं कार्य प्रकार सारांश '+(i/12+1),table(FH,financeRows(wt.slice(i,i+12))),'Official work type and financial breakup');
   const eng=aggregate(()=>true,r=>r.district+' — '+r.janpad+' — '+r.engineer).sort((a,b)=>a.k.localeCompare(b.k));
   for(let i=0;i<eng.length;i+=12)insert('उपयंत्रीवार कार्य एवं वित्तीय स्थिति '+(i/12+1),table(FH,financeRows(eng.slice(i,i+12))),'Official work-detail totals; score अलग official GP ranking mapping से');
-  const old=rows.filter(r=>r.list==='PRE_ABHIYAN');
-  if(old.length){const oa=aggregate(r=>r.list==='PRE_ABHIYAN',r=>r.district+' — '+r.janpad);insert('Pre-Abhiyan / Old Work अलग स्थिति',table(FH,financeRows(oa)),'Official fixed Pre-Abhiyan list');}
-  else insert('Pre-Abhiyan / Old Work अलग स्थिति','<div class="warning">Official fixed Pre-Abhiyan work list इस verified source snapshot में उपलब्ध नहीं है। Current JGSA 3.0 rows को Old Work मानकर नहीं दिखाया गया है।</div>','कोई JGSA 2.0 अथवा अनुमानित Old Work data शामिल नहीं');
  }
  const block=live.block||{},bh=block.headers||[],br=block.rows||[],find=(h,re)=>h.findIndex(x=>re.test(String(x))),bni=find(bh,/block|janpad|जनपद|ब्लॉक/i),bri=find(bh,/rank|रैंक/i),bsi=find(bh,/score|marks|अंक|स्कोर/i);
  const district=jgsaDistrict;
