@@ -85,8 +85,9 @@ def validate(group,root):
   d=data(root/'jgsa3-live-data.js')
   if not d.get('verified') or d.get('officialDate')!=datetime.now(IST).strftime('%d-%m-%Y') or len(d.get('block',{}).get('rows',[]))<8:raise ValueError('Current official JGSA 3.0 block ranking required')
  elif group=='jgsa3_work_monitor':
-  d=data(root/'jgsa3-work-monitor-data.js')
-  if not d.get('verified') or d.get('officialDate')!=datetime.now(IST).strftime('%d-%m-%Y') or not d.get('rows'):raise ValueError('Current verified official JGSA 3.0 work detail required')
+  d=data(root/'jgsa3-work-monitor-data.js');rows=d.get('rows',[])
+  lists={r.get('list') for r in rows}
+  if not d.get('verified') or d.get('campaign')!='JGSA 3.0' or d.get('officialDate')!=datetime.now(IST).strftime('%d-%m-%Y') or lists!={'PRE_ABHIYAN','CURRENT_JGSA3'} or any(r.get('officialSource')!='JGSA3_WORK_MONITOR' for r in rows):raise ValueError('Current official JGSA 3.0 Pre-Abhiyan and New Work groups required')
  if group=='r37_secure_register':
   d=data(root/'data/r37-secure-register.json'); gps=d['gps']
   if len(gps)!=695 or len({r['code'] for r in gps})!=695:raise ValueError('R-3.7 SECURE GP register incomplete')
@@ -202,8 +203,8 @@ def validate(group,root):
   report=data(root/'r612-yd-convergence.js')
   meta=data(root/'data/mis-6.12-status.json')
   with (root/'data/Ongoing_Works_dynamic_work_details_latest.csv').open(encoding='utf-8-sig',newline='') as f:
-   expected=ongoing_yd_secure_flags(csv.DictReader(f))
-  if not expected or report.get('flags')!=expected or report.get('updatedAt')!=meta.get('updatedAt'):raise ValueError('R6.12 convergence feed does not match validated MIS data')
+   expected_flags,expected_convergence=ongoing_yd_secure_flags(csv.DictReader(f))
+  if not expected_flags or report.get('flags')!=expected_flags or report.get('convergenceFlags')!=expected_convergence or report.get('updatedAt')!=meta.get('updatedAt'):raise ValueError('R6.12 convergence feed does not match validated MIS data')
  elif group=='yuktdhara_state':
   d=data(root/'data/yuktdhara-state-latest.json');rr=d.get('rows',[])
   if len(rr)!=52 or len({r['district'] for r in rr})!=52:raise ValueError('52 unique Yuktdhara districts required')
