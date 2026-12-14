@@ -24,7 +24,8 @@ GROUPS=[
  ('emb_pending',[['scripts_local/update_emb_pending.py']],['data/emb-pending-latest.json']),
  ('yuktdhara_state',[['scripts_local/update_yuktdhara_state.py']],['data/yuktdhara-state-latest.json']),
  ('yuktdhara_bhuvan',[['scripts_local/update_yuktdhara_monitoring.py','--bhuvan-only']],['yuktdhara-data.js']),
- ('yuktdhara',[['scripts_local/update_yuktdhara_monitoring.py','--official-only'],['scripts_local/update_yuktdhara_received.py']],['yuktdhara-official-data.js','yuktdhara-received-data.js']),
+ ('yuktdhara',[['scripts_local/update_yuktdhara_monitoring.py','--official-only']],['yuktdhara-official-data.js']),
+ ('yuktdhara_received',[['scripts_local/update_yuktdhara_received.py']],['yuktdhara-received-data.js']),
  ('pending_wage_payment',[['scripts_local/update_pending_wage_payment.py']],['data/pending-wage-payment-latest.json']),
  ('timely_payment',[['scripts_local/update_timely_payment.py']],['data/timely-payment-latest.json']),
  ('delayed_compensation',[['scripts_local/update_delayed_compensation.py']],['data/delayed-compensation-latest.json']),
@@ -215,7 +216,12 @@ def validate(group,root):
   if len(master)!=695 or len({(r['janpad'],r['gp']) for r in master})!=695 or len({r['janpad'] for r in master})!=8:
    raise ValueError('Expected 8 Janpads and 695 unique Bhuvan GPs')
  elif group=='yuktdhara':
-  if len(data(root/'yuktdhara-official-data.js').get('rows',[]))!=8:raise ValueError('Yuktdhara Janpads incomplete')
+  official=data(root/'yuktdhara-official-data.js');rows=official.get('rows',[])
+  today=datetime.now(IST).strftime('%d-%m-%Y')
+  if len(rows)!=8 or official.get('officialDate','').replace('/','-')!=today:raise ValueError('Current official R33.1 eight-Janpad summary required')
+  fields=('gp','gpReceived','worksReceived','worksCreated','yetToStart','ongoing','completed')
+  if any(not isinstance(r.get(k),int) for r in rows for k in fields):raise ValueError('R33.1 official Janpad counts incomplete')
+ elif group=='yuktdhara_received':
   received=data(root/'yuktdhara-received-data.js')
   today=datetime.now(IST).strftime('%d-%m-%Y')
   if not received.get('success') or received.get('officialDate','').replace('/','-')!=today or not received.get('rows'):raise ValueError('Current verified Yuktdhara GP/engineer detail required: '+str(received.get('message','stale or empty detail')))
