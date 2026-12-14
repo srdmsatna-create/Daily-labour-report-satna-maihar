@@ -57,12 +57,12 @@ const key=x=>String(x??'').toUpperCase().replace(/[^A-Z0-9\u0900-\u097f]/g,'');
 const block=x=>({SATNA:'SOHAWAL',RAMPORBAGHELAN:'RAMPURBAGHELAN'}[key(x)]||key(x));
 const gpKey=(b,g)=>block(b)+'|'+key(g);
 const fields=['received','created','ts','as','ongoing','non','conv','pending','geo','geoPending','afterGeoMin','afterGeoMax','verifiedAs'];
-const totals=(rows)=>Object.fromEntries(fields.map(k=>[k,rows.length&&rows.every(r=>Number.isInteger(r[k]))?rows.reduce((s,r)=>s+r[k],0):null]));
+const totals=(rows)=>{const out=Object.fromEntries(fields.map(k=>[k,rows.length&&rows.every(r=>Number.isInteger(r[k]))?rows.reduce((s,r)=>s+r[k],0):null]));const complete=rows.length&&rows.every(r=>r.financialComplete&&Number.isFinite(r.sanction)&&Number.isFinite(r.booked));out.financialComplete=Boolean(complete);out.sanction=complete?rows.reduce((s,r)=>s+r.sanction,0):null;out.booked=complete?rows.reduce((s,r)=>s+r.booked,0):null;out.expPct=complete&&out.sanction>0?out.booked*100/out.sanction:(complete&&out.sanction===0?0:null);return out;};
 const sub=(a,b)=>a==null||b==null||b>a?null:a-b;
-const labels=['युक्तधारा से कुल प्राप्त','कुल वर्क कोड','वर्क कोड बनाना शेष','कुल TS','TS हेतु शेष','कुल AS','AS हेतु शेष','Non-GAW (बिना अभिसरण)','GAW (अभिसरण)','R6.12 में वर्गीकरण उपलब्ध नहीं','कुल Geo Tag','शेष Geo Tag','Geo Tag के बाद अप्रगतिरत','प्रगतिरत कार्य'];
+const labels=['युक्तधारा से कुल प्राप्त','कुल वर्क कोड','वर्क कोड बनाना शेष','कुल TS','TS हेतु शेष','कुल AS','AS हेतु शेष','Non-GAW (बिना अभिसरण)','GAW (अभिसरण)','R6.12 में वर्गीकरण उपलब्ध नहीं','कुल Geo Tag','शेष Geo Tag','Geo Tag के बाद अप्रगतिरत','प्रगतिरत कार्य','Sanction Amount (₹ Lakh)','Booked (₹ Lakh)','Exp %'];
 const fmt=x=>x==null?'—':Number(x).toLocaleString('en-IN');
 const range=(min,max)=>min==null||max==null?'—':min===max?fmt(min):fmt(min)+'–'+fmt(max);
-const metricColors=['#0b7180','#6041a6','#bd6a12','#6041a6','#bd6a12','#bd6a12','#b43c34','#16804b','#087d89','#a45b0d','#16804b','#b43c34','#087d89','#133e69'];
+const metricColors=['#0b7180','#6041a6','#bd6a12','#6041a6','#bd6a12','#bd6a12','#b43c34','#16804b','#087d89','#a45b0d','#16804b','#b43c34','#087d89','#133e69','#0b7180','#16804b','#6041a6'];
 const officialBhuvan1911={AMARPATAN:6,MAIHAR:36,MAJHGAWAN:34,NAGOD:16,RAMNAGAR:20,RAMPURBAGHELAN:14,SOHAWAL:50,UNCHAHARA:1};
 const remainingColumns=new Set([2,4,6,9,11]);
 const janpadColors={
@@ -74,9 +74,9 @@ const janpadColors={
 function row(d,b,e,r,cls='',withSector=false){
  const palette=cls==='janpad-total'?janpadColors[b]:null;
  const colorStyle=palette?' style="--janpad-fill:'+palette[0]+';--janpad-accent:'+palette[1]+'"':'';
- const values=[r.received,r.created,sub(r.received,r.created),r.ts,sub(r.created,r.ts),r.as,sub(r.ts,r.as),r.non,r.conv,r.pending,r.geo,r.geoPending,r.afterGeoMin,r.ongoing];
+ const values=[r.received,r.created,sub(r.received,r.created),r.ts,sub(r.created,r.ts),r.as,sub(r.ts,r.as),r.non,r.conv,r.pending,r.geo,r.geoPending,r.afterGeoMin,r.ongoing,r.sanction==null?null:r.sanction/100000,r.booked==null?null:r.booked/100000,r.expPct];
  const names=[d,b,...(withSector?[e]:[])];
- return '<tr class="'+cls+'"'+colorStyle+'>'+names.map(v=>'<td>'+esc(v)+'</td>').join('')+values.map((v,i)=>'<td'+(remainingColumns.has(i)&&v!=null?' class="remaining" style="--metric-color:'+metricColors[i]+'"':'')+'>'+(i===5&&v==null&&r.verifiedAs?'≥ '+fmt(r.verifiedAs):i===12?range(v,r.afterGeoMax):fmt(v))+'</td>').join('')+'</tr>';
+ return '<tr class="'+cls+'"'+colorStyle+'>'+names.map(v=>'<td>'+esc(v)+'</td>').join('')+values.map((v,i)=>'<td'+(remainingColumns.has(i)&&v!=null?' class="remaining" style="--metric-color:'+metricColors[i]+'"':'')+'>'+(i===5&&v==null&&r.verifiedAs?'≥ '+fmt(r.verifiedAs):i===12?range(v,r.afterGeoMax):i===14||i===15?(v==null?'—':Number(v).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})):i===16?(v==null?'—':Number(v).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})+'%'):fmt(v))+'</td>').join('')+'</tr>';
 }
 function table(body,sector){
  const widths=sector?[5,9,12]:[6,9];
@@ -160,10 +160,11 @@ async function start(){
  };
  const optional=path=>read(path,'json').catch(()=>null);
  const r617=optional('data/r617-secure-bhuvan.json').then(data=>{renderR617(data);return data;});
- const [master,S,A,R]=await Promise.all([
+ const [master,S,A,R,financeCsv]=await Promise.all([
   read('data/r37-secure-register.json','json'),read('data/secure-ts-yuktadhara-fy2026-27.json','json'),
-  optional('data/secure-as-yuktdhara.json'),optional('data/yuktdhara-ts-as-reconciled.json')
+  optional('data/secure-as-yuktdhara.json'),optional('data/yuktdhara-ts-as-reconciled.json'),read('data/Ongoing_Works_dynamic_work_details_latest.csv','text')
  ]);
+ const csvRows=[];let csvRow=[],csvCell='',csvQuoted=false;for(let i=0;i<financeCsv.length;i++){const ch=financeCsv[i];if(csvQuoted){if(ch==='"'&&financeCsv[i+1]==='"'){csvCell+='"';i++;}else if(ch==='"')csvQuoted=false;else csvCell+=ch;}else if(ch==='"')csvQuoted=true;else if(ch===','){csvRow.push(csvCell);csvCell='';}else if(ch==='\n'){csvRow.push(csvCell.replace(/\r$/,''));csvRows.push(csvRow);csvRow=[];csvCell='';}else csvCell+=ch;}if(csvCell||csvRow.length){csvRow.push(csvCell);csvRows.push(csvRow);}const headers=(csvRows.shift()||[]).map(x=>x.replace(/^\uFEFF/,''));const hi=Object.fromEntries(headers.map((h,i)=>[h,i]));const financialByCode=new Map();for(const r of csvRows){const code=String(r[hi['Work Code']]||'').trim().toUpperCase();if(!code)continue;const sanction=Number(r[hi['Total Sanction (Rs)']]||0),wage=Number(r[hi['Booked Since Inception Wages (Rs)']]||0),material=Number(r[hi['Booked Since Inception Material (Rs)']]||0);if([sanction,wage,material].every(Number.isFinite))financialByCode.set(code,{sanction,booked:wage+material});}
  if(!Y?.gpProgress||!M?.mapping)throw Error('युक्तधारा की स्रोत फ़ाइल उपलब्ध नहीं है।');
  const normalizeCode=code=>String(code).trim().toUpperCase();
  const effectiveTS=R?.startDate===S.startDate&&Array.isArray(R.tsWorks)?R.tsWorks:S.works;
@@ -181,6 +182,7 @@ async function start(){
  function ongoingIds(progress){
   return new Set((progress?.ongoingCodes||[]).map(normalizeCode));
  }
+ function finance(progress){const ids=[...ongoingIds(progress)];const complete=Number.isInteger(progress?.ongoing)&&ids.length===progress.ongoing&&ids.every(code=>financialByCode.has(code));if(!complete)return {financialComplete:false,sanction:null,booked:null,expPct:null};const sanction=ids.reduce((s,code)=>s+financialByCode.get(code).sanction,0),booked=ids.reduce((s,code)=>s+financialByCode.get(code).booked,0);return {financialComplete:true,sanction,booked,expPct:sanction>0?booked*100/sanction:0};}
  function convergence(progress){
   const ongoing=progress?.ongoing;
   if(!F||!CF||!Number.isInteger(ongoing))return {non:null,conv:null,pending:null};
@@ -258,12 +260,12 @@ async function start(){
  for(const g of master.gps){
   const b=blockNames[g.code.slice(0,7)],k=gpKey(b,g.gp),r=yd.get(k)||(reconciled.has(block(b))?noActivity:null);
   if(r)matched.add(k);
-  blocks.get(b).push({engineer:mapping.get(k)||'उपयंत्री मैपिंग उपलब्ध नहीं',...geotag(g.code,r),received:r?.worksReceived,created:r?.worksCreated,ts:tsByGP.get(g.code)||0,as:completeAS?(asByGP.get(g.code)||0):null,verifiedAs:verifiedAsByGP.get(g.code)||0,ongoing:r?.ongoing??null,...convergence(r)});
+  blocks.get(b).push({engineer:mapping.get(k)||'उपयंत्री मैपिंग उपलब्ध नहीं',...geotag(g.code,r),received:r?.worksReceived,created:r?.worksCreated,ts:tsByGP.get(g.code)||0,as:completeAS?(asByGP.get(g.code)||0):null,verifiedAs:verifiedAsByGP.get(g.code)||0,ongoing:r?.ongoing??null,...convergence(r),...finance(r)});
  }
  // Preserve unmatched official GP activity in the Janpad total.
  for(const [b,rr] of Object.entries(Y.gpProgress)){
   const name=Object.keys(blockNames).map(k=>blockNames[k]).find(n=>block(n)===block(b));
-  for(const r of rr)if(!matched.has(gpKey(b,r.gp)))blocks.get(name).push({engineer:mapping.get(gpKey(b,r.gp))||'उपयंत्री मैपिंग उपलब्ध नहीं',received:r.worksReceived,created:r.worksCreated,ongoing:r.ongoing,...convergence(r),...(B&&completeAS?{geo:0,geoPending:0,afterGeoMin:0,afterGeoMax:0}:{})});
+  for(const r of rr)if(!matched.has(gpKey(b,r.gp)))blocks.get(name).push({engineer:mapping.get(gpKey(b,r.gp))||'उपयंत्री मैपिंग उपलब्ध नहीं',received:r.worksReceived,created:r.worksCreated,ongoing:r.ongoing,...convergence(r),...finance(r),...(B&&completeAS?{geo:0,geoPending:0,afterGeoMin:0,afterGeoMax:0}:{})});
  }
  const groups=[['मैहर',['AMARPATAN','MAIHAR','RAMNAGAR']],['सतना',['MAJHGAWAN','NAGOD','RAMPUR BAGHELAN','SOHAWAL','UNCHAHARA']]];
  const summary=new Map();
