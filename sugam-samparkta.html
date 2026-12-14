@@ -18,4 +18,48 @@ function rollup(rows,keys){const m=new Map;for(const r of rows){const k=keys.map
 function render(){const details=filteredDetails(),useDetail=Array.isArray(A.detailRows)&&A.detailRows.length>0,jr=useDetail?rollup(details,['district','janpad']):(A.janpadRows||[]).filter(baseFilter),cr=useDetail?rollup(details,['district','janpad','category','subCategory']):(A.categoryRows||[]).filter(baseFilter),er=useDetail?rollup(details,['district','janpad','engineer','sector','category','subCategory']):(A.engineerCategoryRows||[]).filter(baseFilter),sj=(S.janpadRows||[]).filter(baseFilter),se=(S.engineerRows||[]).filter(baseFilter);const verified=!!A.verified&&useDetail&&sum((A.janpadRows||[]).filter(x=>x.district==='SATNA')).raised>0;if(g('report').value==='anushravan'&&!verified){const warning='<div class="data-alert">Official अनुश्रवण Janpad/उपयंत्री data verify नहीं हुआ—शून्य report publish नहीं की गई। Update BAT दोबारा चलाएँ।</div>';g('janpadTable').innerHTML=warning;g('categoryTable').innerHTML=warning;g('engineerCategoryTable').innerHTML=warning}else{g('janpadTable').innerHTML=rfiTable(jr,'janpad');g('categoryTable').innerHTML=rfiTable(cr,'category');g('engineerCategoryTable').innerHTML=rfiTable(er,'engineer')}g('sugamJanpad').innerHTML=roadTable(sj,false);g('sugamEngineer').innerHTML=roadTable(se,true);const t=g('report').value==='sugam'?sum(sj,roadKeys):sum(jr);g('cards').innerHTML=(g('report').value==='sugam'?[['प्रस्तावित सड़क',t.roads],['लंबाई Km',t.lengthKm],['Reviewed SA',t.stateReviewed],['Rejected',t.rejected]]:[['प्राप्त RFI',t.raised],['Pending at SE',t.pending],['Approved',t.approved],['Rejected',t.rejected]]).map(x=>'<div class="card">'+x[0]+'<b>'+f(x[1])+'</b></div>').join('');g('source').textContent='SUGAM: '+(S.officialDate||'—')+' | अनुश्रवण: '+(A.officialDate||'—')+' | Official SIPRI dashboards'}
 const requested=new URLSearchParams(location.search).get('report');if(['sugam','anushravan'].includes(requested))g('report').value=requested;
 for(const id of ['report','district','janpad','gp','engineer','category','subcategory','status','fromDate','toDate'])g(id).onchange=()=>{if(['district','janpad','category'].includes(id))refreshOptions();render()};refreshOptions();render();
-</script></body></html>
+</script>
+<script>
+/* Live fallback: GitHub-hosted runners cannot route to sipri.mp.gov.in.
+   When the verified snapshot is absent, fetch the same public official API
+   from the user's browser and build Janpad / Category / Sub Engineer tables. */
+(async function liveAnushravan(){
+ if(A.verified && Array.isArray(A.detailRows) && A.detailRows.length)return;
+ const API='https://sipri.mp.gov.in/sipri_api/api/JalRekhaAnushrawan';
+ const TOKEN='8KQ1I4HZ-7e66ded3-29c3-41e2-be86-b2476d6f7b6a';
+ const districts={'429':'SATNA','784':'MAIHAR'};
+ const post=async(ep,body)=>{
+  const r=await fetch(API+'/'+ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:TOKEN,dist_cd:'0',b_cd:'0',lgd_gp_cd:'0',sub_engg_id:'0',category_id:'0',sub_category_id:'0',from_date:'',to_date:'',approval_status:'0',...body})});
+  const j=await r.json();if(!r.ok||j.isSuccess===false)throw new Error(j.message||('HTTP '+r.status));return j.data||[];
+ };
+ const csv=await fetch('gp-sector-engineer-master-01-11-2026.csv').then(r=>{if(!r.ok)throw new Error('GP allocation master HTTP '+r.status);return r.text()});
+ const lines=csv.replace(/^\uFEFF/,'').trim().split(/\r?\n/),heads=lines.shift().split(','),at=n=>heads.indexOf(n);
+ const master=new Map(lines.map(line=>{const x=line.split(','),code=String(x[at('GP_LGD_Code')]||'').trim();return[code,{engineer:String(x[at('Sub_Engineer')]||'Unmapped').trim(),sector:String(x[at('Sector')]||'').trim()}]}).filter(x=>x[0]));
+ const details=[],janpads=[];
+ for(const [dist,district] of Object.entries(districts)){
+  const summary=await post('Get_DistrictSummary_JRAnushr',{dist_cd:dist});
+  for(const j of summary){
+   const raised=Number(j.rfi_raised||0);
+   janpads.push({district,janpad:j.block_nm,blockCode:String(j.block_cd),raised,pending:Number(j.pending_se||0),approved:Number(j.approved||0),rejected:Number(j.rejected||0)});
+   if(!raised)continue;
+   const rows=await post('Get_DashbordList_JRAnushr',{dist_cd:dist,b_cd:String(j.block_cd)});
+   for(const r of rows){
+    const gpCode=String(r.lgd_gp_cd||r.gp_code||'').trim(),m=master.get(gpCode)||{engineer:'Unmapped',sector:''};
+    const raw=String(r.approval_status||r.approvalStatus||r.rfi_status||r.status||'').toLowerCase();
+    const status=raw==='approved'?'approved':raw==='rejected'?'rejected':'pending';
+    details.push({district,janpad:j.block_nm,gp:String(r.gp_nm||r.gp_name||r.gram_panchayat||''),gpCode,engineer:m.engineer,sector:m.sector,category:String(r.category_nm||r.category_name||r.categoryName||r.category||'Unspecified'),subCategory:String(r.sub_category_nm||r.sub_category_name||r.subCategoryName||r.subCategory||'Unspecified'),status,date:String(r.rfi_date||r.created_date||r.inspection_date||r.entry_date||r.createdAt||'')});
+   }
+  }
+ }
+ const sat=janpads.filter(x=>x.district==='SATNA').reduce((q,x)=>q+x.raised,0);
+ if(!sat||!details.length)throw new Error('official API returned empty data');
+ const roll=(keys)=>{const m=new Map;for(const r of details){const k=keys.map(x=>r[x]).join('|||'),x=m.get(k)||Object.fromEntries(keys.map(n=>[n,r[n]]));x.raised=(x.raised||0)+1;x.pending=x.pending||0;x.approved=x.approved||0;x.rejected=x.rejected||0;x[r.status]++;m.set(k,x)}return[...m.values()]};
+ Object.assign(A,{verified:true,officialDate:new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date()).replaceAll('/','-'),source:'Official SIPRI Anushravan API — live browser refresh',janpadRows:janpads,detailRows:details,categoryRows:roll(['district','janpad','category','subCategory']),engineerCategoryRows:roll(['district','janpad','engineer','sector','category','subCategory'])});
+ refreshOptions();render();
+})().catch(e=>{
+ const msg='Official SIPRI live fetch असफल: '+e.message;
+ g('source').textContent=msg;
+ for(const id of ['janpadTable','categoryTable','engineerCategoryTable'])g(id).innerHTML='<div class="data-alert">'+esc(msg)+'</div>';
+});
+</script>
+</body></html>
