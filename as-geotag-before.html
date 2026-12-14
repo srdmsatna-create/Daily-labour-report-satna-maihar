@@ -164,7 +164,7 @@ async function start(){
   read('data/r37-secure-register.json','json'),read('data/secure-ts-yuktadhara-fy2026-27.json','json'),
   optional('data/secure-as-yuktdhara.json'),optional('data/yuktdhara-ts-as-reconciled.json'),read('data/Ongoing_Works_dynamic_work_details_latest.csv','text')
  ]);
- const csvRows=[];let csvRow=[],csvCell='',csvQuoted=false;for(let i=0;i<financeCsv.length;i++){const ch=financeCsv[i];if(csvQuoted){if(ch==='"'&&financeCsv[i+1]==='"'){csvCell+='"';i++;}else if(ch==='"')csvQuoted=false;else csvCell+=ch;}else if(ch==='"')csvQuoted=true;else if(ch===','){csvRow.push(csvCell);csvCell='';}else if(ch==='\n'){csvRow.push(csvCell.replace(/\r$/,''));csvRows.push(csvRow);csvRow=[];csvCell='';}else csvCell+=ch;}if(csvCell||csvRow.length){csvRow.push(csvCell);csvRows.push(csvRow);}const headers=(csvRows.shift()||[]).map(x=>x.replace(/^\uFEFF/,''));const hi=Object.fromEntries(headers.map((h,i)=>[h,i]));const financialByCode=new Map();for(const r of csvRows){const code=String(r[hi['Work Code']]||'').trim().toUpperCase();if(!code)continue;const sanction=Number(r[hi['Total Sanction (Rs)']]||0),wage=Number(r[hi['Booked Since Inception Wages (Rs)']]||0),material=Number(r[hi['Booked Since Inception Material (Rs)']]||0);if([sanction,wage,material].every(Number.isFinite))financialByCode.set(code,{sanction,booked:wage+material});}
+ const csvRows=[];let csvRow=[],csvCell='',csvQuoted=false;for(let i=0;i<financeCsv.length;i++){const ch=financeCsv[i];if(csvQuoted){if(ch==='"'&&financeCsv[i+1]==='"'){csvCell+='"';i++;}else if(ch==='"')csvQuoted=false;else csvCell+=ch;}else if(ch==='"')csvQuoted=true;else if(ch===','){csvRow.push(csvCell);csvCell='';}else if(ch==='\n'){csvRow.push(csvCell.replace(/\r$/,''));csvRows.push(csvRow);csvRow=[];csvCell='';}else csvCell+=ch;}if(csvCell||csvRow.length){csvRow.push(csvCell);csvRows.push(csvRow);}const headers=(csvRows.shift()||[]).map(x=>x.replace(/^\uFEFF/,''));const hi=Object.fromEntries(headers.map((h,i)=>[h,i]));const financialByCode=new Map(),financialByGp=new Map();for(const r of csvRows){const code=String(r[hi['Work Code']]||'').trim().toUpperCase();if(!code)continue;const sanction=Number(r[hi['Total Sanction (Rs)']]||0),wage=Number(r[hi['Booked Since Inception Wages (Rs)']]||0),material=Number(r[hi['Booked Since Inception Material (Rs)']]||0);if([sanction,wage,material].every(Number.isFinite)){const value={sanction,booked:wage+material};financialByCode.set(code,value);if(code.includes('/YD/')){const gp=code.split('/')[0];if(!financialByGp.has(gp))financialByGp.set(gp,new Map());financialByGp.get(gp).set(code,value);}}}
  if(!Y?.gpProgress||!M?.mapping)throw Error('युक्तधारा की स्रोत फ़ाइल उपलब्ध नहीं है।');
  const normalizeCode=code=>String(code).trim().toUpperCase();
  const effectiveTS=R?.startDate===S.startDate&&Array.isArray(R.tsWorks)?R.tsWorks:S.works;
@@ -182,7 +182,7 @@ async function start(){
  function ongoingIds(progress){
   return new Set((progress?.ongoingCodes||[]).map(normalizeCode));
  }
- function finance(progress){const ids=[...ongoingIds(progress)];const complete=Number.isInteger(progress?.ongoing)&&ids.length===progress.ongoing&&ids.every(code=>financialByCode.has(code));if(!complete)return {financialComplete:false,sanction:null,booked:null,expPct:null};const sanction=ids.reduce((s,code)=>s+financialByCode.get(code).sanction,0),booked=ids.reduce((s,code)=>s+financialByCode.get(code).booked,0);return {financialComplete:true,sanction,booked,expPct:sanction>0?booked*100/sanction:0};}
+ function finance(progress,gpCode){const official=[...(financialByGp.get(String(gpCode||''))?.values()||[])];const complete=Number.isInteger(progress?.ongoing)&&official.length===progress.ongoing;if(!complete)return {financialComplete:false,sanction:null,booked:null,expPct:null};const sanction=official.reduce((s,x)=>s+x.sanction,0),booked=official.reduce((s,x)=>s+x.booked,0);return {financialComplete:true,sanction,booked,expPct:sanction>0?booked*100/sanction:0};}
  function convergence(progress){
   const ongoing=progress?.ongoing;
   if(!F||!CF||!Number.isInteger(ongoing))return {non:null,conv:null,pending:null};
@@ -260,12 +260,12 @@ async function start(){
  for(const g of master.gps){
   const b=blockNames[g.code.slice(0,7)],k=gpKey(b,g.gp),r=yd.get(k)||(reconciled.has(block(b))?noActivity:null);
   if(r)matched.add(k);
-  blocks.get(b).push({engineer:mapping.get(k)||'उपयंत्री मैपिंग उपलब्ध नहीं',...geotag(g.code,r),received:r?.worksReceived,created:r?.worksCreated,ts:tsByGP.get(g.code)||0,as:completeAS?(asByGP.get(g.code)||0):null,verifiedAs:verifiedAsByGP.get(g.code)||0,ongoing:r?.ongoing??null,...convergence(r),...finance(r)});
+  blocks.get(b).push({engineer:mapping.get(k)||'उपयंत्री मैपिंग उपलब्ध नहीं',...geotag(g.code,r),received:r?.worksReceived,created:r?.worksCreated,ts:tsByGP.get(g.code)||0,as:completeAS?(asByGP.get(g.code)||0):null,verifiedAs:verifiedAsByGP.get(g.code)||0,ongoing:r?.ongoing??null,...convergence(r),...finance(r,g.code)});
  }
  // Preserve unmatched official GP activity in the Janpad total.
  for(const [b,rr] of Object.entries(Y.gpProgress)){
   const name=Object.keys(blockNames).map(k=>blockNames[k]).find(n=>block(n)===block(b));
-  for(const r of rr)if(!matched.has(gpKey(b,r.gp)))blocks.get(name).push({engineer:mapping.get(gpKey(b,r.gp))||'उपयंत्री मैपिंग उपलब्ध नहीं',received:r.worksReceived,created:r.worksCreated,ongoing:r.ongoing,...convergence(r),...finance(r),...(B&&completeAS?{geo:0,geoPending:0,afterGeoMin:0,afterGeoMax:0}:{})});
+  for(const r of rr)if(!matched.has(gpKey(b,r.gp)))blocks.get(name).push({engineer:mapping.get(gpKey(b,r.gp))||'उपयंत्री मैपिंग उपलब्ध नहीं',received:r.worksReceived,created:r.worksCreated,ongoing:r.ongoing,...convergence(r),...finance(r,String(r.gpCode||'')),...(B&&completeAS?{geo:0,geoPending:0,afterGeoMin:0,afterGeoMax:0}:{})});
  }
  const groups=[['मैहर',['AMARPATAN','MAIHAR','RAMNAGAR']],['सतना',['MAJHGAWAN','NAGOD','RAMPUR BAGHELAN','SOHAWAL','UNCHAHARA']]];
  const summary=new Map();
