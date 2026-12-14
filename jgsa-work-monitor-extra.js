@@ -1,5 +1,5 @@
 setTimeout(function(){
- const D=window.JGSA3_WORK_MONITOR||{},L=window.JGSA3_LIVE||{},R=Array.isArray(D.rows)?D.rows:[];
+ const D=window.JGSA3_WORK_MONITOR||{},L=window.JGSA3_LIVE||{},ALL=Array.isArray(D.rows)?D.rows.filter(r=>r.officialSource==='JGSA3_WORK_MONITOR'):[],R=ALL.filter(r=>r.list==='CURRENT_JGSA3'),OLD=ALL.filter(r=>r.list==='PRE_ABHIYAN');
  const main=document.querySelector('main.wrap'),num=x=>Number(x||0),fmt=x=>num(x).toLocaleString('en-IN',{maximumFractionDigits:2});
  const esc=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  function panel(title,headers,rows){
@@ -18,6 +18,10 @@ setTimeout(function(){
   if(!L.verified||ni<0||ri<0||si<0)return[];return rows.map(x=>[esc(x[ni]),esc(x[ri]),esc(x[si])]).filter(x=>x[0]).sort((a,b)=>num(a[1])-num(b[1]));
  }
  const officialJanpad=rankRows();
+ if(OLD.length){
+  const byDistrict=['SATNA','MAIHAR'].map(d=>financial(d+' — Official Pre-Abhiyan/Old',sums(OLD.filter(r=>r.district===d))));
+  panel('Official JGSA 3.0 Pre-Abhiyan / Old Work',['जिला/समूह','कार्य','Wage Sanction','Material Sanction','Total Sanction','Booked Wage','Booked Material','Total Booked','Exp %','Remaining'],byDistrict.concat([financial('SATNA + MAIHAR — Old Total',sums(OLD))]));
+ }
  panel('जनपद Official Ranking एवं Score',['जनपद','Official Rank','Official Score'],officialJanpad);
  if(officialJanpad.length){
   const maihar=new Set(['AMARPATAN','MAIHAR','RAMNAGAR']),groups={SATNA:[],MAIHAR:[]};
@@ -41,7 +45,7 @@ setTimeout(function(){
 /* Janpad × Sub Engineer × Work Type ranking using only official JGSA 3.0 GP
    parameter scores.  Financial values stay sourced from official work detail. */
 setTimeout(function(){
- const D=window.JGSA3_WORK_MONITOR||{},L=window.JGSA3_LIVE||{},works=Array.isArray(D.rows)?D.rows:[],gp=L.gp||{},h=gp.headers||[],raw=gp.rows||[];
+ const D=window.JGSA3_WORK_MONITOR||{},L=window.JGSA3_LIVE||{},works=(Array.isArray(D.rows)?D.rows:[]).filter(r=>r.officialSource==='JGSA3_WORK_MONITOR'&&r.list==='CURRENT_JGSA3'),gp=L.gp||{},h=gp.headers||[],raw=gp.rows||[];
  const main=document.querySelector('main.wrap'),num=x=>Number(x||0),esc=x=>String(x??'').replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c])),norm=x=>String(x??'').trim().toUpperCase();
  const ix=re=>h.findIndex(x=>re.test(String(x))),gpi=ix(/gram panchayat|^gp$|पंचायत/i),scorei=ix(/^score$|composite|समग्र/i);
  const parameterIndexes=h.map((name,i)=>({name:String(name).replace(/\s*▸\s*/g,''),i})).filter(x=>/Budget Utilisation|New Works|Recharge \(MWC\)|Recharge \(SVS\)|Pre-Abhiyan Works/i.test(x.name));
