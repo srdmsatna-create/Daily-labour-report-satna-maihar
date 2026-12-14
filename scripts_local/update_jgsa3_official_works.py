@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""Fetch Old/Pre-Abhiyan and New works only from the official JGSA 3.0 Work Monitor."""
+import json, os, re, urllib.parse, urllib.request
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+from lxml import html
+
+ROOT=Path(__file__).resolve().parents[1]
+OUT=ROOT/"data"/"jgsa3-official-works-latest.json"
+IST=ZoneInfo("Asia/Kolkata")
+TODAY=datetime.now(IST).strftime("%Y-%m-%d")
+BASE=os.environ.get("JGSA3_WORK_MONITOR_URL","https://jgsa.nregsmp.org/work-monitor.php").strip()
+OLD=re.compile(r"pre[ -]?abhiyaan|pre[ -]?abhiyan|old works?|पूर्व.?अभियान",re.I)
+NEW=re.compile(r"new works?|current jgsa ?3(?:\.0)?|नए कार्य|वर्तमान.*3(?:\.0)?",re.I)
+BAD=re.compile(r"jgsa ?2(?:\.0)?|jsjb ?2(?:\.0)?",re.I)
+
+def norm(v): return " ".join(str(v or "").split())
+def key(v): return re.sub(r"[^a-z0-9]+","",norm(v).lower())
+def get(url):
+ req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/128 Safari/537.36","Accept":"text/html,application/xhtml+xml"})
+ with urllib.request.urlopen(req,timeout=180) as r:
+  body=r.read()
+  if r.status!=200 or len(body)<500: raise RuntimeError("official JGSA Work Monitor returned an empty response")
+  return body
+def pick(row,*names):
+ d={key(k):v for k,v in row.items()}
+ for n in names:
+  if key(n) in d and norm(d[key(n)]): return norm(d[key(n)])
+ return ""
+def number(v):
+ s=re.sub(r"[^0-9.\-]","",str(v or "").replace(",",""))
+ try:return float(s or 0)
+ except ValueError:return 0.0
+def table_context(table):
+ bits=[]
+ cap=table.xpath("./caption//text()");bits+=cap
+ node=table
+ for _ in range(6):
+  prev=node.xpath("preceding-sibling::*[self::h1 or self::h2 or self::h3 or self::h4 or self::div][1]")
+  if prev: bits+=prev[0].xpath(".//text()")
+  parent=node.getparent()
+  if parent is None:break
+  node=parent
+ return norm(" ".join(bits))
+def group_of(row,context):
+ explicit=pick(row,"Group","List","Component","Work Group","Campaign Component","अभियान घटक","कार्य समूह")
+ text=explicit+" "+context
+ if BAD.search(text):return ""
+ if OLD.search(text):return "PRE_ABHIYAN"
+ if NEW.search(text):return "CURRENT_JGSA3"
+ return ""
+def main():
+ url=BASE
+ sep="&" if "?" in url else "?"
+ if "date=" not in url:url+=sep+urllib.parse.urlencode({"date":TODAY})
+ doc=html.fromstring(get(url))
+ rows=[]
+ for table in doc.xpath("//table"):
+  heads=[norm(" ".join(x.xpath(".//text()"))) for x in table.xpath(".//thead//th")]
+  if not heads:
+   first=table.xpath(".//tr[1]/*[self::th or self::td]")
+   heads=[norm(" ".join(x.xpath(".//text()"))) for x in first]
+  if not heads:continue
+  context=table_context(table)
+  trs=table.xpath(".//tbody/tr") or table.xpath(".//tr[position()>1]")
+  for tr in trs:
+   cells=[norm(" ".join(x.xpath(".//text()"))) for x in tr.xpath("./th|./td")]
+   if len(cells)<2:continue
+   row=dict(zip(heads,cells));group=group_of(row,context)
+   if not group:continue
+   joined=" ".join(cells)
+   if BAD.search(joined):continue
+   code=pick(row,"Work Code","कार्य कोड","Code")
+   district=pick(row,"District","जिला").upper()
+   if district not in {"SATNA","MAIHAR"}:continue
+   rows.append({
+    "code":code,"district":district,
+    "janpad":pick(row,"Block","Janpad","जनपद","ब्लॉक").upper(),
+    "panchayat":pick(row,"Gram Panchayat","GP","ग्राम पंचायत"),
+    "engineer":pick(row,"Sub Engineer","Engineer","उपयंत्री") or "Unmapped",
+    "workType":pick(row,"Work Type","Type of Work","कार्य प्रकार","Category") or "Unmapped",
+    "status":pick(row,"Status","कार्य स्थिति").upper(),
+    "list":group,"sanction":number(pick(row,"Sanction Cost","Total Sanction","Sanctioned Amount","स्वीकृत राशि")),
+    "wageSanction":number(pick(row,"Wage Sanction","Labour Sanction")),
+    "materialSanction":number(pick(row,"Material Sanction")),
+    "bookedWage":number(pick(row,"Booked Wage","Wage Expenditure")),
+    "bookedMaterial":number(pick(row,"Booked Material","Material Expenditure")),
+    "booked":number(pick(row,"Total Booked","Booked Amount","Expenditure"))
+   })
+ if not rows:raise RuntimeError("official page did not expose explicit JGSA 3.0 Old/New work groups; previous verified snapshot retained")
+ groups={r["list"] for r in rows}
+ if groups!={"PRE_ABHIYAN","CURRENT_JGSA3"}:raise RuntimeError("both official Pre-Abhiyan and New Work lists were not returned")
+ if not any(r["code"] for r in rows):raise RuntimeError("official Work Monitor rows have no work codes")
+ data={"verified":True,"campaign":"JGSA 3.0","officialDate":datetime.now(IST).strftime("%d-%m-%Y"),"fetchedAt":datetime.now(IST).isoformat(),"source":url,"sourceLabel":"Official JGSA 3.0 Work Monitor — explicit Pre-Abhiyan and New Work groups","rows":rows}
+ OUT.parent.mkdir(parents=True,exist_ok=True);tmp=OUT.with_suffix(".tmp")
+ tmp.write_text(json.dumps(data,ensure_ascii=False,separators=(",",":")),encoding="utf-8");tmp.replace(OUT)
+ print("SUCCESS: official JGSA 3.0 works",sum(r["list"]=="PRE_ABHIYAN" for r in rows),"Pre-Abhiyan and",sum(r["list"]=="CURRENT_JGSA3" for r in rows),"New")
+if __name__=="__main__":main()
