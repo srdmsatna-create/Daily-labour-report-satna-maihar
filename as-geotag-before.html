@@ -183,7 +183,7 @@ async function start(){
  function ongoingIds(progress){
   return new Set((progress?.ongoingCodes||[]).map(normalizeCode));
  }
- function finance(progress,gpCode){const official=[...(financialByGp.get(String(gpCode||''))?.values()||[])];const complete=Number.isInteger(progress?.ongoing)&&official.length===progress.ongoing;if(!complete)return {financialComplete:false,sanction:null,booked:null,expPct:null};const sanction=official.reduce((s,x)=>s+x.sanction,0),booked=official.reduce((s,x)=>s+x.booked,0);return {financialComplete:true,sanction,booked,expPct:sanction>0?booked*100/sanction:0};}
+ function finance(progress,gpCode){const ongoing=progress?.ongoing,ids=[...ongoingIds(progress)],official=ids.map(code=>financialByCode.get(code)).filter(Boolean);const complete=Number.isInteger(ongoing)&&ids.length===ongoing&&official.length===ids.length;if(!complete)return {financialComplete:false,sanction:null,booked:null,expPct:null};const sanction=official.reduce((s,x)=>s+x.sanction,0),booked=official.reduce((s,x)=>s+x.booked,0);return {financialComplete:true,sanction,booked,expPct:sanction>0?booked*100/sanction:0};}
  function convergence(progress){
   const ongoing=progress?.ongoing;
   if(!F||!CF||!Number.isInteger(ongoing))return {non:null,conv:null,pending:null};
