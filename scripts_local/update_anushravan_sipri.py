@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fetch official SIPRI Anushravan RFI totals for Satna and Maihar."""
-import csv, json, re, time, urllib.request
+import csv, json, re, ssl, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -9,14 +9,18 @@ ROOT=Path(__file__).resolve().parents[1]
 HOME='https://sipri.mp.gov.in/AnushravanDashboard/anushravan_dashboard'
 DISTRICTS={'429':'SATNA','784':'MAIHAR'}
 IST=timezone(timedelta(hours=5,minutes=30))
+SSL_CONTEXT=ssl.create_default_context()
+SSL_CONTEXT.options |= getattr(ssl,'OP_LEGACY_SERVER_CONNECT',0x4)
+try: SSL_CONTEXT.set_ciphers('DEFAULT:@SECLEVEL=1')
+except ssl.SSLError: pass
 
 def get(url):
  req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/128 Safari/537.36'})
- with urllib.request.urlopen(req,timeout=120) as r:return r.read().decode('utf-8','ignore')
+ with urllib.request.urlopen(req,timeout=120,context=SSL_CONTEXT) as r:return r.read().decode('utf-8','ignore')
 
 def post(url,payload):
  req=urllib.request.Request(url,data=json.dumps(payload).encode(),headers={'Content-Type':'application/json','User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/128 Safari/537.36'})
- with urllib.request.urlopen(req,timeout=180) as r:data=json.loads(r.read())
+ with urllib.request.urlopen(req,timeout=180,context=SSL_CONTEXT) as r:data=json.loads(r.read())
  if not data.get('isSuccess'):
   if str(data.get('message','')).strip().casefold()=='list not found':return []
   raise RuntimeError(data.get('message') or 'SIPRI API failed')
