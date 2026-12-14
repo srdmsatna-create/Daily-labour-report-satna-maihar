@@ -337,7 +337,7 @@ def refresh_group(group,commands,files,root=ROOT,executor=None,validator=validat
  try:
   for command in commands:
    if executor:executor(command,root)
-   else:run_logged(command,root,group,timeout=7200 if command[0] in ('scripts_local/update_gp_emuster.py','scripts_local/refresh_yuktdhara_today_sources.py','scripts_local/update_secure_ts.py','scripts_local/update_pending_mr_fto.py','scripts_local/update_ek_bagiya_payment.py','scripts_local/update_emb_pending.py') else 1800 if command[0] in ('scripts_local/update_yuktdhara_received.py','scripts_local/update_mis_612_work_details.py','scripts_local/update_pmayg_physical.py','scripts_local/update_pmayg.py','scripts_local/update_above75.py') else 900)
+   else:run_logged(command,root,group,timeout=7200 if command[0] in ('scripts_local/update_gp_emuster.py','scripts_local/refresh_yuktdhara_today_sources.py','scripts_local/update_secure_ts.py','scripts_local/update_pending_mr_fto.py','scripts_local/update_ek_bagiya_payment.py','scripts_local/update_emb_pending.py','scripts_local/update_as_geotag_before.py') else 1800 if command[0] in ('scripts_local/update_yuktdhara_received.py','scripts_local/update_mis_612_work_details.py','scripts_local/update_pmayg_physical.py','scripts_local/update_pmayg.py','scripts_local/update_above75.py') else 900)
    # The 695-GP crawl is the slowest daily source.  Once it completes and both
    # files validate for today, checkpoint it independently.  A later Shramik
    # sub-report failure must not roll it back and force the same crawl again.
