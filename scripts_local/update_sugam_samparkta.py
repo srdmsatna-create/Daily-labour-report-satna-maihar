@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Refresh official SUGAM Samparkta proposed-road totals and engineer mapping."""
-import csv,json,re,unicodedata,urllib.request
+import csv,json,re,ssl,unicodedata,urllib.request
 from datetime import datetime,timezone,timedelta
 from pathlib import Path
 
@@ -9,11 +9,15 @@ BASE='https://sipri.mp.gov.in/sipri_api/api/RIMS'
 TOKEN='8KQ1I4HZ-7e66ded3-29c3-41e2-be86-b2476d6f7b6a'
 DISTRICTS={'429':'SATNA','784':'MAIHAR'}
 IST=timezone(timedelta(hours=5,minutes=30))
+SSL_CONTEXT=ssl.create_default_context()
+SSL_CONTEXT.options |= getattr(ssl,'OP_LEGACY_SERVER_CONNECT',0x4)
+try: SSL_CONTEXT.set_ciphers('DEFAULT:@SECLEVEL=1')
+except ssl.SSLError: pass
 
 def norm(v):return re.sub(r'[^A-Z0-9]','',unicodedata.normalize('NFKD',str(v or '')).encode('ascii','ignore').decode().upper())
 def post(endpoint,payload):
  req=urllib.request.Request(BASE+'/'+endpoint,data=json.dumps({'token':TOKEN,**payload}).encode(),headers={'Content-Type':'application/json','User-Agent':'Mozilla/5.0 Chrome/128 Safari/537.36'})
- with urllib.request.urlopen(req,timeout=180) as r:data=json.load(r)
+ with urllib.request.urlopen(req,timeout=180,context=SSL_CONTEXT) as r:data=json.load(r)
  if not data.get('isSuccess'):raise RuntimeError(data.get('message') or endpoint+' failed')
  return data.get('data') or []
 def status_key(value):
