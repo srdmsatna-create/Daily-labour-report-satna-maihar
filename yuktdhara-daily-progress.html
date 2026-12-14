@@ -162,7 +162,11 @@ td:first-child,td:nth-child(2),td:nth-child(3){text-align:left}
   .grand-total .metric b, .grand-total .metric small { color: #fff !important; }
 }
 </style>
-</head>
+<style id="r331-financial-compact">
+.engineer-progress-table th:nth-child(2),.engineer-progress-table td:nth-child(2){white-space:nowrap;word-break:normal!important;overflow-wrap:normal!important;font-size:11px!important;min-width:118px}
+.engineer-progress-table th:nth-child(n+8),.engineer-progress-table td:nth-child(n+8){font-size:11px!important;line-height:1.1!important;padding:3px 4px!important;white-space:nowrap}
+@media print{.engineer-progress-table th:nth-child(2),.engineer-progress-table td:nth-child(2){font-size:8.5pt!important;white-space:nowrap}.engineer-progress-table th:nth-child(n+8),.engineer-progress-table td:nth-child(n+8){font-size:8pt!important;padding:1mm!important}}
+</style></head>
 <body><main>
 <div class="toolbar"><a class="button" href="./">← मुख्य मेनू पर वापस</a><label for="districtFilter">जिला</label><select id="districtFilter"><option value="ALL">सभी जिले</option><option value="Maihar">मैहर</option><option value="Satna">सतना</option></select><label for="janpadFilter">जनपद</label><select id="janpadFilter"><option value="ALL">सभी जनपद</option></select><label for="engineerFilter">उपयंत्री</label><select id="engineerFilter"><option value="ALL">सभी उपयंत्री</option></select><label for="panchayatFilter">पंचायत</label><select id="panchayatFilter"><option value="ALL">सभी पंचायतें</option></select><button type="button" id="printActiveTab">Print / PDF</button><button type="button" id="printEngineerProgress">जनपद / उपयंत्री Print / PDF</button></div>
 <h1>दैनिक Yuktdhara प्रगति पत्रक — दिनांक <span id="reportDate">—</span></h1>
