@@ -190,6 +190,13 @@ def main():
     rows = []
     excluded = {"notYD": 0, "wrongFY": 0, "detailErrors": 0, "noAS": 0, "noTS": 0, "beforeCutoff": 0}
     candidates = 0
+    source_counts = {}
+    previous_candidates = 0
+    previous_path = ROOT / "data" / "as-geotag-before-latest.json"
+    try:
+        previous_candidates = int(json.loads(previous_path.read_text(encoding="utf-8")).get("candidateCount") or 0)
+    except (OSError, ValueError, TypeError, json.JSONDecodeError):
+        pass
     with sync_playwright() as p:
         profile_dir = Path.home() / ".srdm_vbgram_profile"
         profile_dir.mkdir(parents=True, exist_ok=True)
@@ -212,6 +219,7 @@ def main():
                 print("Search " + block, flush=True)
                 setup_search(search, block)
                 works = extract_work_rows(search)
+                source_counts[block] = len(works)
                 print("  official rows: " + str(len(works)), flush=True)
                 for work in works:
                     if work["fy"] != FY:
@@ -281,6 +289,13 @@ def main():
             search.close(); detail.close(); gallery.close()
         finally: context.close()
 
+    missing_blocks = [block for block in BLOCKS if source_counts.get(block, 0) <= 0]
+    if missing_blocks:
+        raise RuntimeError("Official search returned no rows for: " + ", ".join(missing_blocks) +
+                           "; incomplete snapshot rejected and previous verified report retained")
+    if previous_candidates and candidates < previous_candidates * 0.80:
+        raise RuntimeError(f"Candidate count dropped from {previous_candidates} to {candidates}; " +
+                           "incomplete snapshot rejected and previous verified report retained")
     if excluded["detailErrors"]:
         raise RuntimeError(f"{excluded['detailErrors']} detail pages failed; previous complete snapshot retained")
     # Stamp the completed scrape, not its start; long runs must show the real finish time.
@@ -295,7 +310,7 @@ def main():
         "candidateCount": candidates, "asAvailableCount": len(rows),
         "beforePhotoAvailable": yes, "beforePhotoNotAvailable": no,
         "beforePhotoUnknown": sum(r["beforePhotoStatus"] == "Unknown" for r in rows),
-        "excluded": excluded, "rows": rows,
+        "excluded": excluded, "sourceRowsByBlock": source_counts, "rows": rows,
     }
     (ROOT / "data").mkdir(exist_ok=True)
     (ROOT / "data" / "as-geotag-before-latest.json").write_text(json.dumps(data, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
