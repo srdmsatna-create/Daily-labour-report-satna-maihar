@@ -1,0 +1,37 @@
+name: Refresh SIPRI Anushravan report
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 1 * * *'
+  push:
+    paths:
+      - '.github/workflows/anushravan-refresh.yml'
+      - 'scripts_local/update_anushravan_sipri.py'
+permissions:
+  contents: write
+concurrency:
+  group: srdm-anushravan-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Fetch and verify official SIPRI Anushravan
+        run: python -u scripts_local/update_anushravan_sipri.py
+      - name: Publish verified Anushravan data only
+        run: |
+          test -s anushravan-sipri-data.js
+          git config user.name "SRDM Anushravan Updater"
+          git config user.email "srdm-anushravan@users.noreply.github.com"
+          git add anushravan-sipri-data.js
+          if git diff --cached --quiet; then
+            echo "No verified Anushravan change"
+          else
+            git commit -m "Refresh verified SIPRI Anushravan data"
+            git push
+          fi
