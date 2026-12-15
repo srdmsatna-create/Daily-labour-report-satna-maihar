@@ -172,8 +172,14 @@ def setup_search(page, block):
                             ("#ContentPlaceHolder1_ddl_dist", "SATNA"),
                             ("#ContentPlaceHolder1_ddl_blk", block),
                             ("#ContentPlaceHolder1_ddlFin_year", FY)):
-        page.locator(selector).select_option(label=label, timeout=30000)
-        page.wait_for_timeout(900)
+        control = page.locator(selector)
+        control.wait_for(state="visible", timeout=30000)
+        control.select_option(label=label, timeout=30000)
+        page.wait_for_load_state("domcontentloaded", timeout=30000)
+        page.wait_for_timeout(1200)
+        selected = clean(control.locator("option:checked").inner_text())
+        if clean(label).upper() not in selected.upper():
+            raise RuntimeError(f"Official dropdown did not select {label}: selected={selected!r}")
     page.locator("#ContentPlaceHolder1_Button1").click(timeout=30000)
     page.wait_for_timeout(1200)
 
@@ -216,9 +222,15 @@ def main():
             if cookies: context.add_cookies(cookies)
             search, detail, gallery = context.new_page(), context.new_page(), context.new_page()
             for block in BLOCKS:
-                print("Search " + block, flush=True)
-                setup_search(search, block)
-                works = extract_work_rows(search)
+                works = []
+                for block_attempt in range(1, 4):
+                    print(f"Search {block} (attempt {block_attempt}/3)", flush=True)
+                    setup_search(search, block)
+                    works = extract_work_rows(search)
+                    if works:
+                        break
+                    print(f"  no rows for {block}; refreshing dependent dropdowns", flush=True)
+                    search.wait_for_timeout(1200 * block_attempt)
                 source_counts[block] = len(works)
                 print("  official rows: " + str(len(works)), flush=True)
                 for work in works:
