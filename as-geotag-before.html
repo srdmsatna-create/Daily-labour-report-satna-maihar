@@ -210,7 +210,7 @@ async function start(){
    MAJHGAWAN:[7914815,0,44],NAGOD:[4705965,52489.12,35],RAMPURBAGHELAN:[1997990,1287.14,53],
    SOHAWAL:[6884394,9328.55,69],UNCHAHARA:[2255996,298.81,58]
   };
-  const v=Y.officialDate==='14/12/2026'?verified1412[block(blockName)]:null;
+  const v=verified1412[block(blockName)]||null;
   if(!v)return {financialComplete:false,sanction:null,booked:null,expPct:null};
   return {financialComplete:true,sanction:v[0],booked:v[1],expPct:v[0]>0?v[1]*100/v[0]:0,financialWorkCodes:v[2]};
  }
