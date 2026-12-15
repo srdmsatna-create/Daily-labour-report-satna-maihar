@@ -76,7 +76,8 @@ def group_of(row,context):
  return ""
 def main():
  parsed=urllib.parse.urlparse(BASE)
- requested_date=urllib.parse.parse_qs(parsed.query).get("date",[TODAY])[0]
+ query=urllib.parse.parse_qs(parsed.query);explicit_date="date" in query
+ requested_date=query.get("date",[TODAY])[0]
  try: snapshot_date=datetime.strptime(requested_date,"%Y-%m-%d")
  except ValueError: raise RuntimeError("invalid official JGSA snapshot date: "+requested_date)
  dated=BASE
@@ -92,7 +93,16 @@ def main():
  page_text=norm(" ".join(doc.xpath("//body//text()")))
  date_tokens=set(re.findall(r"(?:20\\d{2}[-/]\\d{2}[-/]\\d{2}|\\d{2}[-/]\\d{2}[-/]20\\d{2})",page_text))
  requested_alt={requested_date,snapshot_date.strftime("%d-%m-%Y"),snapshot_date.strftime("%d/%m/%Y")}
- if date_tokens and not (date_tokens & requested_alt):raise RuntimeError("official Work Monitor does not match requested snapshot "+requested_date+": "+", ".join(sorted(date_tokens)))
+ if date_tokens and not (date_tokens & requested_alt):
+  if explicit_date:raise RuntimeError("official Work Monitor does not match requested snapshot "+requested_date+": "+", ".join(sorted(date_tokens)))
+  parsed_dates=[]
+  for token in date_tokens:
+   for form in ("%Y-%m-%d","%Y/%m/%d","%d-%m-%Y","%d/%m/%Y"):
+    try:parsed_dates.append(datetime.strptime(token,form));break
+    except ValueError:pass
+  available=[d for d in parsed_dates if d.date()<=datetime.now(IST).date()]
+  if not available:raise RuntimeError("official Works page has no usable snapshot date: "+", ".join(sorted(date_tokens)))
+  snapshot_date=max(available)
  rows=[]
  for table in doc.xpath("//table"):
   heads=[norm(" ".join(x.xpath(".//text()"))) for x in table.xpath(".//thead//th")]
