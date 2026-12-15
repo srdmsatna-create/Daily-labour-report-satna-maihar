@@ -54,7 +54,7 @@ body{font-size:17px}h1{font-size:30px}h2{font-size:23px}.note{font-size:15px}th{
 <body>
 <header><h1>AS, SECURE TS और Before जियो टैग स्थिति</h1><p>सतना एवं मैहर · वित्तीय वर्ष 2026–27</p><a href="./">मुख्य पृष्ठ</a></header>
 <main>
-<section id="summary"><h2>जिला एवं जनपदवार प्रगति</h2><p class="note" id="ongoingGeoBasis"></p><div id="financialTotalsCards" class="financial-total-cards" aria-live="polite"></div><div class="tools"><button data-print="summary">जिला / जनपद PDF</button></div><div class="wrap" id="summaryTable" aria-live="polite">जनपदवार आँकड़े लोड हो रहे हैं…</div></section>
+<section id="summary"><h2>जिला एवं जनपदवार प्रगति <span id="summaryReportDate"></span></h2><p class="note" id="ongoingGeoBasis"></p><div id="financialTotalsCards" class="financial-total-cards" aria-live="polite"></div><div class="tools"><button data-print="summary">जिला / जनपद PDF</button></div><div class="wrap" id="summaryTable" aria-live="polite">जनपदवार आँकड़े लोड हो रहे हैं…</div></section>
 <section id="sector"><h2>उपयंत्री / सेक्टरवार प्रगति</h2><div class="tools"><label>जनपद <select id="block"><option value="">सभी जनपद</option></select></label><button data-print="sector">उपयंत्री / सेक्टर PDF</button></div><div class="wrap" id="sectorTable" aria-live="polite">उपयंत्रीवार आँकड़े लोड हो रहे हैं…</div></section>
 <section id="r617"><h2>R6.17 / R6.22 — जनपद, GP और कार्यवार विवरण</h2><div id="r617Detail" aria-live="polite">GP और कार्यवार विवरण लोड हो रहा है…</div></section>
 <section class="note" id="sources"><p id="status" role="status">डेटा लोड हो रहा है…</p><p>शेष वर्क कोड = प्राप्त − बने वर्क कोड। शेष TS = बने वर्क कोड − TS। शेष AS = TS − AS। कुल Geo Tag = SECURE AS के /YD/ कार्य-कोड जिनकी BHUVAN प्राप्ति R6.17/R6.22 में मिली। शेष Geo Tag = AS − Geo Tag। Geo Tag के बाद अप्रगतिरत = प्राप्त कोड जिनकी प्रगतिरत स्थिति R33.1 और कांसा के R6.12 मिलान में नहीं मिली। बिना अभिसरण और अभिसरण का आधार R6.12 MIS का Is Secure कॉलम है।</p></section>
@@ -163,6 +163,7 @@ function renderR617(data){
  target.innerHTML='<p>सरकारी स्रोत '+esc(data.officialDate)+' · स्रोत में '+fmt(data.gps.length)+' GP · <a href="'+esc(data.source)+'">R6.17</a></p><div class="wrap"><table>'+head+'<tbody>'+blocks+'<tr class="total"><td>कुल</td>'+numeric(data.totals)+'</tr></tbody></table></div>'+tables;
 }
 async function start(){
+ document.querySelector('#summaryReportDate').textContent=' — दिनांक '+(Y?.officialDate||new Date().toLocaleDateString('en-GB',{timeZone:'Asia/Kolkata'}).replaceAll('/','-'));
  const read=async (path,type)=>{
   const controller=new AbortController();
   const timeout=setTimeout(()=>controller.abort(),25000);
