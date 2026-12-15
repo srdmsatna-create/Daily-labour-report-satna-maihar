@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"data"/"jgsa3-official-works-latest.json"
 IST=ZoneInfo("Asia/Kolkata")
 TODAY=datetime.now(IST).strftime("%Y-%m-%d")
-BASE=os.environ.get("JGSA3_WORK_MONITOR_URL","https://jgsa.nregsmp.org/work-monitor.php").strip()
+BASE=os.environ.get("JGSA3_WORK_MONITOR_URL","https://jgsa.nregsmp.org/works.php?district=1712").strip()
 OLD=re.compile(r"pre[ -]?abhiyaan|pre[ -]?abhiyan|old works?|पूर्व.?अभियान",re.I)
 NEW=re.compile(r"new works?|current jgsa ?3(?:\.0)?|नए कार्य|वर्तमान.*3(?:\.0)?",re.I)
 BAD=re.compile(r"jgsa ?2(?:\.0)?|jsjb ?2(?:\.0)?",re.I)
@@ -51,6 +51,10 @@ def group_of(row,context):
  if NEW.search(text):return "CURRENT_JGSA3"
  return ""
 def main():
+ parsed=urllib.parse.urlparse(BASE)
+ requested_date=urllib.parse.parse_qs(parsed.query).get("date",[TODAY])[0]
+ try: snapshot_date=datetime.strptime(requested_date,"%Y-%m-%d")
+ except ValueError: raise RuntimeError("invalid official JGSA snapshot date: "+requested_date)
  dated=BASE
  sep="&" if "?" in dated else "?"
  if "date=" not in dated:dated+=sep+urllib.parse.urlencode({"date":TODAY})
@@ -63,8 +67,8 @@ def main():
  doc=html.fromstring(body)
  page_text=norm(" ".join(doc.xpath("//body//text()")))
  date_tokens=set(re.findall(r"(?:20\\d{2}[-/]\\d{2}[-/]\\d{2}|\\d{2}[-/]\\d{2}[-/]20\\d{2})",page_text))
- today_alt={TODAY,datetime.now(IST).strftime("%d-%m-%Y"),datetime.now(IST).strftime("%d/%m/%Y")}
- if date_tokens and not (date_tokens & today_alt):raise RuntimeError("official Work Monitor is not current-day JGSA 3.0: "+", ".join(sorted(date_tokens)))
+ requested_alt={requested_date,snapshot_date.strftime("%d-%m-%Y"),snapshot_date.strftime("%d/%m/%Y")}
+ if date_tokens and not (date_tokens & requested_alt):raise RuntimeError("official Work Monitor does not match requested snapshot "+requested_date+": "+", ".join(sorted(date_tokens)))
  rows=[]
  for table in doc.xpath("//table"):
   heads=[norm(" ".join(x.xpath(".//text()"))) for x in table.xpath(".//thead//th")]
@@ -102,7 +106,7 @@ def main():
  groups={r["list"] for r in rows}
  if groups!={"PRE_ABHIYAN","CURRENT_JGSA3"}:raise RuntimeError("both official Pre-Abhiyan and New Work lists were not returned")
  if not any(r["code"] for r in rows):raise RuntimeError("official Work Monitor rows have no work codes")
- data={"verified":True,"campaign":"JGSA 3.0","officialDate":datetime.now(IST).strftime("%d-%m-%Y"),"fetchedAt":datetime.now(IST).isoformat(),"source":url,"sourceLabel":"Official JGSA 3.0 Work Monitor — explicit Pre-Abhiyan and New Work groups","rows":rows}
+ data={"verified":True,"campaign":"JGSA 3.0","officialDate":snapshot_date.strftime("%d-%m-%Y"),"fetchedAt":datetime.now(IST).isoformat(),"source":url,"sourceLabel":"Official JGSA 3.0 Works — explicit Pre-Abhiyan and New Work groups","rows":rows}
  OUT.parent.mkdir(parents=True,exist_ok=True);tmp=OUT.with_suffix(".tmp")
  tmp.write_text(json.dumps(data,ensure_ascii=False,separators=(",",":")),encoding="utf-8");tmp.replace(OUT)
  print("SUCCESS: official JGSA 3.0 works",sum(r["list"]=="PRE_ABHIYAN" for r in rows),"Pre-Abhiyan and",sum(r["list"]=="CURRENT_JGSA3" for r in rows),"New")
