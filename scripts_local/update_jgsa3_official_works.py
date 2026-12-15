@@ -21,10 +21,32 @@ def norm(v): return " ".join(str(v or "").split())
 def key(v): return re.sub(r"[^a-z0-9]+","",norm(v).lower())
 def get(url):
  req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/128 Safari/537.36","Accept":"text/html,application/xhtml+xml"})
- with urllib.request.urlopen(req,timeout=180) as r:
-  body=r.read()
-  if r.status!=200 or len(body)<500: raise RuntimeError("official JGSA Work Monitor returned an empty response")
-  return body
+ try:
+  with urllib.request.urlopen(req,timeout=180) as r:
+   body=r.read()
+   if r.status!=200 or len(body)<500: raise RuntimeError("official JGSA Works returned an empty response")
+   return body
+ except Exception as direct_error:
+  # The official server may reject urllib/HTTP2 while the same URL opens in
+  # Chrome. Daily BAT therefore retries through the user's installed browser.
+  try:
+   from playwright.sync_api import sync_playwright
+   with sync_playwright() as p:
+    browser=None
+    for channel in ("chrome","msedge",None):
+     try:
+      browser=p.chromium.launch(headless=True,**({"channel":channel} if channel else {}));break
+     except Exception:continue
+    if browser is None:raise RuntimeError("Chrome/Edge launch failed")
+    page=browser.new_page(viewport={"width":1920,"height":1080})
+    response=page.goto(url,wait_until="networkidle",timeout=180000)
+    if response and response.status>=400:raise RuntimeError("browser HTTP "+str(response.status))
+    page.wait_for_selector("table",timeout=120000)
+    body=page.content().encode("utf-8");browser.close()
+    if len(body)<500:raise RuntimeError("browser returned empty JGSA Works page")
+    return body
+  except Exception as browser_error:
+   raise RuntimeError("direct fetch failed ("+str(direct_error)+"); Chrome fallback failed ("+str(browser_error)+")")
 def pick(row,*names):
  d={key(k):v for k,v in row.items()}
  for n in names:
@@ -46,7 +68,7 @@ def table_context(table):
   node=parent
  return norm(" ".join(bits))
 def group_of(row,context):
- explicit=pick(row,"Group","List","Component","Work Group","Campaign Component","अभियान घटक","कार्य समूह")
+ explicit=pick(row,"Kind","Group","List","Component","Campaign Component","अभियान घटक","कार्य समूह")
  text=explicit+" "+context
  if BAD.search(text):return ""
  if OLD.search(text):return "PRE_ABHIYAN"
@@ -91,24 +113,34 @@ def main():
    if status not in ELIGIBLE_STATUS:continue
    scheme_scope=pick(row,"VB-G RAM G Category","Scheme Category","Work Category Group","योजना श्रेणी")
    if scheme_scope and not WATER_SCOPE.search(scheme_scope):continue
+   work_cell=pick(row,"Work","Work Name","कार्य")
    code=pick(row,"Work Code","कार्य कोड","Code")
+   if not code:
+    match=re.search(r"\b\d{10,}/[A-Z]{2}/(?:VB|MGNREGS)/[A-Z]{2}/\d+\b",work_cell,re.I)
+    code=match.group(0) if match else ""
+   janpad=pick(row,"Block","Janpad","जनपद","ब्लॉक").upper()
    district=pick(row,"District","जिला").upper()
+   if not district:district="MAIHAR" if janpad in {"AMARPATAN","MAIHAR","RAMNAGAR"} else "SATNA"
    if district not in {"SATNA","MAIHAR"}:continue
+   sanctioned=number(pick(row,"Sanctioned (₹L)","Sanctioned ₹L","Sanction Cost","Total Sanction","Sanctioned Amount","स्वीकृत राशि"))
+   spent=number(pick(row,"Spent (₹L)","Spent ₹L","Total Booked","Booked Amount","Expenditure"))
+   if any("₹L" in h or "₹ L" in h for h in heads):sanctioned*=100000;spent*=100000
    rows.append({
     "code":code,"district":district,
-    "janpad":pick(row,"Block","Janpad","जनपद","ब्लॉक").upper(),
+    "janpad":janpad,
     "panchayat":pick(row,"Gram Panchayat","GP","ग्राम पंचायत"),
     "engineer":pick(row,"Sub Engineer","Engineer","उपयंत्री") or "Unmapped",
-    "workType":pick(row,"Work Type","Type of Work","कार्य प्रकार","Category") or "Unmapped",
+    "workName":re.sub(re.escape(code)+r".*$","",work_cell,flags=re.I).strip() if code else work_cell,
+    "workType":pick(row,"Work group","Work Type","Type of Work","कार्य प्रकार","Category") or "Unmapped",
     "status":status,
     "startDate":pick(row,"Work Start Date","Start Date","कार्य प्रारंभ दिनांक"),
     "takenUpDate":pick(row,"Taken Up Date","Work Taken Up Date","लिया गया दिनांक"),
-    "list":group,"sanction":number(pick(row,"Sanction Cost","Total Sanction","Sanctioned Amount","स्वीकृत राशि")),
+    "list":group,"sanction":sanctioned,
     "wageSanction":number(pick(row,"Wage Sanction","Labour Sanction")),
     "materialSanction":number(pick(row,"Material Sanction")),
     "bookedWage":number(pick(row,"Booked Wage","Wage Expenditure")),
     "bookedMaterial":number(pick(row,"Booked Material","Material Expenditure")),
-    "booked":number(pick(row,"Total Booked","Booked Amount","Expenditure"))
+    "booked":spent
    })
  if not rows:raise RuntimeError("official page did not expose explicit JGSA 3.0 Old/New work groups; previous verified snapshot retained")
  groups={r["list"] for r in rows}
