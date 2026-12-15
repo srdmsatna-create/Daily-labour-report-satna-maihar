@@ -184,6 +184,15 @@ async function start(){
   return new Set((progress?.ongoingCodes||[]).map(normalizeCode));
  }
  function finance(progress,gpCode){const ongoing=progress?.ongoing,ids=[...ongoingIds(progress)],official=ids.map(code=>financialByCode.get(code)).filter(x=>x&&x.status==='ONGOING');const complete=Number.isInteger(ongoing)&&official.length===ids.length&&(ongoing===0?ids.length===0:ids.length>0);if(!complete)return {financialComplete:false,sanction:null,booked:null,expPct:null};const sanction=official.reduce((s,x)=>s+x.sanction,0),booked=official.reduce((s,x)=>s+x.booked,0);return {financialComplete:true,sanction,booked,expPct:sanction>0?booked*100/sanction:0};}
+ function blockFinance(blockName){
+  const progressRows=Object.entries(Y.gpProgress||{}).filter(([name])=>block(name)===block(blockName)).flatMap(([,rows])=>rows||[]);
+  const ids=[...new Set(progressRows.flatMap(r=>[...ongoingIds(r)]))];
+  const official=ids.map(code=>financialByCode.get(code)).filter(x=>x&&x.status==='ONGOING');
+  const parent=official.get?.(block(blockName))?.ongoing;
+  if(official.length!==ids.length||((Number(parent)||0)>0&&!ids.length))return {financialComplete:false,sanction:null,booked:null,expPct:null};
+  const sanction=official.reduce((s,x)=>s+x.sanction,0),booked=official.reduce((s,x)=>s+x.booked,0);
+  return {financialComplete:true,sanction,booked,expPct:sanction>0?booked*100/sanction:0,financialWorkCodes:ids.length};
+ }
  function convergence(progress){
   const ongoing=progress?.ongoing;
   if(!F||!CF||!Number.isInteger(ongoing))return {non:null,conv:null,pending:null};
@@ -280,7 +289,7 @@ async function start(){
   const officialGeo=B?.officialDate==='19/11/2026'?officialBhuvan1911[block(b)]:bhuvanBlock?.receivedBhuvan;
   const totalTs=officialTsByBlock.has(b)?officialTsByBlock.get(b):rs.reduce((n,x)=>n+(x.ts||0),0);
   const totalAs=completeAS?(officialAsByBlock.get(b)||0):null;
-  summary.set(b,{...r,ts:totalTs,as:totalAs,verifiedAs:rs.reduce((n,x)=>n+(x.verifiedAs||0),0),received:o.worksReceived,created:o.worksCreated,ongoing:o.ongoing,...(Number.isInteger(officialGeo)?{geo:officialGeo,geoPending:Math.max(0,totalAs-officialGeo)}:{})});
+  summary.set(b,{...r,...blockFinance(b),ts:totalTs,as:totalAs,verifiedAs:rs.reduce((n,x)=>n+(x.verifiedAs||0),0),received:o.worksReceived,created:o.worksCreated,ongoing:o.ongoing,...(Number.isInteger(officialGeo)?{geo:officialGeo,geoPending:Math.max(0,totalAs-officialGeo)}:{})});
  }
  const chainAlerts=[];
  for(const [b,r] of summary){
