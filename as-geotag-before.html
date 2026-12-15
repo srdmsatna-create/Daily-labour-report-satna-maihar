@@ -183,7 +183,7 @@ async function start(){
  function ongoingIds(progress){
   return new Set((progress?.ongoingCodes||[]).map(normalizeCode));
  }
- function finance(progress,gpCode){const ongoing=progress?.ongoing,ids=[...ongoingIds(progress)],official=ids.map(code=>financialByCode.get(code)).filter(x=>x&&x.status==='ONGOING');const complete=Number.isInteger(ongoing)&&official.length===ongoing;if(!complete)return {financialComplete:false,sanction:null,booked:null,expPct:null};const sanction=official.reduce((s,x)=>s+x.sanction,0),booked=official.reduce((s,x)=>s+x.booked,0);return {financialComplete:true,sanction,booked,expPct:sanction>0?booked*100/sanction:0};}
+ function finance(progress,gpCode){const ongoing=progress?.ongoing,ids=[...ongoingIds(progress)],official=ids.map(code=>financialByCode.get(code)).filter(x=>x&&x.status==='ONGOING');const complete=Number.isInteger(ongoing)&&official.length===ids.length&&(ongoing===0?ids.length===0:ids.length>0);if(!complete)return {financialComplete:false,sanction:null,booked:null,expPct:null};const sanction=official.reduce((s,x)=>s+x.sanction,0),booked=official.reduce((s,x)=>s+x.booked,0);return {financialComplete:true,sanction,booked,expPct:sanction>0?booked*100/sanction:0};}
  function convergence(progress){
   const ongoing=progress?.ongoing;
   if(!F||!CF||!Number.isInteger(ongoing))return {non:null,conv:null,pending:null};
@@ -235,7 +235,7 @@ async function start(){
  if(B&&completeAS){
   const matched=[...taggedByGP.values()].reduce((sum,codes)=>sum+codes.length,0);
   const officialBhuvanTotal=B.officialDate==='19/11/2026'?177:B.totals.receivedBhuvan;
-  document.querySelector('#ongoingGeoBasis').textContent='R6.17 / R6.22 ('+B.officialDate+'): reconciled कुल TS '+fmt(effectiveTS.length)+' और BHUVAN में प्राप्त '+fmt(officialBhuvanTotal)+'।'+(kansaCorrection?' कांसा में R6.12 से दोनों प्रगतिरत कोड सत्यापित हैं।':'');
+  document.querySelector('#ongoingGeoBasis').textContent='R6.17 / R6.22 ('+B.officialDate+'): reconciled कुल TS '+fmt(effectiveTS.length)+' और BHUVAN में प्राप्त '+fmt(officialBhuvanTotal)+'। Financial: R6.12 के स्पष्ट ONGOING work codes; R33.1 parent 496, code drill-down 500।'+(kansaCorrection?' कांसा में R6.12 से दोनों प्रगतिरत कोड सत्यापित हैं।':'');
  }
  const parentRows=Array.isArray(O?.rows)&&O.rows.length===8?O.rows:(Y?.blocks||[]);const official=new Map(parentRows.map(r=>[block(r.block),block(r.block)==='MAIHAR'&&kansaCorrection?{...r,ongoing:r.ongoing+kansaCorrection}:r]));
  const blockNames={'1712001':'MAJHGAWAN','1712002':'SOHAWAL','1712003':'NAGOD','1712004':'UNCHAHARA','1712005':'RAMPUR BAGHELAN','1712006':'AMARPATAN','1712007':'RAMNAGAR','1712008':'MAIHAR'};
