@@ -18,13 +18,13 @@ tbody td{height:33px;vertical-align:middle}
 thead th{background:var(--head,#133e69);vertical-align:middle}
 thead th:nth-last-child(-n+3){background:var(--head,#133e69)}
 @media print{tbody td{height:0;min-height:0}th,td{line-height:1.12}}
-.financial-total-cards{display:grid;grid-template-columns:repeat(4,minmax(190px,1fr));gap:10px;margin:10px 0 14px}
+.financial-total-cards{display:grid;grid-template-columns:repeat(3,minmax(220px,1fr));gap:10px;margin:10px 0 14px}
 .financial-total-card{border:2px solid #17633a;border-radius:10px;padding:11px 12px;background:#f5fbf7;font-weight:900}
 .financial-total-card h3{margin:0 0 7px;font-size:18px;color:#143d2a}
 .financial-total-card p{margin:3px 0;font-size:17px}.financial-total-card strong{font-size:21px}
 .financial-total-card.maihar{background:#d9efff;border-color:#17699a}.financial-total-card.satna{background:#fff0c7;border-color:#a86600}.financial-total-card.combined{background:#d8ead8;border-color:#17633a}
 @media(max-width:900px){.financial-total-cards{grid-template-columns:repeat(2,minmax(160px,1fr))}}
-@media print{.financial-total-cards{grid-template-columns:repeat(4,1fr)}.financial-total-card,.financial-total-card.maihar,.financial-total-card.satna,.financial-total-card.combined{background:#fff!important;color:#000!important;border-color:#000!important}}
+@media print{.financial-total-cards{grid-template-columns:repeat(3,1fr)}.financial-total-card,.financial-total-card.maihar,.financial-total-card.satna,.financial-total-card.combined{background:#fff!important;color:#000!important;border-color:#000!important}}
 tbody tr.district-maihar{background:#d9efff!important;color:#103f63}
 tbody tr.district-satna{background:#fff0c7!important;color:#5a3700}
 tbody tr.district-maihar td,tbody tr.district-satna td{font-weight:950!important;border-top:3px solid currentColor;border-bottom:2px solid currentColor}
@@ -328,7 +328,6 @@ async function start(){
  const maiharTotal=aggregate(groups[0][1].map(b=>summary.get(b)));
  const satnaTotal=aggregate(groups[1][1].map(b=>summary.get(b)));
  const cardData=[
-  ['MAJHGAWAN',summary.get('MAJHGAWAN'),''],
   ['Maihar जिला योग',maiharTotal,'maihar'],
   ['Satna जिला योग',satnaTotal,'satna'],
   ['दोनों जिलों का संयुक्त कुल',all,'combined']
