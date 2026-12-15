@@ -14,6 +14,8 @@ BASE=os.environ.get("JGSA3_WORK_MONITOR_URL","https://jgsa.nregsmp.org/works.php
 OLD=re.compile(r"pre[ -]?abhiyaan|pre[ -]?abhiyan|old works?|पूर्व.?अभियान",re.I)
 NEW=re.compile(r"new works?|current jgsa ?3(?:\.0)?|नए कार्य|वर्तमान.*3(?:\.0)?",re.I)
 BAD=re.compile(r"jgsa ?2(?:\.0)?|jsjb ?2(?:\.0)?",re.I)
+ELIGIBLE_STATUS={"ONGOING","COMPLETED","PHYSICALLY COMPLETED"}
+WATER_SCOPE=re.compile(r"category\s*1|water.?related works? for water security|जल.*सुरक्षा",re.I)
 
 def norm(v): return " ".join(str(v or "").split())
 def key(v): return re.sub(r"[^a-z0-9]+","",norm(v).lower())
@@ -85,6 +87,10 @@ def main():
    if not group:continue
    joined=" ".join(cells)
    if BAD.search(joined):continue
+   status=pick(row,"Status","Work Status","कार्य स्थिति").upper()
+   if status not in ELIGIBLE_STATUS:continue
+   scheme_scope=pick(row,"VB-G RAM G Category","Scheme Category","Work Category Group","योजना श्रेणी")
+   if scheme_scope and not WATER_SCOPE.search(scheme_scope):continue
    code=pick(row,"Work Code","कार्य कोड","Code")
    district=pick(row,"District","जिला").upper()
    if district not in {"SATNA","MAIHAR"}:continue
@@ -94,7 +100,9 @@ def main():
     "panchayat":pick(row,"Gram Panchayat","GP","ग्राम पंचायत"),
     "engineer":pick(row,"Sub Engineer","Engineer","उपयंत्री") or "Unmapped",
     "workType":pick(row,"Work Type","Type of Work","कार्य प्रकार","Category") or "Unmapped",
-    "status":pick(row,"Status","कार्य स्थिति").upper(),
+    "status":status,
+    "startDate":pick(row,"Work Start Date","Start Date","कार्य प्रारंभ दिनांक"),
+    "takenUpDate":pick(row,"Taken Up Date","Work Taken Up Date","लिया गया दिनांक"),
     "list":group,"sanction":number(pick(row,"Sanction Cost","Total Sanction","Sanctioned Amount","स्वीकृत राशि")),
     "wageSanction":number(pick(row,"Wage Sanction","Labour Sanction")),
     "materialSanction":number(pick(row,"Material Sanction")),
@@ -106,7 +114,7 @@ def main():
  groups={r["list"] for r in rows}
  if groups!={"PRE_ABHIYAN","CURRENT_JGSA3"}:raise RuntimeError("both official Pre-Abhiyan and New Work lists were not returned")
  if not any(r["code"] for r in rows):raise RuntimeError("official Work Monitor rows have no work codes")
- data={"verified":True,"campaign":"JGSA 3.0","officialDate":snapshot_date.strftime("%d-%m-%Y"),"fetchedAt":datetime.now(IST).isoformat(),"source":url,"sourceLabel":"Official JGSA 3.0 Works — explicit Pre-Abhiyan and New Work groups","rows":rows}
+ data={"verified":True,"campaign":"JGSA 3.0","campaignStart":"2026-11-15","campaignEnd":"2027-06-30","officialDate":snapshot_date.strftime("%d-%m-%Y"),"fetchedAt":datetime.now(IST).isoformat(),"source":url,"sourceLabel":"Official JGSA 3.0 Works — explicit Pre-Abhiyan and New Work groups","eligibility":"VB-G RAM G Category 1 water-security works; Ongoing, Completed or Physically Completed only","preAbhiyanBasis":"Fixed official list: Ongoing on 14-11-2026 plus works started 08-11-2026 to 14-11-2026","newWorksBasis":"Other official works taken up during JGSA 3.0 from 15-11-2026","budgetExpenditureExclusions":["Gully Plug","Recharge Pit","Retaining Wall","Loose Boulder Structure"],"rows":rows}
  OUT.parent.mkdir(parents=True,exist_ok=True);tmp=OUT.with_suffix(".tmp")
  tmp.write_text(json.dumps(data,ensure_ascii=False,separators=(",",":")),encoding="utf-8");tmp.replace(OUT)
  print("SUCCESS: official JGSA 3.0 works",sum(r["list"]=="PRE_ABHIYAN" for r in rows),"Pre-Abhiyan and",sum(r["list"]=="CURRENT_JGSA3" for r in rows),"New")
