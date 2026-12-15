@@ -111,7 +111,7 @@ def load_finance():
             def amount(name):
                 try:return float(str(row.get(name) or 0).replace(',',''))
                 except ValueError:return 0.0
-            out[code]={'sanction':amount('Total Sanction (Rs)'),'booked':amount('Booked Since Inception Wages (Rs)')+amount('Booked Since Inception Material (Rs)')}
+            out[code]={'sanction':amount('Total Sanction (Rs)'),'booked':amount('Booked Since Inception Wages (Rs)')+amount('Booked Since Inception Material (Rs)'),'status':str(row.get('Work Status') or '').strip().upper()}
     return out
 
 def aggregate(blocks, details, mapping, finance):
@@ -137,8 +137,8 @@ def aggregate(blocks, details, mapping, finance):
             if k not in master:raise RuntimeError('Received GP has no exact engineer mapping: '+str(k))
             a=sums[(b,master[k])];a['gpReceived']+=1;a['worksReceived']+=r['worksReceived'];a['worksCreated']+=r['worksCreated'];a['ongoing']+=r.get('ongoing',0)
             codes=sorted(set(str(code).strip().upper() for code in r.get('ongoingCodes',[]) if str(code).strip()))
-            matched=[finance[code] for code in codes if code in finance]
-            if len(codes)!=r.get('ongoing',0) or len(matched)!=len(codes):a['financialComplete']=False
+            matched=[finance[code] for code in codes if code in finance and finance[code].get('status')=='ONGOING']
+            if len(matched)!=len(codes) or (r.get('ongoing',0)>0 and not codes):a['financialComplete']=False
             else:
                 a['sanction']+=sum(x['sanction'] for x in matched);a['booked']+=sum(x['booked'] for x in matched);a['financialWorkCodes']+=len(codes)
             if 'yetToStart' not in r or a['yetToStart'] is None:a['yetToStart']=None
