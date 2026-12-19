@@ -10,12 +10,14 @@ function jgsaDistrict(j){return ['AMARPATAN','MAIHAR','RAMNAGAR'].includes(jgsaB
 function jgsaOfficialRows(mon){const a=Array.isArray(mon&&mon.rows)?mon.rows:[],s=new Set(a.map(r=>r.list));return mon&&mon.verified===true&&mon.campaign==='JGSA 3.0'&&s.size===2&&s.has('PRE_ABHIYAN')&&s.has('CURRENT_JGSA3')&&a.every(r=>r.officialSource==='JGSA3_WORK_MONITOR')?a:[];}
 const JGSA_ASC=(new URLSearchParams(location.search).get('order')||'desc').toLowerCase()==='asc';
 const JGSA_JANPAD_FILTER=jgsaNorm(new URLSearchParams(location.search).get('janpad')||'ALL');
+const JGSA_LIVE_COMPLETE=(()=>{const d=window.JGSA3_LIVE||{};return d.verified===true&&Array.isArray(d.block?.rows)&&d.block.rows.length===8&&Array.isArray(d.gp?.rows)&&d.gp.rows.length===695})();
 /* Official ranks can contain a movement marker such as "86▲8" or "31▼2".
    Parse only the leading rank; Number("86▲8") is NaN and used to blank slides. */
 function jgsaRank(v){const m=String(v??'').replace(/,/g,'').match(/^\s*(\d+(?:\.\d+)?)/);return m?Number(m[1]):NaN;}
 
 (function(){
   const live=window.JGSA3_LIVE||{}, monitor=window.JGSA3_WORK_MONITOR||{},scope=document.body.dataset.pptScope||'COMBINED';
+  if(!JGSA_LIVE_COMPLETE){for(const id of ['rankSlides','topBottomSlides','currentFinancial','engineerScore','engineerFinancial']){const el=document.getElementById(id);if(el)el.textContent='रिपोर्ट रोकी गई: पूरी official JGSA 3.0 ranking में 8 जनपद और 695 GP उपलब्ध नहीं हैं। पुरानी/अधूरी PPT प्रदर्शित नहीं की गई।'}return;}
   const money=v=>Number(v||0).toLocaleString('en-IN',{maximumFractionDigits:0});
   const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const table=(headers,rows)=>'<table style="width:100%;border-collapse:collapse;font-size:15px"><thead><tr>'+headers.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td style="border:1px solid #9ab;padding:5px">'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
@@ -98,6 +100,7 @@ function jgsaRank(v){const m=String(v??'').replace(/,/g,'').match(/^\s*(\d+(?:\.
 /* Cluster-wise and GP-wise Sub Engineer ranking slides. */
 (function(){
  const live=window.JGSA3_LIVE||{},map=(window.JGSA_ENGINEER_CLUSTER_MAP||{}).rows||[],gp=live.gp||{},h=gp.headers||[],raw=gp.rows||[];
+ if(!JGSA_LIVE_COMPLETE)return;
  const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),norm=v=>String(v??'').trim().toUpperCase(),ix=re=>h.findIndex(x=>re.test(String(x)));
  const ni=ix(/gp|panchayat|ग्राम पंचायत|पंचायत/i),ri=ix(/rank|रैंक/i),ci0=ix(/composite|total score|कुल अंक|समग्र/i),ci=ci0>=0?ci0:ix(/^score$|^marks$|स्कोर/i);
  if(!live.verified||ni<0||ci<0||!map.length)return;
@@ -117,6 +120,7 @@ function jgsaRank(v){const m=String(v??'').replace(/,/g,'').match(/^\s*(\d+(?:\.
    verified data objects loaded above; no score or financial value is inferred. */
 (function(){
  const live=window.JGSA3_LIVE||{}, mon=window.JGSA3_WORK_MONITOR||{}, rows=jgsaOfficialRows(mon).filter(r=>r.list==='CURRENT_JGSA3'),scope=document.body.dataset.pptScope||'COMBINED';
+ if(!JGSA_LIVE_COMPLETE)return;
  const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const num=v=>Number(v||0), money=v=>num(v).toLocaleString('en-IN',{maximumFractionDigits:0});
  const table=(h,rr)=>'<div class="table-wrap"><table><thead><tr>'+h.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rr.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
@@ -151,6 +155,7 @@ function jgsaRank(v){const m=String(v??'').replace(/,/g,'').match(/^\s*(\d+(?:\.
 /* Official JGSA 3.0 Pre-Abhiyan/Old works: never inferred from MIS names. */
 (function(){
  const mon=window.JGSA3_WORK_MONITOR||{},rows=jgsaOfficialRows(mon).filter(r=>r.list==='PRE_ABHIYAN'&&r.officialSource==='JGSA3_WORK_MONITOR');
+ if(!JGSA_LIVE_COMPLETE)return;
  if(!rows.length)return;
  const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),num=v=>Number(v||0),money=v=>num(v).toLocaleString('en-IN',{maximumFractionDigits:0});
  const groups=new Map;for(const r of rows){const k=r.district+' — '+r.janpad,x=groups.get(k)||{n:0,s:0,b:0,o:0,c:0,p:0};x.n++;x.s+=num(r.sanction);x.b+=num(r.booked);const st=String(r.status||'').toUpperCase();if(st.includes('PHYS'))x.p++;else if(st.includes('COMPLETE'))x.c++;else x.o++;groups.set(k,x)}
