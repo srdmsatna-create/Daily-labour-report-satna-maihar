@@ -90,7 +90,7 @@ def validate(group,root):
   if len(d.get('janpadRows',[]))!=8 or not d.get('engineerRows') or not d.get('detailRows'):raise ValueError('Sugam Janpad/Sub Engineer detail incomplete')
  if group=='jgsa3_official':
   d=data(root/'jgsa3-live-data.js')
-  if not d.get('verified') or d.get('officialDate')!=datetime.now(IST).strftime('%d-%m-%Y') or len(d.get('block',{}).get('rows',[]))<8:raise ValueError('Current official JGSA 3.0 block ranking required')
+  if not d.get('verified') or d.get('officialDate')!=datetime.now(IST).strftime('%d-%m-%Y') or len(d.get('block',{}).get('rows',[]))!=8 or len(d.get('gp',{}).get('rows',[]))!=695:raise ValueError('Current official JGSA 3.0 ranking requires 8 blocks and all 695 GPs')
  elif group=='jgsa3_work_monitor':
   d=data(root/'jgsa3-work-monitor-data.js');rows=d.get('rows',[])
   lists={r.get('list') for r in rows}
@@ -109,6 +109,27 @@ def validate(group,root):
   if d.get('officialDate')!=datetime.now(IST).strftime('%d/%m/%Y'):raise ValueError('Current R6.17 official date required')
   if len(rows)!=8 or {r.get('janpad') for r in rows}!=janpads or any(int(total.get(k,-1))!=sum(int(r.get(k,-1)) for r in rows) for k in fields):raise ValueError('R6.17 Janpad totals incomplete or unreconciled')
   if not d.get('gps') or not all(r.get('gpDetailReconciled') is True for r in rows):raise ValueError('R6.17 GP drill-down is incomplete')
+ elif group=='as_geotag_before':
+  today=datetime.now(IST).date()
+  report=data(root/'as-geotag-before-data.js')
+  source=data(root/'data/as-geotag-before-latest.json')
+  secure=data(root/'data/secure-ts-yuktadhara-fy2026-27.json')
+  secure_as=data(root/'data/secure-as-yuktdhara.json')
+  bhuvan=data(root/'data/r617-secure-bhuvan.json')
+  yuk=data(root/'yuktdhara-official-data.js')
+  report_date=datetime.fromisoformat(report.get('fetchedAt','')).astimezone(IST).date()
+  source_date=datetime.fromisoformat(source.get('fetchedAt','')).astimezone(IST).date()
+  ts_date=datetime.fromisoformat(secure.get('snapshotAt','')).astimezone(IST).date()
+  as_date=datetime.fromisoformat(secure_as.get('snapshotAt','')).astimezone(IST).date()
+  bhuvan_date=datetime.strptime(bhuvan.get('officialDate',''),'%d/%m/%Y').date()
+  yuk_date=datetime.strptime(yuk.get('officialDate','').replace('/','-'),'%d-%m-%Y').date()
+  if {report_date,source_date,ts_date,as_date,bhuvan_date,yuk_date}!={today}:
+   raise ValueError('AS/TS/GeoTag sources are not all current and same-date; mixed snapshot rejected')
+  rows=report.get('rows',[]);summary=report.get('janpadSummary',[])
+  if len(summary)!=8 or not rows or report.get('asAvailableCount')!=len(rows):
+   raise ValueError('AS/Before report requires all 8 Janpads and reconciled AS detail')
+  if report.get('beforePhotoAvailable',0)+report.get('beforePhotoNotAvailable',0)+report.get('beforePhotoUnknown',0)!=len(rows):
+   raise ValueError('Before GeoTag status totals do not reconcile')
  elif group=='shramik_s58_ongoing':
   from update_shramik_s58 import validate as validate_s58
   validate_s58(data(root/'shramik-s58-ongoing.js'),root)
