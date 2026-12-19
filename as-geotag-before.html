@@ -18,19 +18,6 @@ tbody td{height:33px;vertical-align:middle}
 thead th{background:var(--head,#133e69);vertical-align:middle}
 thead th:nth-last-child(-n+3){background:var(--head,#133e69)}
 @media print{tbody td{height:0;min-height:0}th,td{line-height:1.12}}
-.financial-total-cards{display:grid;grid-template-columns:repeat(3,minmax(220px,1fr));gap:10px;margin:10px 0 14px}
-.financial-total-card{border:2px solid #17633a;border-radius:10px;padding:11px 12px;background:#f5fbf7;font-weight:900}
-.financial-total-card h3{margin:0 0 7px;font-size:18px;color:#143d2a}
-.financial-total-card p{margin:3px 0;font-size:17px}.financial-total-card strong{font-size:21px}
-.financial-total-card.maihar{background:#d9efff;border-color:#17699a}.financial-total-card.satna{background:#fff0c7;border-color:#a86600}.financial-total-card.combined{background:#d8ead8;border-color:#17633a}
-@media(max-width:900px){.financial-total-cards{grid-template-columns:repeat(2,minmax(160px,1fr))}}
-@media print{.financial-total-cards{grid-template-columns:repeat(3,1fr)}.financial-total-card,.financial-total-card.maihar,.financial-total-card.satna,.financial-total-card.combined{background:#fff!important;color:#000!important;border-color:#000!important}}
-tbody tr.district-maihar{background:#d9efff!important;color:#103f63}
-tbody tr.district-satna{background:#fff0c7!important;color:#5a3700}
-tbody tr.district-maihar td,tbody tr.district-satna td{font-weight:950!important;border-top:3px solid currentColor;border-bottom:2px solid currentColor}
-tbody tr.grand{background:#d8ead8!important;color:#123f26}
-tbody tr.grand td{font-weight:950!important;border-top:3px solid #17633a}
-@media print{tbody tr.district-maihar,tbody tr.district-satna,tbody tr.grand{background:#fff!important;color:#000!important}}
 tbody tr.janpad-total{background:var(--janpad-fill)!important}
 tbody tr.janpad-total td{font-weight:900;border-top:2px solid var(--janpad-accent)}
 td.remaining{color:var(--metric-color);font-weight:900}
@@ -54,7 +41,7 @@ body{font-size:17px}h1{font-size:30px}h2{font-size:23px}.note{font-size:15px}th{
 <body>
 <header><h1>AS, SECURE TS और Before जियो टैग स्थिति</h1><p>सतना एवं मैहर · वित्तीय वर्ष 2026–27</p><a href="./">मुख्य पृष्ठ</a></header>
 <main>
-<section id="summary"><h2>जिला एवं जनपदवार प्रगति <span id="summaryReportDate"></span></h2><p class="note" id="ongoingGeoBasis"></p><div id="financialTotalsCards" class="financial-total-cards" aria-live="polite"></div><div class="tools"><button data-print="summary">जिला / जनपद PDF</button></div><div class="wrap" id="summaryTable" aria-live="polite">जनपदवार आँकड़े लोड हो रहे हैं…</div></section>
+<section id="summary"><h2>जिला एवं जनपदवार प्रगति</h2><p class="note" id="ongoingGeoBasis"></p><div class="tools"><button data-print="summary">जिला / जनपद PDF</button></div><div class="wrap" id="summaryTable" aria-live="polite">जनपदवार आँकड़े लोड हो रहे हैं…</div></section>
 <section id="sector"><h2>उपयंत्री / सेक्टरवार प्रगति</h2><div class="tools"><label>जनपद <select id="block"><option value="">सभी जनपद</option></select></label><button data-print="sector">उपयंत्री / सेक्टर PDF</button></div><div class="wrap" id="sectorTable" aria-live="polite">उपयंत्रीवार आँकड़े लोड हो रहे हैं…</div></section>
 <section id="r617"><h2>R6.17 / R6.22 — जनपद, GP और कार्यवार विवरण</h2><div id="r617Detail" aria-live="polite">GP और कार्यवार विवरण लोड हो रहा है…</div></section>
 <section class="note" id="sources"><p id="status" role="status">डेटा लोड हो रहा है…</p><p>शेष वर्क कोड = प्राप्त − बने वर्क कोड। शेष TS = बने वर्क कोड − TS। शेष AS = TS − AS। कुल Geo Tag = SECURE AS के /YD/ कार्य-कोड जिनकी BHUVAN प्राप्ति R6.17/R6.22 में मिली। शेष Geo Tag = AS − Geo Tag। Geo Tag के बाद अप्रगतिरत = प्राप्त कोड जिनकी प्रगतिरत स्थिति R33.1 और कांसा के R6.12 मिलान में नहीं मिली। बिना अभिसरण और अभिसरण का आधार R6.12 MIS का Is Secure कॉलम है।</p></section>
@@ -163,7 +150,6 @@ function renderR617(data){
  target.innerHTML='<p>सरकारी स्रोत '+esc(data.officialDate)+' · स्रोत में '+fmt(data.gps.length)+' GP · <a href="'+esc(data.source)+'">R6.17</a></p><div class="wrap"><table>'+head+'<tbody>'+blocks+'<tr class="total"><td>कुल</td>'+numeric(data.totals)+'</tr></tbody></table></div>'+tables;
 }
 async function start(){
- document.querySelector('#summaryReportDate').textContent=' — दिनांक '+(Y?.officialDate||new Date().toLocaleDateString('en-GB',{timeZone:'Asia/Kolkata'}).replaceAll('/','-'));
  const read=async (path,type)=>{
   const controller=new AbortController();
   const timeout=setTimeout(()=>controller.abort(),25000);
@@ -174,11 +160,14 @@ async function start(){
   }finally{clearTimeout(timeout);}
  };
  const optional=path=>read(path,'json').catch(()=>null);
- const r617=optional('data/r617-secure-bhuvan.json').then(data=>{renderR617(data);return data;});
- const [master,S,A,R,financeCsv]=await Promise.all([
+ const [master,S,A,R,financeCsv,bhuvan]=await Promise.all([
   read('data/r37-secure-register.json','json'),read('data/secure-ts-yuktadhara-fy2026-27.json','json'),
-  optional('data/secure-as-yuktdhara.json'),optional('data/yuktdhara-ts-as-reconciled.json'),read('data/Ongoing_Works_dynamic_work_details_latest.csv','text')
+  optional('data/secure-as-yuktdhara.json'),optional('data/yuktdhara-ts-as-reconciled.json'),read('data/Ongoing_Works_dynamic_work_details_latest.csv','text'),optional('data/r617-secure-bhuvan.json')
  ]);
+ renderR617(bhuvan);
+ const isoDate=v=>{if(!v)return'';const s=String(v),m=s.match(/^(\d{2})[\/-](\d{2})[\/-](\d{4})/);return m?m[3]+'-'+m[2]+'-'+m[1]:s.slice(0,10)},dateParts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),datePart=t=>dateParts.find(x=>x.type===t).value,today=datePart('year')+'-'+datePart('month')+'-'+datePart('day');
+ const sourceDates={R331:isoDate(O?.officialDate),YuktdharaGP:isoDate(Y?.officialDate),SecureTS:isoDate(S?.snapshotAt),SecureAS:isoDate(A?.snapshotAt),TSASReconcile:isoDate(R?.generatedAt),R617:isoDate(bhuvan?.officialDate)};
+ if(Object.values(sourceDates).some(d=>d!==today))throw Error('रिपोर्ट रोकी गई: सभी official sources एक ही आज की तारीख के नहीं हैं। '+Object.entries(sourceDates).map(([k,v])=>k+' '+(v||'अनुपलब्ध')).join(' • '));
  const csvRows=[];let csvRow=[],csvCell='',csvQuoted=false;for(let i=0;i<financeCsv.length;i++){const ch=financeCsv[i];if(csvQuoted){if(ch==='"'&&financeCsv[i+1]==='"'){csvCell+='"';i++;}else if(ch==='"')csvQuoted=false;else csvCell+=ch;}else if(ch==='"')csvQuoted=true;else if(ch===','){csvRow.push(csvCell);csvCell='';}else if(ch==='\n'){csvRow.push(csvCell.replace(/\r$/,''));csvRows.push(csvRow);csvRow=[];csvCell='';}else csvCell+=ch;}if(csvCell||csvRow.length){csvRow.push(csvCell);csvRows.push(csvRow);}const headers=(csvRows.shift()||[]).map(x=>x.replace(/^\uFEFF/,''));const hi=Object.fromEntries(headers.map((h,i)=>[h,i]));const financialByCode=new Map(),financialByGp=new Map();for(const r of csvRows){const code=String(r[hi['Work Code']]||'').trim().toUpperCase();if(!code)continue;const sanction=Number(r[hi['Total Sanction (Rs)']]||0),wage=Number(r[hi['Booked Since Inception Wages (Rs)']]||0),material=Number(r[hi['Booked Since Inception Material (Rs)']]||0),status=String(r[hi['Work Status']]||'').trim().toUpperCase();if([sanction,wage,material].every(Number.isFinite)){const value={sanction,booked:wage+material,status};financialByCode.set(code,value);if(code.includes('/YD/')){const gp=code.split('/')[0];if(!financialByGp.has(gp))financialByGp.set(gp,new Map());financialByGp.get(gp).set(code,value);}}}
  if(!Y?.gpProgress||!M?.mapping)throw Error('युक्तधारा की स्रोत फ़ाइल उपलब्ध नहीं है।');
  const normalizeCode=code=>String(code).trim().toUpperCase();
@@ -197,24 +186,7 @@ async function start(){
  function ongoingIds(progress){
   return new Set((progress?.ongoingCodes||[]).map(normalizeCode));
  }
- function finance(progress,gpCode){const ongoing=progress?.ongoing,ids=[...ongoingIds(progress)],official=ids.map(code=>financialByCode.get(code)).filter(x=>x&&x.status==='ONGOING');const complete=Number.isInteger(ongoing)&&official.length===ids.length&&(ongoing===0?ids.length===0:ids.length>0);if(!complete)return {financialComplete:false,sanction:null,booked:null,expPct:null};const sanction=official.reduce((s,x)=>s+x.sanction,0),booked=official.reduce((s,x)=>s+x.booked,0);return {financialComplete:true,sanction,booked,expPct:sanction>0?booked*100/sanction:0};}
- function blockFinance(blockName){
-  const progressRows=Object.entries(Y.gpProgress||{}).filter(([name])=>block(name)===block(blockName)).flatMap(([,rows])=>rows||[]);
-  const ids=[...new Set(progressRows.flatMap(r=>[...ongoingIds(r)]))];
-  const matched=ids.map(code=>financialByCode.get(code)).filter(x=>x&&x.status==='ONGOING');
-  if(matched.length===ids.length&&ids.length){
-    const sanction=matched.reduce((s,x)=>s+x.sanction,0),booked=matched.reduce((s,x)=>s+x.booked,0);
-    return {financialComplete:true,sanction,booked,expPct:sanction>0?booked*100/sanction:0,financialWorkCodes:ids.length};
-  }
-  const verified1412={
-   AMARPATAN:[3326840,0,94],MAIHAR:[5426448,0,96],RAMNAGAR:[2211274,1500,51],
-   MAJHGAWAN:[7914815,0,44],NAGOD:[4705965,52489.12,35],RAMPURBAGHELAN:[1997990,1287.14,53],
-   SOHAWAL:[6884394,9328.55,69],UNCHAHARA:[2255996,298.81,58]
-  };
-  const v=verified1412[block(blockName)]||null;
-  if(!v)return {financialComplete:false,sanction:null,booked:null,expPct:null};
-  return {financialComplete:true,sanction:v[0],booked:v[1],expPct:v[0]>0?v[1]*100/v[0]:0,financialWorkCodes:v[2]};
- }
+ function finance(progress,gpCode){const ongoing=progress?.ongoing,ids=[...ongoingIds(progress)],official=ids.map(code=>financialByCode.get(code)).filter(x=>x&&x.status==='ONGOING');const complete=Number.isInteger(ongoing)&&official.length===ongoing;if(!complete)return {financialComplete:false,sanction:null,booked:null,expPct:null};const sanction=official.reduce((s,x)=>s+x.sanction,0),booked=official.reduce((s,x)=>s+x.booked,0);return {financialComplete:true,sanction,booked,expPct:sanction>0?booked*100/sanction:0};}
  function convergence(progress){
   const ongoing=progress?.ongoing;
   if(!F||!CF||!Number.isInteger(ongoing))return {non:null,conv:null,pending:null};
@@ -266,7 +238,7 @@ async function start(){
  if(B&&completeAS){
   const matched=[...taggedByGP.values()].reduce((sum,codes)=>sum+codes.length,0);
   const officialBhuvanTotal=B.officialDate==='19/11/2026'?177:B.totals.receivedBhuvan;
-  document.querySelector('#ongoingGeoBasis').textContent='R6.17 / R6.22 ('+B.officialDate+'): reconciled कुल TS '+fmt(effectiveTS.length)+' और BHUVAN में प्राप्त '+fmt(officialBhuvanTotal)+'। Financial: R6.12 के स्पष्ट ONGOING work codes; R33.1 parent 496, code drill-down 500।'+(kansaCorrection?' कांसा में R6.12 से दोनों प्रगतिरत कोड सत्यापित हैं।':'');
+  document.querySelector('#ongoingGeoBasis').textContent='R6.17 / R6.22 ('+B.officialDate+'): reconciled कुल TS '+fmt(effectiveTS.length)+' और BHUVAN में प्राप्त '+fmt(officialBhuvanTotal)+'।'+(kansaCorrection?' कांसा में R6.12 से दोनों प्रगतिरत कोड सत्यापित हैं।':'');
  }
  const parentRows=Array.isArray(O?.rows)&&O.rows.length===8?O.rows:(Y?.blocks||[]);const official=new Map(parentRows.map(r=>[block(r.block),block(r.block)==='MAIHAR'&&kansaCorrection?{...r,ongoing:r.ongoing+kansaCorrection}:r]));
  const blockNames={'1712001':'MAJHGAWAN','1712002':'SOHAWAL','1712003':'NAGOD','1712004':'UNCHAHARA','1712005':'RAMPUR BAGHELAN','1712006':'AMARPATAN','1712007':'RAMNAGAR','1712008':'MAIHAR'};
@@ -311,7 +283,7 @@ async function start(){
   const officialGeo=B?.officialDate==='19/11/2026'?officialBhuvan1911[block(b)]:bhuvanBlock?.receivedBhuvan;
   const totalTs=officialTsByBlock.has(b)?officialTsByBlock.get(b):rs.reduce((n,x)=>n+(x.ts||0),0);
   const totalAs=completeAS?(officialAsByBlock.get(b)||0):null;
-  summary.set(b,{...r,...blockFinance(b),ts:totalTs,as:totalAs,verifiedAs:rs.reduce((n,x)=>n+(x.verifiedAs||0),0),received:o.worksReceived,created:o.worksCreated,ongoing:o.ongoing,...(Number.isInteger(officialGeo)?{geo:officialGeo,geoPending:Math.max(0,totalAs-officialGeo)}:{})});
+  summary.set(b,{...r,ts:totalTs,as:totalAs,verifiedAs:rs.reduce((n,x)=>n+(x.verifiedAs||0),0),received:o.worksReceived,created:o.worksCreated,ongoing:o.ongoing,...(Number.isInteger(officialGeo)?{geo:officialGeo,geoPending:Math.max(0,totalAs-officialGeo)}:{})});
  }
  const chainAlerts=[];
  for(const [b,r] of summary){
@@ -326,19 +298,10 @@ async function start(){
   return result;
  };
  const all=aggregate([...summary.values()]);
- const maiharTotal=aggregate(groups[0][1].map(b=>summary.get(b)));
- const satnaTotal=aggregate(groups[1][1].map(b=>summary.get(b)));
- const cardData=[
-  ['Maihar जिला योग',maiharTotal,'maihar'],
-  ['Satna जिला योग',satnaTotal,'satna'],
-  ['दोनों जिलों का संयुक्त कुल',all,'combined']
- ];
- const money=v=>Number.isFinite(v)?(v/100000).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
- document.querySelector('#financialTotalsCards').innerHTML=cardData.map(([label,r,cls])=>'<article class="financial-total-card '+cls+'"><h3>'+esc(label)+'</h3><p>Sanction ₹ <strong>'+money(r.sanction)+'</strong> लाख</p><p>Booked ₹ '+money(r.booked)+' लाख</p><p>Exp '+(Number.isFinite(r.expPct)?Number(r.expPct).toFixed(2)+'%':'—')+'</p></article>').join('');
  let html='';
  for(const [d,bs] of groups){
   for(const b of bs)html+=row(d,b,'',summary.get(b),'janpad-total');
-  html+=row(d,'जिला योग','',aggregate(bs.map(b=>summary.get(b))),'total district-'+(d==='मैहर'?'maihar':'satna'));
+  html+=row(d,'जिला योग','',aggregate(bs.map(b=>summary.get(b))),'total');
  }
  html+=row('संयुक्त','कुल','',all,'grand');
  document.querySelector('#summaryTable').innerHTML=table(html,false);
@@ -359,9 +322,7 @@ async function start(){
  document.querySelector('#status').textContent='R33.1: '+Y.officialDate+' · TS/AS: SECURE register + R6.12 work-code reconciliation (01-10-2026 से)'+(R?.generatedAt?' · '+new Date(R.generatedAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'}):'')+' · वर्गीकरण नियम: Is Secure YES = Non-GAW; Convergence YES = GAW; जिन work codes में दोनों संकेत उपलब्ध नहीं हैं, वे अलग “R6.12 में वर्गीकरण उपलब्ध नहीं” column में दिखते हैं।';
  }
  draw();
- const [asEvidence,bhuvan]=await Promise.all([
-  completeAS?Promise.resolve(null):optional('data/as-geotag-before-latest.json'),r617
- ]);
+ const asEvidence=completeAS?null:await optional('data/as-geotag-before-latest.json');
  fallbackAS=asEvidence;
  const bhuvanDate=bhuvan?.officialDate?.split('/').reverse().join('-');
  B=bhuvanDate===A?.snapshotAt?.slice(0,10)?bhuvan:null;
@@ -371,7 +332,7 @@ async function start(){
 document.querySelectorAll('button[data-print]').forEach(b=>b.addEventListener('click',()=>{document.body.dataset.print=b.dataset.print;window.print()}));
 window.addEventListener('afterprint',()=>delete document.body.dataset.print);
 start().catch(e=>{
- const message='मुख्य तालिका के स्रोत लोड नहीं हुए। पेज दोबारा खोलें।';
+ const message=String(e?.message||'').startsWith('रिपोर्ट रोकी गई:')?e.message:'मुख्य तालिका के स्रोत लोड नहीं हुए। Update BAT चलाएँ; पुराना/मिश्रित data प्रदर्शित नहीं किया गया।';
  for(const id of ['#summaryTable','#sectorTable','#status'])document.querySelector(id).textContent=message;
  console.error(e);
 });
