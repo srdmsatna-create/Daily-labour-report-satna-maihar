@@ -41,7 +41,8 @@ body{font-size:17px}h1{font-size:30px}h2{font-size:23px}.note{font-size:15px}th{
 <body>
 <header><h1>AS, SECURE TS और Before जियो टैग स्थिति</h1><p>सतना एवं मैहर · वित्तीय वर्ष 2026–27</p><a href="./">मुख्य पृष्ठ</a></header>
 <main>
-<section id="summary"><h2>जिला एवं जनपदवार प्रगति</h2><p class="note" id="ongoingGeoBasis"></p><div class="tools"><button data-print="summary">जिला / जनपद PDF</button></div><div class="wrap" id="summaryTable" aria-live="polite">जनपदवार आँकड़े लोड हो रहे हैं…</div></section>
+<style>.freshness-warning{margin:8px 0 12px;padding:10px 13px;border:2px solid #b42332;border-radius:9px;background:#fff1f2;color:#8b1d28;font-weight:900;line-height:1.55}.district-cards{display:grid;grid-template-columns:repeat(3,minmax(220px,1fr));gap:10px;margin:10px 0 12px}.district-card{border:2px solid #17699a;border-radius:10px;padding:11px 13px;background:#dceefd;color:#163b59}.district-card.satna{border-color:#a87308;background:#fff0c9}.district-card.combined{border-color:#22704c;background:#dcebdc}.district-card h3{margin:0 0 7px;font-size:17px}.district-card p{margin:3px 0;font-size:16px;font-weight:900}.district-card strong{font-size:20px}@media(max-width:800px){.district-cards{grid-template-columns:1fr}}@media print{.freshness-warning{font-size:9pt}.district-cards{grid-template-columns:repeat(3,1fr)}.district-card{padding:5px}.district-card h3,.district-card p{font-size:9pt}.district-card strong{font-size:11pt}}</style>
+<section id="summary"><h2>जिला एवं जनपदवार प्रगति — दिनांक <span id="reportDate">—</span></h2><div id="freshnessWarning" class="freshness-warning" hidden></div><p class="note" id="ongoingGeoBasis"></p><div class="district-cards"><article class="district-card"><h3>Maihar जिला योग</h3><p>Sanction ₹ <strong id="maiharSanction">—</strong> लाख</p><p>Booked ₹ <strong id="maiharBooked">—</strong> लाख</p><p>Exp <strong id="maiharExp">—</strong></p></article><article class="district-card satna"><h3>Satna जिला योग</h3><p>Sanction ₹ <strong id="satnaSanction">—</strong> लाख</p><p>Booked ₹ <strong id="satnaBooked">—</strong> लाख</p><p>Exp <strong id="satnaExp">—</strong></p></article><article class="district-card combined"><h3>दोनों जिलों का संयुक्त कुल</h3><p>Sanction ₹ <strong id="totalSanction">—</strong> लाख</p><p>Booked ₹ <strong id="totalBooked">—</strong> लाख</p><p>Exp <strong id="totalExp">—</strong></p></article></div><div class="tools"><button data-print="summary">जिला / जनपद PDF</button></div><div class="wrap" id="summaryTable" aria-live="polite">जनपदवार आँकड़े लोड हो रहे हैं…</div></section>
 <section id="sector"><h2>उपयंत्री / सेक्टरवार प्रगति</h2><div class="tools"><label>जनपद <select id="block"><option value="">सभी जनपद</option></select></label><button data-print="sector">उपयंत्री / सेक्टर PDF</button></div><div class="wrap" id="sectorTable" aria-live="polite">उपयंत्रीवार आँकड़े लोड हो रहे हैं…</div></section>
 <section id="r617"><h2>R6.17 / R6.22 — जनपद, GP और कार्यवार विवरण</h2><div id="r617Detail" aria-live="polite">GP और कार्यवार विवरण लोड हो रहा है…</div></section>
 <section class="note" id="sources"><p id="status" role="status">डेटा लोड हो रहा है…</p><p>शेष वर्क कोड = प्राप्त − बने वर्क कोड। शेष TS = बने वर्क कोड − TS। शेष AS = TS − AS। कुल Geo Tag = SECURE AS के /YD/ कार्य-कोड जिनकी BHUVAN प्राप्ति R6.17/R6.22 में मिली। शेष Geo Tag = AS − Geo Tag। Geo Tag के बाद अप्रगतिरत = प्राप्त कोड जिनकी प्रगतिरत स्थिति R33.1 और कांसा के R6.12 मिलान में नहीं मिली। बिना अभिसरण और अभिसरण का आधार R6.12 MIS का Is Secure कॉलम है।</p></section>
@@ -298,6 +299,8 @@ async function start(){
   return result;
  };
  const all=aggregate([...summary.values()]);
+ const card=(prefix,value)=>{const s=value.sanction==null?null:value.sanction/100000,b=value.booked==null?null:value.booked/100000,e=value.expPct;document.querySelector('#'+prefix+'Sanction').textContent=s==null?'—':s.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});document.querySelector('#'+prefix+'Booked').textContent=b==null?'—':b.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});document.querySelector('#'+prefix+'Exp').textContent=e==null?'—':e.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})+'%'};
+ card('maihar',aggregate(groups[0][1].map(b=>summary.get(b))));card('satna',aggregate(groups[1][1].map(b=>summary.get(b))));card('total',all);document.querySelector('#reportDate').textContent=O.officialDate;
  let html='';
  for(const [d,bs] of groups){
   for(const b of bs)html+=row(d,b,'',summary.get(b),'janpad-total');
@@ -333,7 +336,10 @@ document.querySelectorAll('button[data-print]').forEach(b=>b.addEventListener('c
 window.addEventListener('afterprint',()=>delete document.body.dataset.print);
 start().catch(e=>{
  const message=String(e?.message||'').startsWith('रिपोर्ट रोकी गई:')?e.message:'मुख्य तालिका के स्रोत लोड नहीं हुए। Update BAT चलाएँ; पुराना/मिश्रित data प्रदर्शित नहीं किया गया।';
- for(const id of ['#summaryTable','#sectorTable','#status'])document.querySelector(id).textContent=message;
+ const warning=document.querySelector('#freshnessWarning');warning.hidden=false;warning.textContent=message;document.querySelector('#ongoingGeoBasis').textContent='Verified same-date refresh होने पर इसी format में जिला, जनपद और वित्तीय values स्वतः दिखाई देंगी।';
+ document.querySelector('#summaryTable').innerHTML=table('<tr><td colspan="19" style="padding:18px;text-align:center;color:#8b1d28">'+esc(message)+'</td></tr>',false);
+ document.querySelector('#sectorTable').innerHTML=table('<tr><td colspan="20" style="padding:18px;text-align:center;color:#8b1d28">'+esc(message)+'</td></tr>',true);
+ document.querySelector('#status').textContent=message;
  console.error(e);
 });
 </script>
