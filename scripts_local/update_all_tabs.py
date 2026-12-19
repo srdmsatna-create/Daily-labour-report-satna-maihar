@@ -62,7 +62,13 @@ GROUPS=[item for item in GROUPS if item[0] not in {'yuktdhara_state','r37_secure
 OUTPUTS=list(dict.fromkeys(f for _,_,files in GROUPS for f in files))+['all-tabs-auto-status.json']
 def data(path):
  s=path.read_text(encoding='utf-8-sig').strip()
- return json.loads(s.split('=',1)[1].strip().rstrip(';') if path.suffix=='.js' else s)
+ if path.suffix!='.js':return json.loads(s)
+ # Generated data files may intentionally append helper JavaScript after the
+ # first assignment. Validate the assigned JSON object without treating that
+ # safe trailer as part of the JSON document.
+ payload=s.split('=',1)[1].lstrip()
+ value,_=json.JSONDecoder().raw_decode(payload)
+ return value
 def validate(group,root):
  if group=='material_rejected':
   d=data(root/'data/material-rejected-latest.json');rows=d.get('rows',[])
