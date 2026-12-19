@@ -11,6 +11,12 @@ def load(name):
  mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);return mod
 
 class DailyTests(unittest.TestCase):
+ def test_jgsa3_requires_all_five_official_parameters(self):
+  import scripts_local.update_jgsa3_official as j
+  headers=['Rank','Gram Panchayat','Score','Budget Utilisation','New Works','Recharge (MWC)','Recharge (SVS)','Pre-Abhiyan Works','Grade']
+  j.validate_table('gp',{'headers':headers,'rows':[['1','GP','80','40','20','5','5','10','A']]})
+  with self.assertRaises(RuntimeError):
+   j.validate_table('gp',{'headers':[x for x in headers if x!='Recharge (SVS)'],'rows':[]})
  def test_work_pagination_uses_complete_detail_and_rejects_repeated_pages(self):
   m=load('update_gp_emuster');cell=lambda t:{'text':t,'links':[]}
   header=list(map(cell,['Panchayat','Work Code','Work Name','Work Category','Work Type']))
