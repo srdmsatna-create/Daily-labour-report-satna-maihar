@@ -62,6 +62,22 @@ if errorlevel 1 (
  )
 )
 
+%SRDM_PY% -c "import playwright" >nul 2>nul
+if errorlevel 1 (
+ echo Installing required official JGSA browser reader...
+ %SRDM_PY% -m pip install "playwright>=1.48"
+ if errorlevel 1 (
+  echo FAILED: Playwright installation failed. Official JGSA 3.0 ranking cannot run.
+  goto cleanup
+ )
+)
+echo Checking Chromium for official JGSA 3.0...
+%SRDM_PY% -m playwright install chromium
+if errorlevel 1 (
+ echo FAILED: Chromium installation failed. Official JGSA 3.0 ranking cannot run.
+ goto cleanup
+)
+
 echo STEP 4: Refresh and publish all report tabs...
 set "SRDM_DAILY_REPO=%SRDM_REPO%"
 set "SRDM_DAILY_LOG=%SRDM_REPO%\SRDM_DAILY_LAST_RUN.log"
