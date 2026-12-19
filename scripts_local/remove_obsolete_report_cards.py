@@ -22,7 +22,7 @@ end='<!-- SRDM_REMOVE_OBSOLETE_REPORTS_END -->'
 block=r'''<!-- SRDM_REMOVE_OBSOLETE_REPORTS_START -->
 <script>
 (function(){
- const obsolete=new Set(['R-3.4','R-3.7','R-3.9','R-7.9']);
+ const obsolete=new Set(['R-3.7','R-3.9','R-7.9']);
  function removeObsolete(){
   document.querySelectorAll('a,button,[data-report],.report-card,.menu-card,.card').forEach(el=>{
    const text=(el.textContent||'').replace(/\s+/g,' ').trim().toUpperCase();
