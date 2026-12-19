@@ -21,17 +21,16 @@ if errorlevel 1 (
  echo FAILED: Git is not available in PATH.
  goto finish
 )
-where py.exe >nul 2>nul
-if errorlevel 1 (
- where python.exe >nul 2>nul
- if errorlevel 1 (
-  echo FAILED: Python is not available in PATH.
-  goto finish
- )
- set "SRDM_PY=python"
-) else (
- set "SRDM_PY=py -3"
+set "SRDM_PY="
+for /f "delims=" %%P in ('where python.exe 2^>nul') do if not defined SRDM_PY set "SRDM_PY=%%P"
+if not defined SRDM_PY (
+ for /f "delims=" %%P in ('where py.exe 2^>nul') do if not defined SRDM_PY set "SRDM_PY=%%P"
 )
+if not defined SRDM_PY (
+ echo FAILED: Python is not available in PATH.
+ goto finish
+)
+echo Python: %SRDM_PY%
 
 echo STEP 1: Fetch latest verified updater...
 git -C "%SRDM_REPO%" fetch origin +refs/heads/main:refs/remotes/origin/main
@@ -52,27 +51,27 @@ if not exist "%SRDM_STAGE%\scripts_local\run_daily_unified.py" (
 )
 
 echo STEP 3: Check required Python reader...
-%SRDM_PY% -c "import lxml" >nul 2>nul
+"%SRDM_PY%" -c "import lxml" >nul 2>nul
 if errorlevel 1 (
  echo Installing required official-report reader lxml...
- %SRDM_PY% -m pip install "lxml>=5.3"
+ "%SRDM_PY%" -m pip install "lxml>=5.3"
  if errorlevel 1 (
   echo FAILED: lxml installation failed. JGSA official Work Monitor cannot run.
   goto cleanup
  )
 )
 
-%SRDM_PY% -c "import playwright" >nul 2>nul
+"%SRDM_PY%" -c "import playwright" >nul 2>nul
 if errorlevel 1 (
  echo Installing required official JGSA browser reader...
- %SRDM_PY% -m pip install "playwright>=1.48"
+ "%SRDM_PY%" -m pip install "playwright>=1.48"
  if errorlevel 1 (
   echo FAILED: Playwright installation failed. Official JGSA 3.0 ranking cannot run.
   goto cleanup
  )
 )
 echo Checking Chromium for official JGSA 3.0...
-%SRDM_PY% -m playwright install chromium
+"%SRDM_PY%" -m playwright install chromium
 if errorlevel 1 (
  echo FAILED: Chromium installation failed. Official JGSA 3.0 ranking cannot run.
  goto cleanup
@@ -81,7 +80,7 @@ if errorlevel 1 (
 echo STEP 4: Refresh and publish all report tabs...
 set "SRDM_DAILY_REPO=%SRDM_REPO%"
 set "SRDM_DAILY_LOG=%SRDM_REPO%\SRDM_DAILY_LAST_RUN.log"
-%SRDM_PY% -u "%SRDM_STAGE%\scripts_local\run_daily_unified.py" --publish --publish-verified
+"%SRDM_PY%" -u "%SRDM_STAGE%\scripts_local\run_daily_unified.py" --publish --publish-verified
 set "SRDM_CODE=%ERRORLEVEL%"
 
 :cleanup
