@@ -91,13 +91,14 @@ class DailyTests(unittest.TestCase):
   janpads=('AMARPATAN','MAIHAR','MAJHGAWAN','NAGOD','RAMNAGAR','RAMPUR BAGHELAN','SATNA','UNCHAHARA')
   with tempfile.TemporaryDirectory() as temp:
    root=Path(temp);path=root/'jgsa3-work-monitor-data.js'
-   payload={'verified':True,'officialDate':m.datetime.now(m.IST).strftime('%d-%m-%Y'),
-            'rows':[{'janpad':j,'workType':'water; recharge'} for j in janpads]}
+   payload={'verified':True,'campaign':'JGSA 3.0','officialDate':m.datetime.now(m.IST).strftime('%d-%m-%Y'),
+            'rows':[{'janpad':j,'list':kind,'officialSource':'JGSA3_WORK_MONITOR','workType':'water; recharge'}
+                    for j in janpads for kind in ('PRE_ABHIYAN','CURRENT_JGSA3')]}
    def write():
     path.write_text('window.JGSA3_WORK_MONITOR='+json.dumps(payload)+';\nsetTimeout(function(){}, 0);',encoding='utf-8')
    write()
    m.validate('jgsa3_work_monitor',root)
-   payload['rows'].pop()
+   payload['rows']=[r for r in payload['rows'] if r['list']=='PRE_ABHIYAN']
    write()
    with self.assertRaises(ValueError):m.validate('jgsa3_work_monitor',root)
  def test_failed_second_step_restores_entire_group(self):
