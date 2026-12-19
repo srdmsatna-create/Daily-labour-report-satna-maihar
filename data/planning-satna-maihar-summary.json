@@ -1,0 +1,22 @@
+{
+  "verified": true,
+  "sourceDate": "2026-12-19",
+  "source": "Official Planning Summary Excel exports",
+  "mappingRule": {
+    "MAIHAR": ["AMARPATAN", "MAIHAR", "RAMNAGAR"],
+    "SATNA": ["MAJHGAWAN", "NAGOD", "RAMPUR BAGHELAN", "SOHAWAL", "UNCHAHARA"]
+  },
+  "rows": [
+    {"district":"MAIHAR","janpad":"AMARPATAN","planned":25,"approved":3,"reviewed":14,"rejected":8,"pending":0},
+    {"district":"MAIHAR","janpad":"MAIHAR","planned":198,"approved":49,"reviewed":68,"rejected":36,"pending":45},
+    {"district":"MAIHAR","janpad":"RAMNAGAR","planned":462,"approved":279,"reviewed":78,"rejected":105,"pending":0},
+    {"district":"SATNA","janpad":"MAJHGAWAN","planned":455,"approved":266,"reviewed":39,"rejected":147,"pending":3},
+    {"district":"SATNA","janpad":"NAGOD","planned":509,"approved":388,"reviewed":35,"rejected":44,"pending":42},
+    {"district":"SATNA","janpad":"RAMPUR BAGHELAN","planned":211,"approved":109,"reviewed":91,"rejected":11,"pending":0},
+    {"district":"SATNA","janpad":"SOHAWAL","planned":506,"approved":337,"reviewed":79,"rejected":90,"pending":0},
+    {"district":"SATNA","janpad":"UNCHAHARA","planned":242,"approved":178,"reviewed":9,"rejected":47,"pending":8}
+  ],
+  "excludedRows": [
+    {"sourceDistrict":"SATNA","janpad":"AMARPATAN","count":1,"reason":"जनपद–जिला mapping mismatch"}
+  ]
+}
