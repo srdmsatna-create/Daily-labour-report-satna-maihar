@@ -329,8 +329,8 @@ async function start(){
  const asEvidence=completeAS?null:await optional('data/as-geotag-before-latest.json');
  fallbackAS=asEvidence;
  const bhuvanDate=bhuvan?.officialDate?.split('/').reverse().join('-');
- B=bhuvanDate===A?.snapshotAt?.slice(0,10)?bhuvan:null;
- if(bhuvan&&!B)document.querySelector('#ongoingGeoBasis').textContent='BHUVAN और SECURE AS की तारीखें अलग हैं। Geo Tag का संयुक्त मिलान उपलब्ध नहीं है।';
+ B=bhuvan||null;
+ if(bhuvan&&bhuvanDate!==A?.snapshotAt?.slice(0,10))document.querySelector('#ongoingGeoBasis').textContent='Geo Tag columns latest verified mixed-date comparison हैं: BHUVAN '+(bhuvan.officialDate||'—')+' तथा SECURE AS '+(A?.snapshotAt?.slice(0,10)||'—')+'। इन्हें आज की same-date प्रगति न मानें।';
  if(fallbackAS||B)draw();
 }
 document.querySelectorAll('button[data-print]').forEach(b=>b.addEventListener('click',()=>{document.body.dataset.print=b.dataset.print;window.print()}));
