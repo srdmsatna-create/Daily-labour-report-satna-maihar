@@ -57,7 +57,7 @@ def fetch(output=OUTPUT):
         works = [work for batch in pool.map(work_rows, gps.items()) for work in batch]
     payload = {'fy': FY, 'startDate': FY_START.isoformat(),
                'snapshotAt': datetime.now(IST).isoformat(), 'gpCount': len(gps),
-               'source': 'https://secure.dord.gov.in/reportv2/asregister?mvsl=69',
+               'source': 'https://secure.dord.gov.in/reportv2/asregister?mvsl=68',
                'works': sorted(works, key=lambda row: row['workCode'])}
     validate(payload)
     tmp = output.with_suffix('.tmp')
