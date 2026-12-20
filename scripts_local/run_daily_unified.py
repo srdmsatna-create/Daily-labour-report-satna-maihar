@@ -15,6 +15,42 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 
+def acquire_daily_lock(path):
+    """Hold a real OS lock; a stale lock file must never block tomorrow's run."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    handle = open(path, 'a+b')
+    handle.seek(0)
+    if handle.read(1) != b'0':
+        handle.seek(0)
+        handle.write(b'0')
+        handle.flush()
+    handle.seek(0)
+    try:
+        if os.name == 'nt':
+            import msvcrt
+            msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except (OSError, IOError):
+        handle.close()
+        raise SystemExit('Another daily update is running; no second copy started.')
+    return handle
+
+def release_daily_lock(handle):
+    if handle is None:
+        return
+    try:
+        handle.seek(0)
+        if os.name == 'nt':
+            import msvcrt
+            msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+    finally:
+        handle.close()
+
 def run(args, root=ROOT):
     subprocess.run(args, cwd=root, check=True)
 
@@ -170,11 +206,7 @@ def main():
         return 0
     failure_root = Path(os.environ.get('SRDM_DAILY_REPO') or ROOT)
     lock = failure_root / '.unified-daily.lock'
-    try:
-        fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-    except FileExistsError:
-        raise SystemExit('Another daily update is running; no second copy started.')
-    os.close(fd)
+    lock_handle = acquire_daily_lock(lock)
     stage = None
     cleanup = False
     try:
@@ -235,7 +267,7 @@ def main():
         print('SUCCESS: every report validated; one complete publication.', flush=True)
         return 0
     finally:
-        lock.unlink(missing_ok=True)
+        release_daily_lock(lock_handle)
         if stage is not None and cleanup:
             # Only this run's disposable worktree: fetchers leave debug files
             # outside the committed output list. Cleanup cannot undo a push.
