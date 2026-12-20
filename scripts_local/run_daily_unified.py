@@ -56,6 +56,11 @@ def run(args, root=ROOT):
 
 def publish(stage):
     # A refresh can take hours; main may advance while sources are fetched.
+    # Only the validated output set has been committed at this point. Fetchers
+    # may leave screenshots/logs or failed-group scratch changes behind; those
+    # must not block the isolated worktree's rebase or leak into publication.
+    run(['git', 'reset', '--hard', 'HEAD'], stage)
+    run(['git', 'clean', '-fd'], stage)
     for attempt in range(3):
         run(['git', 'fetch', 'origin', '+refs/heads/main:refs/remotes/origin/main'], stage)
         result = subprocess.run(['git', 'rebase', 'origin/main'], cwd=stage)
