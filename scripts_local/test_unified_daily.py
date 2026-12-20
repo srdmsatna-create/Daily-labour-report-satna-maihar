@@ -12,7 +12,7 @@ def load(name):
 
 class DailyTests(unittest.TestCase):
  def test_jgsa3_requires_all_five_official_parameters(self):
-  import scripts_local.update_jgsa3_official as j
+  j=load('update_jgsa3_official')
   headers=['Rank','Gram Panchayat','Score','Budget Utilisation','New Works','Recharge (MWC)','Recharge (SVS)','Pre-Abhiyan Works','Grade']
   j.validate_table('gp',{'headers':headers,'rows':[['1','GP','80','40','20','5','5','10','A']]})
   with self.assertRaises(RuntimeError):
