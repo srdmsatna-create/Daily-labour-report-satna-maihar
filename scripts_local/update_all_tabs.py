@@ -41,6 +41,7 @@ GROUPS=[
  ('planner',[['scripts/fetch_planner_portal_summary.py']],['planner-portal-data.js']),
  ('secure_ts',[['scripts_local/update_secure_ts.py']],['secure-ts-data.js','secure-ts-yuktadhara-data.js','data/secure-ts-yuktadhara-fy2026-27.json']),
  ('r37_secure_register',[['scripts_local/update_r37_secure_register.py']],['data/r37-secure-register.json']),
+ ('secure_asts_pending',[['scripts_local/update_secure_astspending.py']],['data/secure-asts-pending.json']),
  ('secure_yd_as',[['scripts_local/update_secure_yd_as.py']],['data/secure-as-yuktdhara.json']),
  ('r617_secure_bhuvan',[['scripts_local/update_r617_secure_bhuvan.py']],['data/r617-secure-bhuvan.json']),
  # R6.12 is already refreshed once in the mis_612 group above. Reuse that
@@ -58,7 +59,7 @@ GROUPS.extend([
 ])
 # These obsolete menu reports were explicitly retired.  Do not spend daily
 # portal time refreshing hidden/removed R-3.4 or R-3.7 feeds.
-GROUPS=[item for item in GROUPS if item[0] not in {'yuktdhara_state','r37_secure_register'}]
+GROUPS=[item for item in GROUPS if item[0] not in {'yuktdhara_state'}]
 OUTPUTS=list(dict.fromkeys(f for _,_,files in GROUPS for f in files))+['all-tabs-auto-status.json']
 def data(path):
  s=path.read_text(encoding='utf-8-sig').strip()
@@ -97,7 +98,10 @@ def validate(group,root):
   if not d.get('verified') or d.get('campaign')!='JGSA 3.0' or d.get('officialDate')!=datetime.now(IST).strftime('%d-%m-%Y') or lists!={'PRE_ABHIYAN','CURRENT_JGSA3'} or any(r.get('officialSource')!='JGSA3_WORK_MONITOR' for r in rows):raise ValueError('Current official JGSA 3.0 Pre-Abhiyan and New Work groups required')
  if group=='r37_secure_register':
   d=data(root/'data/r37-secure-register.json'); gps=d['gps']
-  if len(gps)!=695 or len({r['code'] for r in gps})!=695:raise ValueError('R-3.7 SECURE GP register incomplete')
+  current=datetime.fromisoformat(d.get('updatedAt','')).astimezone(IST).date()==datetime.now(IST).date()
+  if len(gps)!=695 or len({r['code'] for r in gps})!=695 or not current or any('works' not in r or r['works']<r['ts'] or r['ts']<r['as'] for r in gps):raise ValueError('Current R-3 SECURE GP register incomplete or unreconciled')
+ elif group=='secure_asts_pending':
+  runpy.run_path(str(root/'scripts_local/update_secure_astspending.py'))['validate'](data(root/'data/secure-asts-pending.json'))
  elif group=='secure_yd_as':
   runpy.run_path(str(root/'scripts_local/update_secure_yd_as.py'))['validate'](data(root/'data/secure-as-yuktdhara.json'))
  elif group=='secure_ts':
