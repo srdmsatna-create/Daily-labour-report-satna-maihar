@@ -296,8 +296,7 @@ async function start(){
  if(nagodChain)document.querySelector('#ongoingGeoBasis').textContent='नागौद मिलान: युक्तधारा से प्राप्त '+fmt(nagodChain.received)+'; Work Created '+fmt(nagodChain.created)+'; TS '+fmt(nagodChain.ts)+'; AS '+fmt(nagodChain.as)+'। प्रगतिरत '+fmt(nagodChain.ongoing)+': Non-GAW '+fmt(nagodChain.non)+', GAW '+fmt(nagodChain.conv)+', R6.12 में वर्गीकरण उपलब्ध नहीं '+fmt(nagodChain.pending)+'।'+(chainAlerts.length?' ALERT: '+chainAlerts.join(' | '):'');
  const aggregate=rows=>{
   const result=totals(rows);
-  if(Number.isInteger(result.as)&&Number.isInteger(result.geo))result.geoPending=Math.max(0,result.as-result.geo);
-  return result;
+  // Keep the sum of Janpad-level shortages. A Geo surplus in one Janpad must\n  // not cancel a pending shortage in another Janpad at district/grand total.\n  return result;
  };
  const all=aggregate([...summary.values()]);
  const card=(prefix,value)=>{const s=value.sanction==null?null:value.sanction/100000,b=value.booked==null?null:value.booked/100000,e=value.expPct;document.querySelector('#'+prefix+'Sanction').textContent=s==null?'—':s.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});document.querySelector('#'+prefix+'Booked').textContent=b==null?'—':b.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});document.querySelector('#'+prefix+'Exp').textContent=e==null?'—':e.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})+'%'};
