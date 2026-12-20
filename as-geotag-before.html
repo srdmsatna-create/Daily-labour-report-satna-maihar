@@ -45,7 +45,7 @@ body{font-size:17px}h1{font-size:30px}h2{font-size:23px}.note{font-size:15px}th{
 <section id="summary"><h2>जिला एवं जनपदवार प्रगति — दिनांक <span id="reportDate">—</span></h2><div id="freshnessWarning" class="freshness-warning" hidden></div><p class="note" id="ongoingGeoBasis"></p><div class="district-cards"><article class="district-card"><h3>Maihar जिला योग</h3><p>Sanction ₹ <strong id="maiharSanction">—</strong> लाख</p><p>Booked ₹ <strong id="maiharBooked">—</strong> लाख</p><p>Exp <strong id="maiharExp">—</strong></p></article><article class="district-card satna"><h3>Satna जिला योग</h3><p>Sanction ₹ <strong id="satnaSanction">—</strong> लाख</p><p>Booked ₹ <strong id="satnaBooked">—</strong> लाख</p><p>Exp <strong id="satnaExp">—</strong></p></article><article class="district-card combined"><h3>दोनों जिलों का संयुक्त कुल</h3><p>Sanction ₹ <strong id="totalSanction">—</strong> लाख</p><p>Booked ₹ <strong id="totalBooked">—</strong> लाख</p><p>Exp <strong id="totalExp">—</strong></p></article></div><div class="tools"><button data-print="summary">जिला / जनपद PDF</button></div><div class="wrap" id="summaryTable" aria-live="polite">जनपदवार आँकड़े लोड हो रहे हैं…</div></section>
 <section id="sector"><h2>उपयंत्री / सेक्टरवार प्रगति</h2><div class="tools"><label>जनपद <select id="block"><option value="">सभी जनपद</option></select></label><button data-print="sector">उपयंत्री / सेक्टर PDF</button></div><div class="wrap" id="sectorTable" aria-live="polite">उपयंत्रीवार आँकड़े लोड हो रहे हैं…</div></section>
 <section id="r617"><h2>R6.17 / R6.22 — जनपद, GP और कार्यवार विवरण</h2><div id="r617Detail" aria-live="polite">GP और कार्यवार विवरण लोड हो रहा है…</div></section>
-<section class="note" id="sources"><p id="status" role="status">डेटा लोड हो रहा है…</p><p>शेष वर्क कोड = प्राप्त − बने वर्क कोड। शेष TS = बने वर्क कोड − TS। शेष AS = TS − AS। कुल Geo Tag = SECURE AS के /YD/ कार्य-कोड जिनकी BHUVAN प्राप्ति R6.17/R6.22 में मिली। शेष Geo Tag = AS − Geo Tag। Geo Tag के बाद अप्रगतिरत = प्राप्त कोड जिनकी प्रगतिरत स्थिति R33.1 और कांसा के R6.12 मिलान में नहीं मिली। बिना अभिसरण और अभिसरण का आधार R6.12 MIS का Is Secure कॉलम है।</p></section>
+<section class="note" id="sources"><p id="status" role="status">डेटा लोड हो रहा है…</p><p>कुल TS और कुल AS क्रमशः official SECURE TS Register (mvsl=69) तथा AS Register (mvsl=68) के FY 2026-27 current-year GP counts हैं। /YD/ TS और /YD/ AS detailed feed को कुल register में नहीं मिलाया गया है। Geo Tag columns SECURE AS के /YD/ कार्य-कोड और BHUVAN R6.17/R6.22 के verified मिलान पर आधारित अलग indicator हैं। बिना अभिसरण और अभिसरण का आधार R6.12 MIS का Is Secure कॉलम है।</p></section>
 </main>
 <script src="yuktdhara-official-data.js?v=20261214-r331-2"></script>
 <script src="yuktdhara-received-data.js?v=20261214-r331-2"></script>
@@ -167,12 +167,13 @@ async function start(){
  ]);
  renderR617(bhuvan);
  const isoDate=v=>{if(!v)return'';const s=String(v),m=s.match(/^(\d{2})[\/-](\d{2})[\/-](\d{4})/);return m?m[3]+'-'+m[2]+'-'+m[1]:s.slice(0,10)},dateParts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),datePart=t=>dateParts.find(x=>x.type===t).value,today=datePart('year')+'-'+datePart('month')+'-'+datePart('day');
- const sourceDates={R331:isoDate(O?.officialDate),YuktdharaGP:isoDate(Y?.officialDate),SecureTS:isoDate(S?.snapshotAt),SecureAS:isoDate(A?.snapshotAt),TSASReconcile:isoDate(R?.generatedAt),R617:isoDate(bhuvan?.officialDate)};
+ const sourceDates={R331:isoDate(O?.officialDate),YuktdharaGP:isoDate(Y?.officialDate),SECURERegister:isoDate(master?.updatedAt),SecureTSDetail:isoDate(S?.snapshotAt),SecureASDetail:isoDate(A?.snapshotAt),TSASReconcile:isoDate(R?.generatedAt),R617:isoDate(bhuvan?.officialDate)};
  const mixedSnapshot=Object.values(sourceDates).some(d=>d!==today);
  if(mixedSnapshot){const warning=document.querySelector('#freshnessWarning');warning.hidden=false;warning.textContent='आज का संयुक्त refresh उपलब्ध नहीं। नीचे अंतिम verified source snapshots दिखाए गए हैं; इसे आज का data न मानें। '+Object.entries(sourceDates).map(([k,v])=>k+' '+(v||'अनुपलब्ध')).join(' • ');}
  const csvRows=[];let csvRow=[],csvCell='',csvQuoted=false;for(let i=0;i<financeCsv.length;i++){const ch=financeCsv[i];if(csvQuoted){if(ch==='"'&&financeCsv[i+1]==='"'){csvCell+='"';i++;}else if(ch==='"')csvQuoted=false;else csvCell+=ch;}else if(ch==='"')csvQuoted=true;else if(ch===','){csvRow.push(csvCell);csvCell='';}else if(ch==='\n'){csvRow.push(csvCell.replace(/\r$/,''));csvRows.push(csvRow);csvRow=[];csvCell='';}else csvCell+=ch;}if(csvCell||csvRow.length){csvRow.push(csvCell);csvRows.push(csvRow);}const headers=(csvRows.shift()||[]).map(x=>x.replace(/^\uFEFF/,''));const hi=Object.fromEntries(headers.map((h,i)=>[h,i]));const financialByCode=new Map(),financialByGp=new Map();for(const r of csvRows){const code=String(r[hi['Work Code']]||'').trim().toUpperCase();if(!code)continue;const sanction=Number(r[hi['Total Sanction (Rs)']]||0),wage=Number(r[hi['Booked Since Inception Wages (Rs)']]||0),material=Number(r[hi['Booked Since Inception Material (Rs)']]||0),status=String(r[hi['Work Status']]||'').trim().toUpperCase();if([sanction,wage,material].every(Number.isFinite)){const value={sanction,booked:wage+material,status};financialByCode.set(code,value);if(code.includes('/YD/')){const gp=code.split('/')[0];if(!financialByGp.has(gp))financialByGp.set(gp,new Map());financialByGp.get(gp).set(code,value);}}}
  if(!Y?.gpProgress||!M?.mapping)throw Error('युक्तधारा की स्रोत फ़ाइल उपलब्ध नहीं है।');
  const normalizeCode=code=>String(code).trim().toUpperCase();
+ const registerByGP=new Map(master.gps.map(g=>[String(g.code),{ts:Number(g.ts)||0,as:Number(g.as)||0}]));
  const effectiveTS=R?.startDate===S.startDate&&Array.isArray(R.tsWorks)?R.tsWorks:S.works;
  const effectiveAS=R?.startDate===S.startDate&&Array.isArray(R.asWorks)?R.asWorks:(A?.works||[]);
  const tsCodes=new Set(effectiveTS.map(w=>normalizeCode(w.workCode)));
@@ -208,8 +209,8 @@ async function start(){
   }
   return result;
  };
- const tsByGP=byGP(effectiveTS);
- const asByGP=byGP(completeAS?effectiveAS:[]);
+ const detailTsByGP=byGP(effectiveTS);
+ const detailAsByGP=byGP(completeAS?effectiveAS:[]);
  const verifiedAsByGP=byGP((fallbackAS?.rows||[]).filter(w=>w.asStatus==='Available'&&w.asSanctionDate>=S.startDate));
  const mapping=new Map(M.mapping.map(r=>[gpKey(r.janpad,r.gp),r.engineer]));
  const yd=new Map(Object.entries(Y.gpProgress).flatMap(([b,rs])=>rs.map(r=>[gpKey(b,r.gp),r])));
@@ -230,7 +231,7 @@ async function start(){
  function geotag(gp,progress){
   if(!B||!completeAS)return {};
   const codes=taggedByGP.get(gp)||[];
-  const as=asByGP.get(gp)||0;
+  const as=detailAsByGP.get(gp)||0;
   const ids=ongoingIds(progress),ongoing=progress?.ongoing;
   const matched=codes.filter(code=>ids.has(code)).length;
   const minOngoing=Number.isInteger(ongoing)?Math.max(0,matched-Math.max(0,ids.size-ongoing)):0;
@@ -266,7 +267,8 @@ async function start(){
  for(const g of master.gps){
   const b=blockNames[g.code.slice(0,7)],k=gpKey(b,g.gp),r=yd.get(k)||(reconciled.has(block(b))?noActivity:null);
   if(r)matched.add(k);
-  blocks.get(b).push({engineer:mapping.get(k)||'उपयंत्री मैपिंग उपलब्ध नहीं',...geotag(g.code,r),received:r?.worksReceived,created:r?.worksCreated,ts:tsByGP.get(g.code)||0,as:completeAS?(asByGP.get(g.code)||0):null,verifiedAs:verifiedAsByGP.get(g.code)||0,ongoing:r?.ongoing??null,...convergence(r),...finance(r,g.code)});
+  const register=registerByGP.get(String(g.code))||{ts:0,as:0};
+  blocks.get(b).push({engineer:mapping.get(k)||'उपयंत्री मैपिंग उपलब्ध नहीं',...geotag(g.code,r),received:r?.worksReceived,created:r?.worksCreated,ts:register.ts,as:register.as,verifiedAs:verifiedAsByGP.get(g.code)||0,ongoing:r?.ongoing??null,...convergence(r),...finance(r,g.code)});
  }
  // Preserve unmatched official GP activity in the Janpad total.
  for(const [b,rr] of Object.entries(Y.gpProgress)){
@@ -283,13 +285,13 @@ async function start(){
   const r=totals(rs),o=official.get(block(b));
   const bhuvanBlock=B?.blocks?.find(x=>block(x.janpad)===block(b));
   const officialGeo=B?.officialDate==='19/11/2026'?officialBhuvan1911[block(b)]:bhuvanBlock?.receivedBhuvan;
-  const totalTs=officialTsByBlock.has(b)?officialTsByBlock.get(b):rs.reduce((n,x)=>n+(x.ts||0),0);
-  const totalAs=completeAS?(officialAsByBlock.get(b)||0):null;
-  summary.set(b,{...r,ts:totalTs,as:totalAs,verifiedAs:rs.reduce((n,x)=>n+(x.verifiedAs||0),0),received:o.worksReceived,created:o.worksCreated,ongoing:o.ongoing,...(Number.isInteger(officialGeo)?{geo:officialGeo,geoPending:Math.max(0,totalAs-officialGeo)}:{})});
+  const totalTs=rs.reduce((n,x)=>n+(x.ts||0),0);
+  const totalAs=rs.reduce((n,x)=>n+(x.as||0),0);
+  summary.set(b,{...r,ts:totalTs,as:totalAs,verifiedAs:rs.reduce((n,x)=>n+(x.verifiedAs||0),0),received:o.worksReceived,created:o.worksCreated,ongoing:o.ongoing,...(Number.isInteger(officialGeo)?{geo:officialGeo}:{})});
  }
  const chainAlerts=[];
  for(const [b,r] of summary){
-  if([r.created,r.ts,r.as].every(Number.isInteger)&&!(r.created>=r.ts&&r.ts>=r.as))chainAlerts.push(b+' में Created ≥ TS ≥ AS क्रम का मिलान नहीं हुआ');
+  if([r.ts,r.as].every(Number.isInteger)&&r.ts<r.as)chainAlerts.push(b+' में SECURE TS ≥ AS क्रम का मिलान नहीं हुआ');
   if(Number.isInteger(r.created)&&Number.isInteger(r.ongoing)&&r.ongoing>r.created)chainAlerts.push(b+' में Ongoing, Created से अधिक है');
  }
  const nagodChain=summary.get('NAGOD');
