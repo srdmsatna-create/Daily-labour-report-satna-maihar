@@ -77,6 +77,14 @@ def validate(group,root):
    raise ValueError('Current verified Material Rejected/Reprocessed 32-row snapshot required')
   if not any(int(r.get('rejectedCount') or 0) or float(r.get('rejectedAmount') or 0) for r in rows):
    raise ValueError('All-zero Material Rejected snapshot rejected')
+ if group=='yuktdhara':
+  d=data(root/'yuktdhara-official-data.js');rows=d.get('rows',[]);gps=d.get('gpRows',[])
+  today=datetime.now(IST).strftime('%d/%m/%Y')
+  if d.get('officialDate')!=today or len(rows)!=8 or len(gps)!=695:
+   raise ValueError('Current R33.1 requires 8 Janpads and all 695 GP rows')
+  for field in ('worksReceived','worksCreated','ongoing'):
+   if sum(int(r.get(field) or 0) for r in rows)!=sum(int(r.get(field) or 0) for r in gps):
+    raise ValueError('R33.1 GP '+field+' total does not reconcile to Janpad total')
  if group=='anushravan_sipri':
   d=data(root/'anushravan-sipri-data.js')
   if not d.get('verified') or d.get('officialDate')!=datetime.now(IST).strftime('%d-%m-%Y'):raise ValueError('Current official SIPRI Anushravan snapshot required')
