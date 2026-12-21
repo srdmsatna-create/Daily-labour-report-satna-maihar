@@ -32,6 +32,7 @@ GROUPS=[
  ('block_statistics',[['scripts_local/update_satna_block_statistics.py']],['vbg-block-stats.js']),
  ('statistics_ekyc_material',[['scripts_local/update_statistics_ekyc_material.py']],['data/statistics-ekyc-material-latest.json']),
  ('mis_612',[['scripts_local/update_mis_612_work_details.py']],['data/Ongoing_Works_dynamic_work_details_latest.csv','data/mis-6.12-status.json','ongoing-details.js','ongoing-details.json.gz','r612-yd-convergence.js']),
+ ('yuktdhara_secure_finance',[['scripts_local/build_yuktdhara_secure_finance.py']],['yuktdhara-secure-finance-data.js']),
  ('pmay_janpad_summary',[['scripts_local/update_pmay_janpad_summary.py']],['pmay-janpad-summary-data.js']),
  ('yuktdhara_today_sources',[['scripts_local/refresh_yuktdhara_today_sources.py','--url',GP_URL]],['shramik-gp-progress-data.js','gp-emuster-data.js']),
  ('yuktdhara_mr_labour_history', [['scripts_local/update_yuktdhara_mr_labour_history.py']], ['data/yuktdhara-mr-labour-history.json']),
