@@ -5,7 +5,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'jgsa3-live-data.js'
-URLS={'block':'https://jgsa.nregsmp.org/rankings.php?level=block&district=1712','gp':'https://jgsa.nregsmp.org/rankings.php?level=gp&district=1712'}
+URLS={
+ 'district':'https://jgsa.nregsmp.org/rankings.php?level=district',
+ 'block':'https://jgsa.nregsmp.org/rankings.php?level=block&district=1712',
+ 'gp':'https://jgsa.nregsmp.org/rankings.php?level=gp&district=1712'
+}
 PARAMETERS=(r'budget|बजट',r'new\s*work|नवीन',r'mwc',r'svs',r'pre.?abhiyan|पूर्व')
 def clean(x):return re.sub(r'\s+',' ',re.sub(r'<[^>]+>','',x or '')).strip()
 def parse(source):
@@ -63,7 +67,14 @@ def main():
  from playwright.sync_api import sync_playwright
  result={}
  with sync_playwright() as pw:
-  browser=pw.chromium.launch(headless=True,args=['--disable-http2']);page=browser.new_page(user_agent='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/128 Safari/537.36')
+  browser=None
+  launch_errors=[]
+  for channel in ('chrome','msedge',None):
+   try:
+    browser=pw.chromium.launch(headless=True,args=['--disable-http2'],**({'channel':channel} if channel else {}));break
+   except Exception as exc:launch_errors.append(str(exc))
+  if browser is None:raise RuntimeError('Chrome/Edge launch failed: '+' | '.join(launch_errors))
+  page=browser.new_page(user_agent='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/128 Safari/537.36')
   for level,url in URLS.items():
    last_error=None
    for attempt in range(1,4):
@@ -79,9 +90,10 @@ def main():
      if attempt==3:raise RuntimeError(f'Official {level} ranking unavailable after 3 page retries: {exc}')
      page.wait_for_timeout(2000*attempt)
   browser.close()
+ if len(result['district']['rows'])!=52:raise RuntimeError(f"Official JGSA 3.0 district ranking incomplete: expected 52, got {len(result['district']['rows'])}; previous verified data retained")
  if len(result['block']['rows'])!=8:raise RuntimeError('Official JGSA 3.0 requires exactly 8 Satna-Maihar block rows; previous verified data retained')
  if len(result['gp']['rows'])!=695:raise RuntimeError(f"Official JGSA 3.0 GP ranking incomplete: expected 695, got {len(result['gp']['rows'])}; previous verified data retained")
  payload={'officialDate':datetime.now(timezone(timedelta(hours=5,minutes=30))).strftime('%d-%m-%Y'),'source':URLS['block'],'verified':True,**result}
  OUT.write_text('window.JGSA3_LIVE='+json.dumps(payload,ensure_ascii=False,separators=(',',':'))+';\n',encoding='utf-8')
- print('JGSA 3.0 official ranking updated:',len(result['block']['rows']),'block rows')
+ print('JGSA 3.0 official ranking updated:',len(result['district']['rows']),'district,',len(result['block']['rows']),'block and',len(result['gp']['rows']),'GP rows')
 if __name__=='__main__':main()
