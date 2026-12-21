@@ -180,7 +180,7 @@ def report_inventory(root=ROOT):
         print(str(index) + '. ' + group + ': ' + ', '.join(c[0] for c in commands), flush=True)
         missing.extend(c[0] for c in commands if not (root / c[0]).is_file())
     print('SOURCE FILE / SEPARATE UPDATER REQUIRED: SIPRI Planning Summary Excel import; '
-          'R10.3 Work Demand; Phase-II After Geotag; JGSA; AwaasPlus installments. '
+          'R10.3 Work Demand; Phase-II After Geotag; AwaasPlus installments. '
           'These are not marked refreshed by this daily run.', flush=True)
     if missing:
         raise RuntimeError('Missing updater scripts: ' + ', '.join(sorted(set(missing))))
@@ -217,7 +217,13 @@ def main():
     try:
         run(['git', 'fetch', 'origin', '+refs/heads/main:refs/remotes/origin/main'])
         stage = Path(tempfile.mkdtemp(prefix='SRDM_DAILY_')) / 'report'
-        run(['git', 'worktree', 'add', '--detach', str(stage), 'origin/main'])
+        run(['git', 'worktree', 'add', '--detach', '--no-checkout', str(stage), 'origin/main'])
+        # An outer low-disk launcher may enable sparse checkout. Scope full
+        # checkout to this disposable reporting worktree only, otherwise
+        # scripts/ and data/ can be omitted and the inventory aborts before refresh.
+        run(['git', 'sparse-checkout', 'set', '--no-cone', '/*'], stage)
+        run(['git', 'checkout', '--force', '--detach', 'origin/main'], stage)
+        print('Full report worktree ready (including scripts/, scripts_local/, data/).', flush=True)
         spec = importlib.util.spec_from_file_location('daily_feeds', stage / 'scripts_local/update_all_tabs.py')
         feeds = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(feeds)
