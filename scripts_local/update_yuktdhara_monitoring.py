@@ -14,7 +14,7 @@ def get_root():
     return Path.cwd()
 
 ROOT = get_root()
-URL = "https://vbgramgrep.dord.gov.in/vbgramg/Yuktdhara_rpt.aspx?payload=rCItcjm0CAVylohlZQkZjREFUa1xC6visCYEM0yVs67VaqioyxBCF688LA6322WU3bsunwYrI7BVFuRIR3HXqJNQs-qn1odYSxziqGDRC7BS3v_-Is3IxQ63YS7DPMBWl9i8fMAEd-pmNJZ20jlsU96bVjBZPAyyn0edeHjldrqYnKWc8JexV1kz0st7PjblPoRnRaxatyr0lgarVnCeZlXp733ThiyKU47IOkx9woZKpr5sQhAu1tZdsmlVw-RE"
+URL = "https://vbgramgrep.dord.gov.in/vbgramg/Yuktdhara_rpt.aspx?payload=-Bv6-xdAM9Wq1W9bBDfjCS8CjdWl41f32xFLaXx0uhM_OCKkJJprG6HMhWxRr1bFzZ9iCf09gQzI0ESr107Hv3sDHCKl6RHhWNJ6Q4YAw0O4IJDhLKfWdgQoVxRQC6nbTlm51hj9AI9FGk23HOYInQFo8C0Vw7715sRbHJlEyiJmVVGj3fFWI-irlwUTHViz-QTC-P6Ure_nvBXcSpNvMg9RLUjAuYIK9WK8W2MTQ0OVVGbBdYjB6MRazVbtO_SI"
 BLOCKS = {"AMARPATAN","MAIHAR","MAJHGAWAN","NAGOD","RAMNAGAR","RAMPUR BAGHELAN","SATNA","UNCHAHARA"}
 BHUVAN_BASE = "https://bhuvan-app2.nrsc.gov.in/planner_v3/yuktdhara_dashboard/public_dashboard/"
 BHUVAN_INDEX = BHUVAN_BASE + "index.php?state=17&district=1712&go=1"
@@ -153,14 +153,34 @@ def fetch_bhuvan_detail():
 def fetch():
     req=urllib.request.Request(URL,headers={"User-Agent":"Mozilla/5.0","Cache-Control":"no-cache"})
     source=open_url(req,timeout=90).read().decode("utf-8","ignore")
-    rows=[]
+    rows=[]; block_urls={}
     for tr in re.findall(r"<tr[^>]*>(.*?)</tr>",source,re.I|re.S):
         cells=[clean(x) for x in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>",tr,re.I|re.S)]
         if len(cells)>=9 and cells[1].upper() in BLOCKS:
-            rows.append({"block":cells[1].upper(),"gp":num(cells[2]),"gpReceived":num(cells[3]),"worksReceived":num(cells[4]),"worksCreated":num(cells[5]),"yetToStart":num(cells[6]),"ongoing":num(cells[7]),"completed":num(cells[8])})
+            block=cells[1].upper()
+            rows.append({"block":block,"gp":num(cells[2]),"gpReceived":num(cells[3]),"worksReceived":num(cells[4]),"worksCreated":num(cells[5]),"yetToStart":num(cells[6]),"ongoing":num(cells[7]),"completed":num(cells[8])})
+            href=re.search(r'href=["\']([^"\']+)["\'][^>]*>\s*'+re.escape(cells[1]),tr,re.I|re.S)
+            if href:block_urls[block]=urllib.parse.urljoin(URL,html.unescape(href.group(1)))
     if len(rows)!=8: raise RuntimeError(f"Expected 8 Yuktdhara blocks, got {len(rows)}")
+    if set(block_urls)!=BLOCKS: raise RuntimeError(f"Expected 8 Yuktdhara GP drill-down links, got {len(block_urls)}")
+    gp_rows=[]
+    for block in sorted(BLOCKS):
+        print(f"Fetching Yuktdhara GP columns 5, 6 and 8: {block}",flush=True)
+        req=urllib.request.Request(block_urls[block],headers={"User-Agent":"Mozilla/5.0","Cache-Control":"no-cache"})
+        detail=open_url(req,timeout=90).read().decode("utf-8","ignore")
+        local=[]
+        for tr in re.findall(r"<tr[^>]*>(.*?)</tr>",detail,re.I|re.S):
+            cells=[clean(x) for x in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>",tr,re.I|re.S)]
+            if len(cells)==7 and re.fullmatch(r"\d+",cells[0]) and cells[1] and not re.fullmatch(r"\d+",cells[1]) and cells[1].upper()!="TOTAL":
+                local.append({"block":block,"gp":cells[1].upper(),"worksReceived":num(cells[2]),"worksCreated":num(cells[3]),"ongoing":num(cells[5])})
+        expected=next(r for r in rows if r["block"]==block)
+        if len(local)!=expected["gp"]: raise RuntimeError(f"{block}: expected {expected['gp']} GP rows, got {len(local)}")
+        for field in ("worksReceived","worksCreated","ongoing"):
+            if sum(r[field] for r in local)!=expected[field]: raise RuntimeError(f"{block}: GP {field} total does not match official Janpad total")
+        gp_rows.extend(local)
+    if len(gp_rows)!=695: raise RuntimeError(f"Expected 695 Yuktdhara GP rows, got {len(gp_rows)}")
     m=re.search(r'id="ContentPlaceHolder1_Shedule_updated_date"[^>]*>([^<]+)',source,re.I)
-    payload={"title":"R33.1 Yuktdhara Monitoring Report","financialYear":"2026-2027","district":"SATNA","officialDate":clean(m.group(1)) if m else "","updatedAt":datetime.now(timezone.utc).isoformat(),"source":URL,"rows":rows}
+    payload={"title":"R33.1 Yuktdhara Monitoring Report","financialYear":"2026-2027","district":"SATNA","officialDate":clean(m.group(1)) if m else "","updatedAt":datetime.now(timezone.utc).isoformat(),"source":URL,"columns":{"5":"No. of works Received from Yuktdhara","6":"No. of Works Created in VB-G RAM G (out of Col 5)","8":"No. of Works Ongoing"},"rows":rows,"gpRows":gp_rows}
     # Keep the detailed Bhuvan Sub Engineer dataset in yuktdhara-data.js intact.
     # The live VB-G RAM G block summary is a different schema and must use its
     # own file; otherwise the detailed Yuktdhara dashboard becomes blank.
