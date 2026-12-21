@@ -24,7 +24,7 @@ if(!D?.works||!D.gpProgressVerified)throw Error('मस्टर रोल क�
 const response=await fetch('data/pmayg-latest.json',{cache:'no-store'});if(!response.ok)throw Error('PMAY-G डेटा लोड नहीं हुआ');const master=await response.json();
 if(!master.allYears||!Array.isArray(master.rows))throw Error('PMAY-G डेटा अधूरा है');
 const physicalResponse=await fetch('data/pmayg-physical-latest.json',{cache:'no-store'});if(!physicalResponse.ok)throw Error('भौतिक पूर्ण कार्यों का डेटा लोड नहीं हुआ');const physical=await physicalResponse.json();if(!Array.isArray(physical.rows))throw Error('भौतिक पूर्ण डेटा अधूरा है');
-window.SRDM_FIX_ALLOCATION(master);window.SRDM_FIX_ALLOCATION(physical);
+window.SRDM_FIX_ALLOCATION?.(master);window.SRDM_FIX_ALLOCATION?.(physical);
 const issued=new Set(D.works.filter(r=>r.category==='PMAY-G').map(r=>code(r.code))),unique=new Map();
 for(const w of [...master.rows,...physical.rows.map(r=>({...r,wageBooked:Object.values(r.sources||{}).reduce((sum,source)=>sum+(Number.isFinite(source.wageBooked)?source.wageBooked:NaN),0)}))]){if(!/PMAY/i.test(w.type||'')||!['Ongoing','Approved','Physically Completed'].includes(w.status))continue;
 if(!w.code||!Number.isFinite(w.sanction)||!Number.isFinite(w.wageBooked))throw Error('राशि या Work Code उपलब्ध नहीं है');
@@ -64,3 +64,4 @@ function download(lines,name){const csv='\ufeff'+lines.map(r=>r.map(v=>'"'+Strin
 }catch(err){$('meta').textContent='रिपोर्ट लोड नहीं हुई: '+err.message;$('note').textContent='स्रोत उपलब्ध होने पर पृष्ठ पुनः लोड करें। अधूरे डेटा पर शून्य नहीं दिखाया गया है।';}
 })();
 </script></body></html>
+
