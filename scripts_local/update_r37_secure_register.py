@@ -92,7 +92,7 @@ def collect_register(kind, client=None):
             if not code.startswith(block) or code in counts or count < 0:
                 raise ValueError(f'Invalid {kind.upper()} GP register: {code}')
             counts[code] = {'gp': row['pname'], 'count': count,
-                            'works': int(row.get('totalnrega') or 0)}
+                            'works': int(row['totalnrega']) if str(row.get('totalnrega') or '').strip() else None}
         if len(counts) != size or sum(r['count'] for r in counts.values()) != expected[block]:
             raise ValueError(f'{kind.upper()} GP totals differ from block {block}')
         gps.update(counts)
@@ -111,6 +111,9 @@ def collect():
             admin = collect_register('as', client)
     if ts.keys() != admin.keys():
         raise ValueError('SECURE TS and AS GP coverage differs')
+    for code, row in ts.items():
+        if row['count'] < admin[code]['count'] or row['works'] is None or row['works'] < row['count']:
+            raise ValueError(f'Unreconciled SECURE Works/TS/AS for GP {code}; prior verified snapshot retained')
     return {
         'fy': FY,
         'updatedAt': datetime.now(IST).isoformat(),
@@ -127,3 +130,4 @@ if __name__ == '__main__':
     tmp.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     tmp.replace(OUTPUT)
     print(f"SECURE R-3.7: {len(data['gps'])} GPs verified", flush=True)
+
