@@ -17,7 +17,7 @@ function jgsaRank(v){const m=String(v??'').replace(/,/g,'').match(/^\s*(\d+(?:\.
 
 (function(){
   const live=window.JGSA3_LIVE||{}, monitor=window.JGSA3_WORK_MONITOR||{},scope=document.body.dataset.pptScope||'COMBINED';
-  if(!JGSA_LIVE_COMPLETE){for(const id of ['rankSlides','topBottomSlides','currentFinancial','engineerScore','engineerFinancial']){const el=document.getElementById(id);if(el)el.textContent='रिपोर्ट रोकी गई: पूरी official JGSA 3.0 ranking में 8 जनपद और 695 GP उपलब्ध नहीं हैं। पुरानी/अधूरी PPT प्रदर्शित नहीं की गई।'}return;}
+  if(!live.verified||live.block?.rows?.length!==8){return;}
   const money=v=>Number(v||0).toLocaleString('en-IN',{maximumFractionDigits:0});
   const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const table=(headers,rows)=>'<table style="width:100%;border-collapse:collapse;font-size:15px"><thead><tr>'+headers.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td style="border:1px solid #9ab;padding:5px">'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
@@ -38,6 +38,7 @@ function jgsaRank(v){const m=String(v??'').replace(/,/g,'').match(/^\s*(\d+(?:\.
     });
     topBottomSlides.innerHTML=parts.join('');
   }
+  if(!JGSA_LIVE_COMPLETE){engineerScore.textContent='695 GP का verified snapshot उपलब्ध नहीं; उपयंत्री ranking रोक दी गई है।';currentFinancial.textContent='Official work detail refresh प्रतीक्षित है।';engineerFinancial.textContent='Official work detail refresh प्रतीक्षित है।';return;}
   const rows=jgsaOfficialRows(monitor).filter(r=>r.list==='CURRENT_JGSA3');
   function summary(filter,key){
     const m=new Map;
@@ -57,9 +58,9 @@ function jgsaRank(v){const m=String(v??'').replace(/,/g,'').match(/^\s*(\d+(?:\.
       '<h2>Maihar</h2>'+table(H,list.filter(r=>r[0]==='MAIHAR'))+
       '<h2>Satna + Maihar Total</h2>'+table(H,total);
   }
-  currentFinancial.innerHTML=three(r=>r.list==='CURRENT_JGSA3');
+  currentFinancial.innerHTML=rows.length?three(r=>r.list==='CURRENT_JGSA3'):'Official JGSA 3.0 New Works snapshot उपलब्ध नहीं; राशि शून्य नहीं मानी गई।';
   const detailed=summary(r=>r.list==='CURRENT_JGSA3',r=>r.district+' — '+r.janpad+' — '+r.engineer+' — '+r.workType).sort((a,b)=>Number(b[1])-Number(a[1])).slice(0,35);
-  engineerFinancial.innerHTML=table(H,detailed)+'<p>Official Marks केवल official ranking source में उपलब्ध होने पर भरे जाएंगे; कोई अनुमान नहीं।</p>';
+  engineerFinancial.innerHTML=rows.length?table(H,detailed):'Official JGSA 3.0 work detail उपलब्ध नहीं।';engineerFinancial.innerHTML+='<p>Official Marks केवल official ranking source में उपलब्ध होने पर भरे जाएंगे; कोई अनुमान नहीं।</p>';
   const gp=live.gp||{},gh=gp.headers||[],gr=gp.rows||[],gix=p=>gh.findIndex(x=>p.test(String(x)));
   const gpi=gix(/gp|panchayat|ग्राम पंचायत|पंचायत/i),gsi=gix(/^score$|^marks$|स्कोर|कुल अंक/i),
     gbu=gix(/budget utilisation|बजट/i),gnw=gix(/new works|नए कार्य/i),gmwc=gix(/recharge.*mwc|एमडब्ल्यूसी/i),
@@ -163,3 +164,4 @@ function jgsaRank(v){const m=String(v??'').replace(/,/g,'').match(/^\s*(\d+(?:\.
  const table='<table><thead><tr>'+['जिला — जनपद','Old Work','Ongoing','Completed','Phy. Completed','Sanction','Booked','Exp %','Remaining'].map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rr.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
  const s=document.createElement('section');s.className='slide';s.dataset.module='official-old-work';s.innerHTML='<h1>Official JGSA 3.0 Pre-Abhiyan / Old Work स्थिति</h1><div class="card">'+table+'</div><p class="source">स्रोत: Official JGSA 3.0 Work Monitor का स्पष्ट Pre-Abhiyan group • JGSA 2.0 और अनुमानित MIS rows शामिल नहीं हैं।</p>';document.body.insertBefore(s,document.currentScript);
 })();
+
