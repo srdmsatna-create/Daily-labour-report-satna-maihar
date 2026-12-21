@@ -38,6 +38,7 @@ body{font-size:17px}h1{font-size:30px}h2{font-size:23px}.note{font-size:15px}th{
  header{border:0!important}section{border:0!important}table{width:100%!important;min-width:0!important;table-layout:auto!important;border:2px solid #000!important}
  th,td,td:nth-child(-n+3),td:nth-child(2){border:1px solid #000!important;color:#000!important;font-family:"Nirmala UI",Arial,sans-serif!important;font-size:11pt!important;line-height:1.2!important;padding:5px 3px!important;font-weight:800!important}
  th{font-size:10.5pt!important;font-weight:900!important}tbody tr:nth-child(even),tbody tr.janpad-total,.total,.grand{background:#fff!important}tbody tr.janpad-total td,.total td,.grand td{border-top:2px solid #000!important;font-weight:900!important}td.remaining{color:#000!important}.note{font-size:10pt!important;color:#000!important}h1{font-size:20pt!important;color:#000!important}h2,#reportTitle{font-size:15pt!important;color:#000!important}.sort-arrow{display:none!important}
+ body[data-print="sector"] table{table-layout:fixed!important}body[data-print="sector"] th,body[data-print="sector"] td{font-size:7.6pt!important;padding:3px 2px!important;overflow-wrap:anywhere!important}body[data-print="sector"] td:last-child,body[data-print="sector"] th:last-child{font-size:8pt!important;white-space:nowrap!important}
 }
 </style></head>
 <body>
@@ -45,7 +46,7 @@ body{font-size:17px}h1{font-size:30px}h2{font-size:23px}.note{font-size:15px}th{
 <main>
 <style>.freshness-warning{margin:8px 0 12px;padding:10px 13px;border:2px solid #b42332;border-radius:9px;background:#fff1f2;color:#8b1d28;font-weight:900;line-height:1.55}.district-cards{display:grid;grid-template-columns:repeat(3,minmax(220px,1fr));gap:10px;margin:10px 0 12px}.district-card{border:2px solid #17699a;border-radius:10px;padding:11px 13px;background:#dceefd;color:#163b59}.district-card.satna{border-color:#a87308;background:#fff0c9}.district-card.combined{border-color:#22704c;background:#dcebdc}.district-card h3{margin:0 0 7px;font-size:17px}.district-card p{margin:3px 0;font-size:16px;font-weight:900}.district-card strong{font-size:20px}@media(max-width:800px){.district-cards{grid-template-columns:1fr}}@media print{.freshness-warning{font-size:9pt}.district-cards{grid-template-columns:repeat(3,1fr)}.district-card{padding:5px}.district-card h3,.district-card p{font-size:9pt}.district-card strong{font-size:11pt}}</style>
 <section id="summary"><h2>जिला एवं जनपदवार प्रगति — दिनांक <span id="reportDate">—</span></h2><div id="freshnessWarning" class="freshness-warning" hidden></div><p class="note" id="ongoingGeoBasis"></p><div class="district-cards"><article class="district-card"><h3>Maihar जिला योग</h3><p>Sanction ₹ <strong id="maiharSanction">—</strong> लाख</p><p>Booked ₹ <strong id="maiharBooked">—</strong> लाख</p><p>Exp <strong id="maiharExp">—</strong></p></article><article class="district-card satna"><h3>Satna जिला योग</h3><p>Sanction ₹ <strong id="satnaSanction">—</strong> लाख</p><p>Booked ₹ <strong id="satnaBooked">—</strong> लाख</p><p>Exp <strong id="satnaExp">—</strong></p></article><article class="district-card combined"><h3>दोनों जिलों का संयुक्त कुल</h3><p>Sanction ₹ <strong id="totalSanction">—</strong> लाख</p><p>Booked ₹ <strong id="totalBooked">—</strong> लाख</p><p>Exp <strong id="totalExp">—</strong></p></article></div><div class="tools"><button data-print="summary">जिला / जनपद PDF</button></div><div class="wrap" id="summaryTable" aria-live="polite">जनपदवार आँकड़े लोड हो रहे हैं…</div></section>
-<section id="sector"><h2>उपयंत्री / सेक्टरवार प्रगति</h2><div class="tools"><label>जनपद <select id="block"><option value="">सभी जनपद</option></select></label><button data-print="sector">उपयंत्री / सेक्टर PDF</button></div><div class="wrap" id="sectorTable" aria-live="polite">उपयंत्रीवार आँकड़े लोड हो रहे हैं…</div></section>
+<section id="sector"><h2>क्लस्टर एवं उपयंत्रीवार प्रगति</h2><div class="tools"><label>जनपद <select id="block"><option value="">सभी जनपद</option></select></label><label>क्लस्टर <select id="cluster"><option value="">सभी क्लस्टर</option></select></label><button data-print="sector">क्लस्टर / उपयंत्री PDF</button></div><div class="wrap" id="sectorTable" aria-live="polite">क्लस्टर एवं उपयंत्रीवार आँकड़े लोड हो रहे हैं…</div></section>
 <section id="r617"><h2>R6.17 / R6.22 — जनपद, GP और कार्यवार विवरण</h2><div id="r617Detail" aria-live="polite">GP और कार्यवार विवरण लोड हो रहा है…</div></section>
 <section class="note" id="sources"><p id="status" role="status">डेटा लोड हो रहा है…</p><p>कुल TS और कुल AS क्रमशः official SECURE TS Register (mvsl=69) तथा AS Register (mvsl=68) के FY 2026-27 current-year GP counts हैं। शेष TS = बने वर्क कोड − TS और शेष AS = TS − AS केवल समान दायरे में लागू होने पर दिखते हैं। Geo Tag columns SECURE AS के /YD/ कार्य-कोड और BHUVAN R6.17/R6.22 के verified मिलान पर आधारित अलग indicator हैं। बिना अभिसरण और अभिसरण का आधार R6.12 MIS का Is Secure कॉलम है।</p></section>
 </main>
@@ -75,20 +76,20 @@ const janpadColors={
  NAGOD:['#fbe4e4','#b43c34'],'RAMPUR BAGHELAN':['#ddf2f4','#087d89'],
  SOHAWAL:['#f9e4ef','#a34071'],UNCHAHARA:['#f2edd9','#806515']
 };
-function row(d,b,e,r,cls='',withSector=false){
+function row(d,b,e,r,cls='',withSector=false,cluster=''){
  const palette=cls==='janpad-total'?janpadColors[b]:null;
  const colorStyle=palette?' style="--janpad-fill:'+palette[0]+';--janpad-accent:'+palette[1]+'"':'';
  const values=[r.received,r.created,sub(r.received,r.created),r.ts,sub(r.created,r.ts),r.as,sub(r.ts,r.as),r.non,r.conv,r.pending,r.geo,r.geoPending,r.afterGeoMin,r.ongoing,r.sanction==null?null:r.sanction/100000,r.booked==null?null:r.booked/100000,r.expPct];
- if(withSector)values.splice(4,0,r.nilGpTs);
- const names=[d,b,...(withSector?[e]:[])];
- return '<tr class="'+cls+'"'+colorStyle+'>'+names.map(v=>'<td>'+esc(v)+'</td>').join('')+values.map((v,i)=>{const bi=withSector&&i>=4?i-1:i,inserted=withSector&&i===4;return '<td'+(!inserted&&remainingColumns.has(bi)&&v!=null?' class="remaining" style="--metric-color:'+metricColors[bi]+'"':'')+'>'+(inserted?fmt(v):bi===5&&v==null&&r.verifiedAs?'≥ '+fmt(r.verifiedAs):bi===12?range(v,r.afterGeoMax):bi===14||bi===15?(v==null?'—':Number(v).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})):bi===16?(v==null?'—':Number(v).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})+'%'):fmt(v))+'</td>'}).join('')+'</tr>';
+ values.splice(4,0,r.nilGpTs);
+ const names=[d,b,...(withSector?[cluster,e]:[])];
+ return '<tr class="'+cls+'"'+colorStyle+'>'+names.map(v=>'<td>'+esc(v)+'</td>').join('')+values.map((v,i)=>{const bi=i>=4?i-1:i,inserted=i===4;return '<td'+(!inserted&&remainingColumns.has(bi)&&v!=null?' class="remaining" style="--metric-color:'+metricColors[bi]+'"':'')+'>'+(inserted?fmt(v):bi===5&&v==null&&r.verifiedAs?'≥ '+fmt(r.verifiedAs):bi===12?range(v,r.afterGeoMax):bi===14||bi===15?(v==null?'—':Number(v).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})):bi===16?(v==null?'—':Number(v).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})+'%'):fmt(v))+'</td>'}).join('')+'</tr>';
 }
 function table(body,sector){
- const widths=sector?[5,9,12]:[6,9];
- const metricLabels=sector?[...labels.slice(0,4),'Nil GP TS',...labels.slice(4)]:labels;
- const metricHeads=sector?[...metricColors.slice(0,4),'#8b1d28',...metricColors.slice(4)]:metricColors;
- const colors=['#214263','#17699a',...(sector?['#0b7180']:[]),...metricHeads];
- const titles=['जिला','जनपद',...(sector?['उपयंत्री / सेक्टर']:[]),...metricLabels];
+ const widths=sector?[4,7,9,10]:[6,9];
+ const metricLabels=[...labels.slice(0,4),'Nil GP TS',...labels.slice(4)];
+ const metricHeads=[...metricColors.slice(0,4),'#8b1d28',...metricColors.slice(4)];
+ const colors=['#214263','#17699a',...(sector?['#0b7180','#0b7180']:[]),...metricHeads];
+ const titles=['जिला','जनपद',...(sector?['क्लस्टर','उपयंत्री']:[]),...metricLabels];
  return '<table><colgroup>'+widths.map(w=>'<col style="width:'+w+'%">').join('')+metricLabels.map(()=>'<col>').join('')+'</colgroup><thead><tr>'+titles.map((l,i)=>'<th scope="col" aria-sort="none" style="--head:'+colors[i]+'"><button class="sort-heading" type="button">'+l+' <span class="sort-arrow" aria-hidden="true">↕</span></button></th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>';
 }
 function enableSort(container,sector){
@@ -104,7 +105,7 @@ function enableSort(container,sector){
   const body=table.tBodies[0];
   const value=row=>{
    const text=row.cells[index].textContent.trim();
-   if(index<(sector?3:2))return text;
+   if(index<(sector?4:2))return text;
    const number=text.match(/^(?:≥\s*)?([\d,]+)/);
    return number?Number(number[1].replaceAll(',','')):null;
   };
@@ -189,8 +190,8 @@ async function start(){
  const sourceConvergenceFlags=window.R612_YD_CONVERGENCE?.convergenceFlags;
  const CF=sourceConvergenceFlags?new Map(Object.entries(sourceConvergenceFlags)):null;
  let fallbackAS=null;
- const select=document.querySelector('#block');
- const defaultOption=select.options[0].outerHTML;
+ const select=document.querySelector('#block'),clusterSelect=document.querySelector('#cluster');
+ const defaultOption=select.options[0].outerHTML,defaultClusterOption=clusterSelect.options[0].outerHTML;
  function ongoingIds(progress){
   return new Set((progress?.ongoingCodes||[]).map(normalizeCode));
  }
@@ -217,7 +218,7 @@ async function start(){
  const detailTsByGP=byGP(effectiveTS);
  const detailAsByGP=byGP(completeAS?effectiveAS:[]);
  const verifiedAsByGP=byGP((fallbackAS?.rows||[]).filter(w=>w.asStatus==='Available'&&w.asSanctionDate>=S.startDate));
- const mapping=new Map(M.mapping.map(r=>[gpKey(r.janpad,r.gp),r.engineer]));
+ const mapping=new Map(M.mapping.map(r=>[gpKey(r.janpad,r.gp),{engineer:r.engineer||'उपयंत्री मैपिंग उपलब्ध नहीं',cluster:r.cluster||r.sector||'क्लस्टर मैपिंग उपलब्ध नहीं'}]));
  const yd=new Map(Object.entries(Y.gpProgress).flatMap(([b,rs])=>rs.map(r=>[gpKey(b,r.gp),r])));
  const kansaKey=gpKey('MAIHAR','KANSA');
  const kansa=yd.get(kansaKey);
@@ -273,19 +274,20 @@ async function start(){
   const b=blockNames[g.code.slice(0,7)],k=gpKey(b,g.gp),r=yd.get(k)||(reconciled.has(block(b))?noActivity:null);
   if(r)matched.add(k);
   const register=registerByGP.get(String(g.code))||{ts:0,as:0};
-  blocks.get(b).push({engineer:mapping.get(k)||'उपयंत्री मैपिंग उपलब्ध नहीं',...geotag(g.code,r),received:r?.worksReceived,created:r?.worksCreated,ts:register.ts,as:register.as,verifiedAs:verifiedAsByGP.get(g.code)||0,ongoing:r?.ongoing??null,...convergence(r),...finance(r,g.code)});
+  const owner=mapping.get(k)||{engineer:'उपयंत्री मैपिंग उपलब्ध नहीं',cluster:'क्लस्टर मैपिंग उपलब्ध नहीं'};
+  blocks.get(b).push({engineer:owner.engineer,cluster:owner.cluster,...geotag(g.code,r),received:r?.worksReceived,created:r?.worksCreated,ts:register.ts,as:register.as,verifiedAs:verifiedAsByGP.get(g.code)||0,ongoing:r?.ongoing??null,...convergence(r),...finance(r,g.code)});
  }
  // Preserve unmatched official GP activity in the Janpad total.
  for(const [b,rr] of Object.entries(Y.gpProgress)){
   const name=Object.keys(blockNames).map(k=>blockNames[k]).find(n=>block(n)===block(b));
-  for(const r of rr)if(!matched.has(gpKey(b,r.gp)))blocks.get(name).push({engineer:mapping.get(gpKey(b,r.gp))||'उपयंत्री मैपिंग उपलब्ध नहीं',received:r.worksReceived,created:r.worksCreated,ongoing:r.ongoing,...convergence(r),...finance(r,String(r.gpCode||'')),...(B&&completeAS?{geo:0,geoPending:0,afterGeoMin:0,afterGeoMax:0}:{})});
+  for(const r of rr)if(!matched.has(gpKey(b,r.gp))){const owner=mapping.get(gpKey(b,r.gp))||{engineer:'उपयंत्री मैपिंग उपलब्ध नहीं',cluster:'क्लस्टर मैपिंग उपलब्ध नहीं'};blocks.get(name).push({engineer:owner.engineer,cluster:owner.cluster,received:r.worksReceived,created:r.worksCreated,ongoing:r.ongoing,...convergence(r),...finance(r,String(r.gpCode||'')),...(B&&completeAS?{geo:0,geoPending:0,afterGeoMin:0,afterGeoMax:0}:{})});}
  }
  const groups=[['मैहर',['AMARPATAN','MAIHAR','RAMNAGAR']],['सतना',['MAJHGAWAN','NAGOD','RAMPUR BAGHELAN','SOHAWAL','UNCHAHARA']]];
  const summary=new Map();
  const sectors=new Map();
  for(const [b,rs] of blocks){
   const teams=new Map();
-  for(const r of rs){if(!teams.has(r.engineer))teams.set(r.engineer,[]);teams.get(r.engineer).push(r)}
+  for(const r of rs){const team=JSON.stringify([r.cluster||'क्लस्टर मैपिंग उपलब्ध नहीं',r.engineer]);if(!teams.has(team))teams.set(team,[]);teams.get(team).push(r)}
   sectors.set(b,teams);
   const r=totals(rs),o=official.get(block(b));
   const bhuvanBlock=B?.blocks?.find(x=>block(x.janpad)===block(b));
@@ -320,17 +322,18 @@ async function start(){
  const chosen=select.value;
  select.innerHTML=defaultOption+[...blocks.keys()].sort().map(b=>'<option>'+esc(b)+'</option>').join('');
  select.value=chosen;
+ function refreshClusters(){const wanted=select.value?[select.value]:[...blocks.keys()];const values=new Set();for(const b of wanted)for(const rs of sectors.get(b).values())for(const r of rs)values.add(r.cluster||'क्लस्टर मैपिंग उपलब्ध नहीं');const chosenCluster=clusterSelect.value;clusterSelect.innerHTML=defaultClusterOption+[...values].sort((a,b)=>a.localeCompare(b,'hi')).map(c=>'<option>'+esc(c)+'</option>').join('');clusterSelect.value=[...values].includes(chosenCluster)?chosenCluster:'';}
  function render(){
   let rows='';
   for(const [d,bs] of groups)for(const b of bs){
    if(select.value&&select.value!==b)continue;
-   for(const [e,rs] of [...sectors.get(b)].sort(([a],[b])=>a.localeCompare(b,'hi')))rows+=row(d,b,e,totals(rs),'',true);
-   rows+=row(d,b,'जनपद योग',summary.get(b),'janpad-total',true);
+   for(const [team,rs] of [...sectors.get(b)].sort(([a],[b])=>a.localeCompare(b,'hi'))){const [cluster,e]=JSON.parse(team);if(clusterSelect.value&&clusterSelect.value!==cluster)continue;rows+=row(d,b,e,totals(rs),'',true,cluster);}
+   if(!clusterSelect.value)rows+=row(d,b,'जनपद योग',summary.get(b),'janpad-total',true,'सभी क्लस्टर');
   }
-  if(!select.value)rows+=row('संयुक्त','कुल','',all,'grand',true);
+  if(!select.value&&!clusterSelect.value)rows+=row('संयुक्त','कुल','',all,'grand',true,'');
   document.querySelector('#sectorTable').innerHTML=table(rows,true);
  }
- select.onchange=render;render();
+ select.onchange=()=>{refreshClusters();render()};clusterSelect.onchange=render;refreshClusters();render();
  document.querySelector('#status').textContent='R33.1: '+Y.officialDate+' · TS/AS: SECURE register + R6.12 work-code reconciliation (01-10-2026 से)'+(R?.generatedAt?' · '+new Date(R.generatedAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'}):'')+' · वर्गीकरण नियम: Is Secure YES = Non-GAW; Convergence YES = GAW; जिन work codes में दोनों संकेत उपलब्ध नहीं हैं, वे अलग “R6.12 में वर्गीकरण उपलब्ध नहीं” column में दिखते हैं।';
  }
  draw();
@@ -346,8 +349,8 @@ window.addEventListener('afterprint',()=>delete document.body.dataset.print);
 start().catch(e=>{
  const message=String(e?.message||'').startsWith('रिपोर्ट रोकी गई:')?e.message:'मुख्य तालिका के स्रोत लोड नहीं हुए। Update BAT चलाएँ; पुराना/मिश्रित data प्रदर्शित नहीं किया गया।';
  const warning=document.querySelector('#freshnessWarning');warning.hidden=false;warning.textContent=message;document.querySelector('#ongoingGeoBasis').textContent='Verified same-date refresh होने पर इसी format में जिला, जनपद और वित्तीय values स्वतः दिखाई देंगी।';
- document.querySelector('#summaryTable').innerHTML=table('<tr><td colspan="19" style="padding:18px;text-align:center;color:#8b1d28">'+esc(message)+'</td></tr>',false);
- document.querySelector('#sectorTable').innerHTML=table('<tr><td colspan="21" style="padding:18px;text-align:center;color:#8b1d28">'+esc(message)+'</td></tr>',true);
+ document.querySelector('#summaryTable').innerHTML=table('<tr><td colspan="20" style="padding:18px;text-align:center;color:#8b1d28">'+esc(message)+'</td></tr>',false);
+ document.querySelector('#sectorTable').innerHTML=table('<tr><td colspan="22" style="padding:18px;text-align:center;color:#8b1d28">'+esc(message)+'</td></tr>',true);
  document.querySelector('#status').textContent=message;
  console.error(e);
 });

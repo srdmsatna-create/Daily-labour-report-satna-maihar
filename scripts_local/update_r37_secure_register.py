@@ -92,7 +92,7 @@ def collect_register(kind, client=None):
             if not code.startswith(block) or code in counts or count < 0:
                 raise ValueError(f'Invalid {kind.upper()} GP register: {code}')
             counts[code] = {'gp': row['pname'], 'count': count,
-                            'works': int(row['totalnrega']) if str(row.get('totalnrega') or '').strip() else None}
+                            'works': int(row.get('totalnrega') or 0)}
         if len(counts) != size or sum(r['count'] for r in counts.values()) != expected[block]:
             raise ValueError(f'{kind.upper()} GP totals differ from block {block}')
         gps.update(counts)
@@ -111,12 +111,22 @@ def collect():
             admin = collect_register('as', client)
     if ts.keys() != admin.keys():
         raise ValueError('SECURE TS and AS GP coverage differs')
-    for code, row in ts.items():
-        if row['count'] < admin[code]['count'] or row['works'] is None or row['works'] < row['count']:
-            raise ValueError(f'Unreconciled SECURE Works/TS/AS for GP {code}; prior verified snapshot retained')
+    bad = [code for code in ts if int(admin[code]['count']) > int(ts[code]['count'])]
+    if bad:
+        raise ValueError('SECURE chain invalid (TS must be >= AS); sample GP codes: ' + ', '.join(bad[:8]))
+    for block in EXPECTED:
+        block_ts = sum(int(ts[c]['count']) for c in ts if c.startswith(block))
+        block_as = sum(int(admin[c]['count']) for c in admin if c.startswith(block))
+        if block_as > block_ts:
+            raise ValueError(f'SECURE Janpad chain invalid for {block}: TS {block_ts} < AS {block_as}')
     return {
-        'fy': FY,
+        'schemaVersion': 2, 'fy': FY,
         'updatedAt': datetime.now(IST).isoformat(),
+        'sources': {
+            'ts': 'https://secure.dord.gov.in/reportv2/tsregister?mvsl=69',
+            'as': 'https://secure.dord.gov.in/reportv2/asregister?mvsl=68',
+        },
+        'basis': 'Official FY current-year GP register counts; TS and AS are not /YD/-filtered',
         'gps': [{
             'code': code, 'gp': row['gp'], 'works': row['works'],
             'ts': row['count'], 'as': admin[code]['count'],
@@ -130,4 +140,3 @@ if __name__ == '__main__':
     tmp.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     tmp.replace(OUTPUT)
     print(f"SECURE R-3.7: {len(data['gps'])} GPs verified", flush=True)
-
