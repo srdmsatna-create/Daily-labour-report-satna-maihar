@@ -124,7 +124,7 @@ def main():
   m=mapping.get((block_key(r['Janpad / Block Name']),norm(r['Panchayat Name'])))
   if not m:unmapped.append(r['Janpad / Block Name']+'/'+r['Panchayat Name'])
   def number(k):return float(r[k].replace(',','') or 0)
-  item={'district':m['District'] if m else '', 'janpad':r['Janpad / Block Name'],'cluster':m['Sector'] if m else 'Mapping pending','gp':r['Panchayat Name'],'engineer':m['Sub_Engineer'] if m else '', 'fy':r['Work Start Fin Year'],'status':r['Work Status'],'code':r['Work Code'],'name':r['Work Name'],'type':r['Work Type'],'sanction':number('Total Sanction (Rs)'),'booked':number('Booked Since Inception Wages (Rs)')+number('Booked Since Inception Material (Rs)'),'wageBooked':number('Booked Since Inception Wages (Rs)'),'materialBooked':number('Booked Since Inception Material (Rs)'),'mandays':number('Total Mandays'),'nregaMandays':r['_nregaMandays'],'vbgMandays':r['_vbgMandays'],'sourceCoverage':r['_sourceCoverage'],'targetMandays':90,'balanceMandays':max(90-number('Total Mandays'),0)}
+  item={'district':m['District'] if m else '', 'janpad':r['Janpad / Block Name'],'cluster':m['Sector'] if m else 'Mapping pending','gp':r['Panchayat Name'],'engineer':m['Sub_Engineer'] if m else '', 'fy':r['Work Start Fin Year'],'status':r['Work Status'],'code':r['Work Code'],'name':r['Work Name'],'type':r['Work Type'],'sanction':number('Total Sanction (Rs)'),'booked':number('Booked Since Inception Wages (Rs)')+number('Booked Since Inception Material (Rs)'),'wageBooked':number('Booked Since Inception Wages (Rs)'),'materialBooked':number('Booked Since Inception Material (Rs)'),'mandays':number('Total Mandays'),'nregaMandays':r['_nregaMandays'],'vbgMandays':r['_vbgMandays'],'sourceCoverage':r['_sourceCoverage'],'targetMandays':125,'targetWage':37500,'wageRate':300,'balanceMandays':max(125-number('Total Mandays'),0)}
   if item['code'] in unique and unique[item['code']]!=item:raise ValueError('Conflicting work code')
   unique[item['code']]=item
  if not unique:raise ValueError('Empty PMAY report')
@@ -136,3 +136,4 @@ def main():
 if __name__=='__main__':
  try:main()
  except Exception as e:print('FAILED PMAY-G; previous snapshot retained: '+str(e),flush=True);sys.exit(1)
+
