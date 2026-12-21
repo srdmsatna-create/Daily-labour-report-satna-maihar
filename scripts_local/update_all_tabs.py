@@ -213,7 +213,8 @@ def validate(group,root):
   if len({r['code'] for r in rows})!=len(rows):raise ValueError('Duplicate PMAY work codes')
   for r in rows:
    if r['status'] not in ('Ongoing','Approved') or not r.get('cluster'):raise ValueError('Invalid PMAY status/mapping')
-   if abs(r['mandays']-r['nregaMandays']-r['vbgMandays'])>0.000001 or abs(r['balanceMandays']-max(90-r['mandays'],0))>0.000001:raise ValueError('PMAY mandays arithmetic failed')
+   if r.get('targetMandays')!=125 or r.get('targetWage')!=37500 or r.get('wageRate')!=300:raise ValueError('PMAY target must be 125 days at Rs 300')
+   if abs(r['mandays']-r['nregaMandays']-r['vbgMandays'])>0.000001 or abs(r['balanceMandays']-max(125-r['mandays'],0))>0.000001:raise ValueError('PMAY mandays arithmetic failed')
  elif group=='above75':
   d=data(root/'data/above75-latest.json');rr=d.get('rows',[])
   if d.get('schemaVersion')!=3 or d.get('basis')!='r613-paid-validated' or not rr or d.get('detailedCount')!=len(rr):raise ValueError('Above75 R6.13 snapshot incomplete')
@@ -453,4 +454,5 @@ def main():
  # Keep failed sources visible to the scheduler while allowing fresh sources to publish.
  return 0 if payload['success'] else 1
 if __name__=='__main__':sys.exit(main())
+
 
