@@ -44,7 +44,13 @@ class SecureTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)/'secure-ts-data.js'
             path.write_text('previous verified snapshot')
-            with patch.object(ts, 'Client', side_effect=OSError('source unavailable')):
+            # Both official readers must fail in this regression test. Merely
+            # mocking the direct reader allowed fetch() to open a real browser
+            # on CI, where SECURE correctly returned HTTP 401 before the
+            # rollback assertion could run.
+            with patch.object(ts, 'Client', side_effect=OSError('source unavailable')), \
+                 patch('update_r37_secure_register.BrowserClient',
+                       side_effect=OSError('browser source unavailable')):
                 with self.assertRaises(OSError):
                     ts.fetch(Path(tmp))
             self.assertEqual(path.read_text(), 'previous verified snapshot')
