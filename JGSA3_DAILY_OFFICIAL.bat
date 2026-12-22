@@ -6,7 +6,7 @@ cd /d "%~dp0"
 echo ============================================================
 echo JGSA 3.0 OFFICIAL DAILY UPDATE - PERMANENT
 echo Source: https://jgsa.nregsmp.org/
-echo Only 3 required updater scripts will run.
+echo Only JGSA and SECURE report sources required by these pages will run.
 echo This BAT never deletes itself and does not run all SRDM tabs.
 echo ============================================================
 echo.
@@ -23,28 +23,40 @@ if errorlevel 1 (
  echo FAILED: Python 3 was not found.
  goto failed
 )
-%PYEXE% -c "import playwright,lxml" >nul 2>nul
+%PYEXE% -c "import playwright,lxml,truststore" >nul 2>nul
 if errorlevel 1 (
- echo FAILED: Required Python packages playwright and lxml are missing.
- echo Run once: %PYEXE% -m pip install playwright lxml
+ echo FAILED: Required Python packages playwright, lxml or truststore are missing.
+ echo Run once: %PYEXE% -m pip install playwright lxml truststore
  echo Then run:  %PYEXE% -m playwright install chromium
  goto failed
 )
 
-echo STEP 1/4: Official 52 district, 8 Janpad and 695 GP ranking...
+echo STEP 1/7: Official 52 district, 8 Janpad and 695 GP ranking...
 %PYEXE% "scripts_local\update_jgsa3_official.py"
 if errorlevel 1 goto failed
 
-echo STEP 2/4: Official Pre-Abhiyan and New Work Monitor...
+echo STEP 2/7: Official Pre-Abhiyan and New Work Monitor...
 %PYEXE% "scripts_local\update_jgsa3_official_works.py"
 if errorlevel 1 goto failed
 
-echo STEP 3/4: Engineer and work-detail presentation data...
+echo STEP 3/7: Engineer and work-detail presentation data...
 %PYEXE% "scripts_local\update_jgsa3_work_monitor.py"
 if errorlevel 1 goto failed
 
-echo STEP 4/4: Publish only verified JGSA outputs...
-git add -- "jgsa3-live-data.js" "data/jgsa3-official-works-latest.json" "jgsa3-work-monitor-data.js"
+echo STEP 4/7: Official SECURE TS and AS Register totals...
+%PYEXE% "scripts_local\update_r37_secure_register.py"
+if errorlevel 1 goto failed
+
+echo STEP 5/7: Official SECURE TS detail and /YD/ split...
+%PYEXE% "scripts_local\update_secure_ts.py"
+if errorlevel 1 goto failed
+
+echo STEP 6/7: Official SECURE AS detail and /YD/ split...
+%PYEXE% "scripts_local\update_secure_yd_as.py"
+if errorlevel 1 goto failed
+
+echo STEP 7/7: Publish only verified JGSA and SECURE outputs...
+git add -- "jgsa3-live-data.js" "data/jgsa3-official-works-latest.json" "jgsa3-work-monitor-data.js" "data/r37-secure-register.json" "secure-ts-data.js" "secure-ts-yuktadhara-data.js" "data/secure-ts-yuktadhara-fy2026-27.json" "data/secure-as-yuktdhara.json"
 git diff --cached --quiet
 if not errorlevel 1 goto nochange
 git commit -m "Daily official JGSA 3.0 refresh"
