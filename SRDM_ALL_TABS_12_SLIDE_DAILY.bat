@@ -115,6 +115,7 @@ if "%SRDM_CODE%"=="0" (
 echo.
 echo Live dashboard: https://srdmsatna.online/
 echo JGSA PPT: https://srdmsatna.online/jgsa-presentation.html
+echo 12-slide JGSA PPT: https://srdmsatna.online/jgsa-ppt-satna-maihar-combined.html
 echo SECURE report: https://srdmsatna.online/as-geotag-before.html
 echo.
 echo THIS BAT REMAINS HERE FOR TOMORROW.
