@@ -188,7 +188,16 @@ def fetch(root=ROOT, workers=4):
     today = datetime.now(IST).date()
     if today < FY_START or today > date(2027, 3, 31):
         raise ValueError('This TS policy is for FY 2026-27; update the policy before a new FY')
-    client = Client()
+    browser_client = None
+    try:
+        client = Client()
+    except Exception as direct_error:
+        print('SECURE direct TS reader failed; using installed Chrome/Edge: '
+              + str(direct_error), flush=True)
+        from update_r37_secure_register import BrowserClient
+        browser_client = BrowserClient().__enter__()
+        client = browser_client
+        workers = 1
     source_blocks = client.table('tsregisterbk', Dcode='1712')
     if len(source_blocks) != 8 or {str(b['bcode']) for b in source_blocks} != set(EXPECTED):
         raise ValueError('Unexpected SECURE Janpads')
@@ -209,7 +218,7 @@ def fetch(root=ROOT, workers=4):
         if not any(int(g.get(k) or 0) for k in ('totalnrega', 'current_tscount', 'prev_tscount')):
             return g, []
         if not hasattr(local, 'client'):
-            local.client = Client()
+            local.client = client if browser_client is not None else Client()
         rows = local.client.table('tswork', Pcode=str(g['pcode']))
         if len(rows) < int(g.get('current_tscount') or 0) + int(g.get('prev_tscount') or 0):
             raise ValueError('TS work detail incomplete for ' + str(g['pcode']))
@@ -306,6 +315,8 @@ def fetch(root=ROOT, workers=4):
         encoding='utf-8')
     print('SECURE SUCCESS: 8 Janpads / 695 GPs; eligible TS = '+str(len(works)),flush=True)
     print('SECURE /YD/ SUCCESS: eligible TS = '+str(len(yd_works)),flush=True)
+    if browser_client is not None:
+        browser_client.__exit__(None, None, None)
     return payload
 
 
