@@ -82,8 +82,9 @@ def validate(group,root):
  if group=='verified_gp_mapping':
   with (root/'gp-sector-engineer-master-01-11-2026.csv').open(encoding='utf-8-sig',newline='') as source:
    master=list(csv.DictReader(source))
-  if len(master)!=695 or len({r['GP_LGD_Code'] for r in master})!=695 or any(not r['Sector'] or not r['Sub_Engineer'] for r in master):
-   raise ValueError('Verified cluster/Sub Engineer master requires 695 complete unique GP rows')
+  cluster_teams={(norm(r['Janpad']),norm(r['Sector'])) for r in master}
+  if len(master)!=695 or len({r['GP_LGD_Code'] for r in master})!=695 or len(cluster_teams)!=59 or any(not r['Sector'] or not r['Sub_Engineer'] for r in master):
+   raise ValueError('Verified cluster/Sub Engineer master requires 695 unique GPs and 59 Janpad-clusters')
   mapping=data(root/'jgsa-engineer-cluster-map.js')
   if len(mapping.get('rows',[]))!=695:
    raise ValueError('Browser cluster/Sub Engineer map is incomplete')
