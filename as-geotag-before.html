@@ -84,7 +84,7 @@ function row(d,b,e,r,cls='',withSector=false,cluster=''){
  return '<tr class="'+cls+'"'+colorStyle+'>'+names.map(v=>'<td>'+esc(v)+'</td>').join('')+values.map((v,i)=>'<td'+(remainingColumns.has(i)&&v!=null?' class="remaining" style="--metric-color:'+metricColors[i]+'"':'')+'>'+(i===17?range(v,r.afterGeoMax):i===19||i===20?(v==null?'—':Number(v).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})):i===21?(v==null?'—':Number(v).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})+'%'):fmt(v))+'</td>').join('')+'</tr>';
 }
 function table(body,sector){
- const widths=sector?[110,160,190,210]:[120,190];
+ const widths=sector?[75,160,190,210]:[75,190];
  const metricLabels=[...labels.slice(0,6),'Nil GP TS',...labels.slice(6)];
  const metricHeads=[...metricColors.slice(0,6),'#8b1d28',...metricColors.slice(6)];
  const colors=['#214263','#17699a',...(sector?['#0b7180','#0b7180']:[]),...metricHeads];
