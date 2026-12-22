@@ -172,17 +172,18 @@ async function start(){
  ]);
  renderR617(bhuvan);
  const isoDate=v=>{if(!v)return'';const s=String(v),m=s.match(/^(\d{2})[\/-](\d{2})[\/-](\d{4})/);return m?m[3]+'-'+m[2]+'-'+m[1]:s.slice(0,10)},dateParts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),datePart=t=>dateParts.find(x=>x.type===t).value,today=datePart('year')+'-'+datePart('month')+'-'+datePart('day');
- const sourceDates={R331:isoDate(O?.officialDate),YuktdharaGP:isoDate(Y?.officialDate),SECURERegister:isoDate(master?.updatedAt),SecureTSDetail:isoDate(S?.snapshotAt),SecureASDetail:isoDate(A?.snapshotAt),TSASReconcile:isoDate(R?.generatedAt),R617:isoDate(bhuvan?.officialDate)};
+ const sourceDates={R331:isoDate(O?.officialDate),YuktdharaGP:isoDate(Y?.officialDate),SECURERegister:isoDate(master?.updatedAt),SecureTSDetail:isoDate(S?.snapshotAt),SecureASDetail:isoDate(A?.snapshotAt),R617:isoDate(bhuvan?.officialDate)};
  const mixedSnapshot=Object.values(sourceDates).some(d=>d!==today);
- if(mixedSnapshot){const warning=document.querySelector('#freshnessWarning');warning.hidden=false;warning.textContent='आज का संयुक्त refresh उपलब्ध नहीं। नीचे अंतिम verified source snapshots दिखाए गए हैं; इसे आज का data न मानें। '+Object.entries(sourceDates).map(([k,v])=>k+' '+(v||'अनुपलब्ध')).join(' • ');}
+ const secureDates=[sourceDates.SECURERegister,sourceDates.SecureTSDetail,sourceDates.SecureASDetail],sameDateSecure=secureDates.every(Boolean)&&new Set(secureDates).size===1;
+ if(mixedSnapshot||!sameDateSecure){const warning=document.querySelector('#freshnessWarning');warning.hidden=false;warning.textContent=sameDateSecure?'अंतिम verified official snapshot '+secureDates[0]+' दिखाया गया है; इसे आज का refresh न मानें।':'SECURE sources की तारीखें समान नहीं हैं। कुल TS/AS केवल official Register से दिखाए गए हैं; /YD/ और बिना /YD/ विभाजन same-date refresh होने तक नहीं जोड़ा गया। Register '+(sourceDates.SECURERegister||'—')+' • TS Detail '+(sourceDates.SecureTSDetail||'—')+' • AS Detail '+(sourceDates.SecureASDetail||'—');}
  const csvRows=[];let csvRow=[],csvCell='',csvQuoted=false;for(let i=0;i<financeCsv.length;i++){const ch=financeCsv[i];if(csvQuoted){if(ch==='"'&&financeCsv[i+1]==='"'){csvCell+='"';i++;}else if(ch==='"')csvQuoted=false;else csvCell+=ch;}else if(ch==='"')csvQuoted=true;else if(ch===','){csvRow.push(csvCell);csvCell='';}else if(ch==='\n'){csvRow.push(csvCell.replace(/\r$/,''));csvRows.push(csvRow);csvRow=[];csvCell='';}else csvCell+=ch;}if(csvCell||csvRow.length){csvRow.push(csvCell);csvRows.push(csvRow);}const headers=(csvRows.shift()||[]).map(x=>x.replace(/^\uFEFF/,''));const hi=Object.fromEntries(headers.map((h,i)=>[h,i]));const financialByCode=new Map(),financialByGp=new Map();for(const r of csvRows){const code=String(r[hi['Work Code']]||'').trim().toUpperCase();if(!code)continue;const sanction=Number(r[hi['Total Sanction (Rs)']]||0),wage=Number(r[hi['Booked Since Inception Wages (Rs)']]||0),material=Number(r[hi['Booked Since Inception Material (Rs)']]||0),status=String(r[hi['Work Status']]||'').trim().toUpperCase();if([sanction,wage,material].every(Number.isFinite)){const value={sanction,booked:wage+material,status};financialByCode.set(code,value);if(code.includes('/YD/')){const gp=code.split('/')[0];if(!financialByGp.has(gp))financialByGp.set(gp,new Map());financialByGp.get(gp).set(code,value);}}}
  if(!Y?.gpProgress||!M?.mapping)throw Error('युक्तधारा की स्रोत फ़ाइल उपलब्ध नहीं है।');
  const normalizeCode=code=>String(code).trim().toUpperCase();
  const registerByGP=new Map(master.gps.map(g=>[String(g.code),{ts:Number(g.ts)||0,as:Number(g.as)||0}]));
- const effectiveTS=R?.startDate===S.startDate&&Array.isArray(R.tsWorks)?R.tsWorks:S.works;
- const effectiveAS=R?.startDate===S.startDate&&Array.isArray(R.asWorks)?R.asWorks:(A?.works||[]);
+ const effectiveTS=Array.isArray(S?.works)?S.works:[];
+ const effectiveAS=Array.isArray(A?.works)?A.works:[];
  const tsCodes=new Set(effectiveTS.map(w=>normalizeCode(w.workCode)));
- const completeAS=(R?.startDate===S.startDate&&Array.isArray(R.asWorks))||(A?.fy===S.fy&&A.startDate===S.startDate&&A.gpCount===master.gps.length&&A.snapshotAt?.slice(0,10)===S.snapshotAt?.slice(0,10)&&A.works.every(w=>tsCodes.has(normalizeCode(w.workCode))));
+ const completeAS=sameDateSecure&&A?.fy===S.fy&&A.startDate===S.startDate&&A.gpCount===master.gps.length&&A.works.every(w=>tsCodes.has(normalizeCode(w.workCode)));
  let B=null;
  const sourceFlags=window.R612_YD_CONVERGENCE?.flags;
  const F=sourceFlags?new Map(Object.entries(sourceFlags)):null;
@@ -273,10 +274,11 @@ async function start(){
   const b=blockNames[g.code.slice(0,7)],k=gpKey(b,g.gp),r=yd.get(k)||(reconciled.has(block(b))?noActivity:null);
   if(r)matched.add(k);
   const register=registerByGP.get(String(g.code))||{ts:0,as:0};
-  const tsYd=detailTsByGP.get(String(g.code))||0,asYd=detailAsByGP.get(String(g.code))||0;
-  const tsNonYd=Math.max(0,register.ts-tsYd),asNonYd=Math.max(0,register.as-asYd);
+  const tsYd=sameDateSecure?(detailTsByGP.get(String(g.code))||0):null,asYd=completeAS?(detailAsByGP.get(String(g.code))||0):null;
+  const tsNonYd=tsYd==null?null:register.ts-tsYd,asNonYd=asYd==null?null:register.as-asYd;
+  if((tsNonYd!=null&&tsNonYd<0)||(asNonYd!=null&&asNonYd<0))throw Error('SECURE same-date detail, official Register total से अधिक है; report रोकी गई।');
   const owner=mapping.get(k)||{engineer:'उपयंत्री मैपिंग उपलब्ध नहीं',cluster:'क्लस्टर मैपिंग उपलब्ध नहीं'};
-  blocks.get(b).push({engineer:owner.engineer,cluster:owner.cluster,...geotag(g.code,r),received:r?.worksReceived,created:r?.worksCreated,tsYd,tsNonYd,ts:tsYd+tsNonYd,asYd,asNonYd,as:asYd+asNonYd,verifiedAs:verifiedAsByGP.get(g.code)||0,ongoing:r?.ongoing??null,...convergence(r),...finance(r,g.code)});
+  blocks.get(b).push({engineer:owner.engineer,cluster:owner.cluster,...geotag(g.code,r),received:r?.worksReceived,created:r?.worksCreated,tsYd,tsNonYd,ts:register.ts,asYd,asNonYd,as:register.as,verifiedAs:verifiedAsByGP.get(g.code)||0,ongoing:r?.ongoing??null,...convergence(r),...finance(r,g.code)});
  }
  // Preserve unmatched official GP activity in the Janpad total.
  for(const [b,rr] of Object.entries(Y.gpProgress)){
@@ -333,7 +335,7 @@ async function start(){
   document.querySelector('#sectorTable').innerHTML=table(rows,true);
  }
  select.onchange=()=>{refreshClusters();render()};clusterSelect.onchange=render;refreshClusters();render();
- document.querySelector('#status').textContent='R33.1: '+Y.officialDate+' · TS/AS: SECURE register + R6.12 work-code reconciliation (01-10-2026 से)'+(R?.generatedAt?' · '+new Date(R.generatedAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'}):'')+' · वर्गीकरण नियम: Is Secure YES = Non-GAW; Convergence YES = GAW; जिन work codes में दोनों संकेत उपलब्ध नहीं हैं, वे अलग “R6.12 में वर्गीकरण उपलब्ध नहीं” column में दिखते हैं।';
+ document.querySelector('#status').textContent='R33.1: '+Y.officialDate+' · TS/AS totals: official SECURE Register · /YD/ split: same-date SECURE TS/AS work detail (01-10-2026 से) · R6.12 data केवल GAW/Non-GAW classification के लिए है; TS/AS count में नहीं जोड़ा गया।';
  }
  draw();
  const asEvidence=completeAS?null:await optional('data/as-geotag-before-latest.json');
