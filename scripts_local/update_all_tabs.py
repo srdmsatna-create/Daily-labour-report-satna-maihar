@@ -40,10 +40,13 @@ GROUPS=[
  ('pmayg',[['scripts_local/update_pmayg.py']],['data/pmayg-latest.json']),
  ('above75',[['scripts_local/update_above75.py']],['data/above75-latest.json']),
  ('planner',[['scripts/fetch_planner_portal_summary.py']],['planner-portal-data.js']),
- ('secure_ts',[['scripts_local/update_secure_ts.py']],['secure-ts-data.js','secure-ts-yuktadhara-data.js','data/secure-ts-yuktadhara-fy2026-27.json']),
- ('r37_secure_register',[['scripts_local/update_r37_secure_register.py']],['data/r37-secure-register.json']),
+ ('secure_core',[
+  ['scripts_local/update_r37_secure_register.py'],
+  ['scripts_local/update_secure_ts.py'],
+  ['scripts_local/update_secure_yd_as.py']
+ ],['data/r37-secure-register.json','secure-ts-data.js','secure-ts-yuktadhara-data.js',
+    'data/secure-ts-yuktadhara-fy2026-27.json','data/secure-as-yuktdhara.json']),
  ('secure_asts_pending',[['scripts_local/update_secure_astspending.py']],['data/secure-asts-pending.json']),
- ('secure_yd_as',[['scripts_local/update_secure_yd_as.py']],['data/secure-as-yuktdhara.json']),
  ('r617_secure_bhuvan',[['scripts_local/update_r617_secure_bhuvan.py']],['data/r617-secure-bhuvan.json']),
  # R6.12 is already refreshed once in the mis_612 group above. Reuse that
  # verified snapshot here instead of downloading the same large report again.
@@ -105,10 +108,21 @@ def validate(group,root):
   d=data(root/'jgsa3-work-monitor-data.js');rows=d.get('rows',[])
   lists={r.get('list') for r in rows}
   if not d.get('verified') or d.get('campaign')!='JGSA 3.0' or d.get('officialDate')!=datetime.now(IST).strftime('%d-%m-%Y') or lists!={'PRE_ABHIYAN','CURRENT_JGSA3'} or any(r.get('officialSource')!='JGSA3_WORK_MONITOR' for r in rows):raise ValueError('Current official JGSA 3.0 Pre-Abhiyan and New Work groups required')
- if group=='r37_secure_register':
+ if group in {'r37_secure_register','secure_core'}:
   d=data(root/'data/r37-secure-register.json'); gps=d['gps']
   current=datetime.fromisoformat(d.get('updatedAt','')).astimezone(IST).date()==datetime.now(IST).date()
   if len(gps)!=695 or len({r['code'] for r in gps})!=695 or not current or any('works' not in r or r['works']<r['ts'] or r['ts']<r['as'] for r in gps):raise ValueError('Current R-3 SECURE GP register incomplete or unreconciled')
+  if group=='secure_core':
+   ts=data(root/'data/secure-ts-yuktadhara-fy2026-27.json')
+   secure_as=data(root/'data/secure-as-yuktdhara.json')
+   today=datetime.now(IST).date()
+   ts_date=datetime.fromisoformat(ts.get('snapshotAt','')).astimezone(IST).date()
+   as_date=datetime.fromisoformat(secure_as.get('snapshotAt','')).astimezone(IST).date()
+   register_date=datetime.fromisoformat(d.get('updatedAt','')).astimezone(IST).date()
+   if {register_date,ts_date,as_date}!={today}:
+    raise ValueError('SECURE Register, TS Detail and AS Detail must be one same-day atomic snapshot')
+   runpy.run_path(str(root/'scripts_local/update_secure_ts.py'))['validate'](data(root/'secure-ts-data.js'))
+   runpy.run_path(str(root/'scripts_local/update_secure_yd_as.py'))['validate'](secure_as)
  elif group=='secure_asts_pending':
   runpy.run_path(str(root/'scripts_local/update_secure_astspending.py'))['validate'](data(root/'data/secure-asts-pending.json'))
  elif group=='secure_yd_as':
