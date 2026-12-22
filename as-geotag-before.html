@@ -9,9 +9,9 @@
 header{background:#123d65;color:white;padding:18px 24px}h1{margin:0 0 4px;font-size:25px}header a{color:white}main{max-width:1680px;margin:auto;padding:16px}
 section{background:white;border:1px solid #bacbd8;border-radius:9px;padding:12px;margin-bottom:14px}
 h2{font-size:19px;margin:0 0 10px}.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}button,select{font:inherit;padding:6px 10px;border:1px solid #7d9ab2;border-radius:5px}button{background:#123d65;color:white;cursor:pointer}
-.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:1160px;table-layout:fixed}th,td{border:1px solid #607e96;padding:6px 4px;text-align:center;overflow-wrap:anywhere;line-height:1.18}
-th{background:#214f76;color:white;font-size:14px}th:nth-last-child(-n+3){background:#096675}td{font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
-td:nth-child(-n+3){text-align:left;font-size:13px}td:nth-child(2),th:nth-child(2){overflow-wrap:normal;word-break:normal}tbody tr:nth-child(even){background:#edf5fa}.total{background:#d7e8f4!important}.grand{background:#bdd9eb!important}p{margin:6px 0;line-height:1.4}.note{font-size:13px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:2280px;table-layout:fixed}th,td{border:1px solid #607e96;padding:8px 6px;text-align:center;overflow-wrap:normal;word-break:normal;line-height:1.22}
+th{background:#214f76;color:white;font-size:16px}th:nth-last-child(-n+3){background:#096675}td{font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}
+td:nth-child(-n+4){text-align:left;font-size:16px;white-space:nowrap}tbody tr:nth-child(even){background:#edf5fa}.total{background:#d7e8f4!important}.grand{background:#bdd9eb!important}p{margin:6px 0;line-height:1.4}.note{font-size:14px}
 @media print{@page{size:A4 landscape;margin:7mm}body,section{background:white}header{padding:0;color:#19334c;background:white}h1{font-size:15pt}header a,.tools{display:none}main{padding:0}section{border:0;padding:0;margin:0 0 6mm}h2{font-size:10pt}.wrap{overflow:visible}table{min-width:0}thead{display:table-header-group}tr{break-inside:avoid}th,td,td:nth-child(-n+3){font-size:8pt;padding:3px 2px}td:nth-child(2),th:nth-child(2){font-size:7pt}.note{font-size:8pt}*{print-color-adjust:exact}body[data-print="summary"] #sector,body[data-print="sector"] #summary,body[data-print] #r617,body[data-print] #sources{display:none}}
 #r617 table{min-width:690px}#r617 details{margin:6px 0}#r617 summary{cursor:pointer}#r617 td ul{padding-inline-start:1em}
 tbody td{height:33px;vertical-align:middle}
@@ -84,12 +84,12 @@ function row(d,b,e,r,cls='',withSector=false,cluster=''){
  return '<tr class="'+cls+'"'+colorStyle+'>'+names.map(v=>'<td>'+esc(v)+'</td>').join('')+values.map((v,i)=>'<td'+(remainingColumns.has(i)&&v!=null?' class="remaining" style="--metric-color:'+metricColors[i]+'"':'')+'>'+(i===17?range(v,r.afterGeoMax):i===19||i===20?(v==null?'—':Number(v).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})):i===21?(v==null?'—':Number(v).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})+'%'):fmt(v))+'</td>').join('')+'</tr>';
 }
 function table(body,sector){
- const widths=sector?[4,7,9,10]:[6,9];
+ const widths=sector?[110,160,190,210]:[120,190];
  const metricLabels=[...labels.slice(0,6),'Nil GP TS',...labels.slice(6)];
  const metricHeads=[...metricColors.slice(0,6),'#8b1d28',...metricColors.slice(6)];
  const colors=['#214263','#17699a',...(sector?['#0b7180','#0b7180']:[]),...metricHeads];
  const titles=['जिला','जनपद',...(sector?['क्लस्टर','उपयंत्री']:[]),...metricLabels];
- return '<table><colgroup>'+widths.map(w=>'<col style="width:'+w+'%">').join('')+metricLabels.map(()=>'<col>').join('')+'</colgroup><thead><tr>'+titles.map((l,i)=>'<th scope="col" aria-sort="none" style="--head:'+colors[i]+'"><button class="sort-heading" type="button">'+l+' <span class="sort-arrow" aria-hidden="true">↕</span></button></th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>';
+ return '<table><colgroup>'+widths.map(w=>'<col style="width:'+w+'px">').join('')+metricLabels.map(()=>'<col style="width:86px">').join('')+'</colgroup><thead><tr>'+titles.map((l,i)=>'<th scope="col" aria-sort="none" style="--head:'+colors[i]+'"><button class="sort-heading" type="button">'+l+' <span class="sort-arrow" aria-hidden="true">↕</span></button></th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>';
 }
 function enableSort(container,sector){
  container.addEventListener('click',event=>{

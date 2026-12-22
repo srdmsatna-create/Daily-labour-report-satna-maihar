@@ -6,6 +6,10 @@ IST=timezone(timedelta(hours=5,minutes=30))
 ROOT=Path(__file__).resolve().parent.parent
 GP_URL=os.environ.get('VBGRAM_DAILY_REPORT_URL','').strip() or runpy.run_path(str(ROOT/'scripts_local/local_auto_update.py'),run_name='source_config')['REPORT_URL']
 GROUPS=[
+ ('verified_gp_mapping',[
+  ['scripts_local/build_jgsa_engineer_cluster_map.py'],
+  ['scripts_local/remap_ek_bagiya_verified_master.py']
+ ],['jgsa-engineer-cluster-map.js','ek-bagiya/data.js','ek-bagiya/dashboard.html']),
  ('jgsa3_official',[['scripts_local/update_jgsa3_official.py']],['jgsa3-live-data.js']),
  ('jgsa3_work_monitor',[["scripts_local/update_jgsa3_official_works.py"],["scripts_local/update_jgsa3_work_monitor.py"]],['data/jgsa3-official-works-latest.json','jgsa3-work-monitor-data.js']),
  ('shramik_s58_ongoing',[['scripts_local/update_shramik_s58.py']],['shramik-s58-ongoing.js']),
@@ -75,6 +79,14 @@ def data(path):
  value,_=json.JSONDecoder().raw_decode(payload)
  return value
 def validate(group,root):
+ if group=='verified_gp_mapping':
+  with (root/'gp-sector-engineer-master-01-11-2026.csv').open(encoding='utf-8-sig',newline='') as source:
+   master=list(csv.DictReader(source))
+  if len(master)!=695 or len({r['GP_LGD_Code'] for r in master})!=695 or any(not r['Sector'] or not r['Sub_Engineer'] for r in master):
+   raise ValueError('Verified cluster/Sub Engineer master requires 695 complete unique GP rows')
+  mapping=data(root/'jgsa-engineer-cluster-map.js')
+  if len(mapping.get('rows',[]))!=695:
+   raise ValueError('Browser cluster/Sub Engineer map is incomplete')
  if group=='material_rejected':
   d=data(root/'data/material-rejected-latest.json');rows=d.get('rows',[])
   if not d.get('verified') or d.get('officialDate')!=datetime.now(IST).date().isoformat() or len(rows)!=32:
