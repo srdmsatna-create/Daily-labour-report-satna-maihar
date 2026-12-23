@@ -61,7 +61,17 @@ class DailyTests(unittest.TestCase):
    write('shramik-gp-progress-data.js',gp)
    workrows=[dict(r,issuedWorks={'Other Works':1}) for r in rows]
    write('gp-emuster-data.js',{'date':today,'gpProgressVerified':True,'rows':workrows,'totalWorks':695,'works':[{'code':str(i)} for i in range(695)]})
-   write('shramik-niyojan-data.js',{'officialDate':today,'engineerRows':[{'target':621552 if i==0 else 0} for i in range(59)],'gpMandaysRows':rows,'rows':[{'target':621552}]})
+   last_janpad=list(counts)[-1]
+   gp_mandays=[dict(row,engineer='Engineer '+str(int(row['panchayat']) % (9 if row['janpad']==last_janpad else 7))) for row in rows]
+   engineer_keys=sorted({(row['janpad'],row['engineer']) for row in gp_mandays})
+   self.assertEqual(len(engineer_keys),58)
+   engineer_rows=[{'janpad':j,'engineer':e,'target':621552 if i==0 else 0} for i,(j,e) in enumerate(engineer_keys)]
+   shramik={'officialDate':today,'engineerRows':engineer_rows,'gpMandaysRows':gp_mandays,'rows':[{'target':621552}]}
+   write('shramik-niyojan-data.js',shramik)
+   write('shramik-niyojan-data.js',dict(shramik,engineerRows=engineer_rows[:-1]+[engineer_rows[0]]))
+   with self.assertRaisesRegex(ValueError,'must match the verified GP assignments'):
+    m.validate('shramik_59',root)
+   write('shramik-niyojan-data.js',shramik)
    write('shramik-district-reports.js',{'snapshotDate':today,'districts':{str(i):{} for i in range(52)}})
    write('shramik-approved-live.js',{'officialDate':today,'janpads':{j:{} for j in (set(counts)-{'SATNA'})|{'SOHAWAL'}}})
    write('shramik-state-refresh-status.js',{k:True for k in ('success','persondaysSuccess','labourSuccess','gpSuccess')})

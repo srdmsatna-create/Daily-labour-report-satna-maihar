@@ -177,7 +177,8 @@ def validate(group,root):
   validate_shramik(root)
  elif group=='shramik_59':
   d=data(root/'shramik-niyojan-data.js')
-  if len(d.get('engineerRows',[]))!=59 or len(d.get('gpMandaysRows',[]))!=695:raise ValueError('Expected verified 59 engineers and 695 GPs')
+  from update_shramik_niyojan import validate_engineer_coverage
+  validate_engineer_coverage(d['engineerRows'],d['gpMandaysRows'])
   if sum(r['target'] for r in d['engineerRows'])!=sum(r['target'] for r in d['rows']):raise ValueError('Sub-Engineer target does not reconcile to Janpad target')
  elif group=='shramik_52':
   d=data(root/'shramik-district-reports.js')
