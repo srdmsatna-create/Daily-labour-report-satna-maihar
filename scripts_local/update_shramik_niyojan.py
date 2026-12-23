@@ -246,6 +246,19 @@ def calc(target, monthly, months, days):
     }
 
 
+def validate_engineer_coverage(engineer_rows, gp_rows):
+    gp_keys = {(norm(row["janpad"]), norm(row["panchayat"])) for row in gp_rows}
+    if len(gp_rows) != 695 or len(gp_keys) != 695:
+        raise ValueError("Expected 695 unique Shramik Gram Panchayats")
+
+    gp_engineers = {(norm(row["janpad"]), clean(row["engineer"])) for row in gp_rows}
+    engineer_keys = {(norm(row["janpad"]), clean(row["engineer"])) for row in engineer_rows}
+    if any(not engineer or engineer == "Unmapped" for _, engineer in gp_engineers):
+        raise ValueError("Shramik Gram Panchayats must all have a verified Sub Engineer")
+    if len(engineer_rows) != len(engineer_keys) or engineer_keys != gp_engineers:
+        raise ValueError("Shramik Sub Engineer rows must match the verified GP assignments")
+
+
 def main():
     from playwright.sync_api import sync_playwright
 
@@ -323,8 +336,7 @@ def main():
             all_keys.update((block, gp) for gp in previous_gp.get(block, {}))
         for block, gp in all_keys:
             owner = mapping.get((block, gp), {"engineer": "Unmapped", "cluster": "Unmapped"})
-            # One verified row per Sub Engineer.  The same engineer may own
-            # multiple clusters; those clusters must not inflate the 59-row view.
+            # Keep one row per Janpad and Sub Engineer, even for multiple clusters.
             key = (block, owner["engineer"])
             row = grouped.setdefault(key, {"target": 0, "monthly": {m: 0 for m in MONTHS}, "clusters": set()})
             cur = current_gp.get(block, {}).get(gp, {})
@@ -339,8 +351,6 @@ def main():
             "engineer": engineer, "cluster": ", ".join(sorted(values["clusters"])),
             **calc(values["target"], values["monthly"], months, days),
         })
-    if len(engineer_rows) != 59 or len({(r["janpad"], r["engineer"]) for r in engineer_rows}) != 59:
-        raise RuntimeError(f"Verified Sub Engineer master must contain exactly 59 unique rows; got {len(engineer_rows)}")
     target_total = sum(r["target"] for r in engineer_rows)
     janpad_target_total = sum(r["target"] for r in janpad_rows)
     if target_total != janpad_target_total:
@@ -365,6 +375,8 @@ def main():
                 "january": values["january"], "february": values["february"],
                 "march": values["march"], "julToday": values["julToday"],
             })
+
+    validate_engineer_coverage(engineer_rows, gp_mandays_rows)
 
     payload = {
         "title": "श्रमिक नियोजन",
