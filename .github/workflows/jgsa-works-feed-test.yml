@@ -1,0 +1,29 @@
+name: Test official JGSA Works feed
+on:
+  push:
+    paths: ['.github/workflows/jgsa-works-feed-test.yml']
+  workflow_dispatch:
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify Satna and all eight Janpads
+        run: |
+          python - <<'PY'
+          import json, re, urllib.parse, urllib.request
+          base = "https://jgsa.nregsmp.org"
+          with urllib.request.urlopen(base + "/works.php?district=1712", timeout=25) as res:
+              html = res.read().decode()
+          date = re.search(r'id="dateNative"[^>]*\bvalue="(\d{4}-\d{2}-\d{2})"', html).group(1)
+          params = dict(date=date, district=1712, block="", all=1, page=1)
+          with urllib.request.urlopen(base + "/api/works.php?" + urllib.parse.urlencode(params), timeout=35) as res:
+              data = json.load(res)
+          rows = data["rows"]
+          expected = {"AMARPATAN", "MAIHAR", "MAJHGAWAN", "NAGOD", "RAMNAGAR", "RAMPUR BAGHELAN", "SATNA", "UNCHAHARA"}
+          assert {r["block_name"] for r in rows} == expected
+          assert all(r["district_name"] == "SATNA" and r["work_code"] for r in rows)
+          assert len({r["work_code"] for r in rows}) == len(rows) == int(data["total"])
+          print(f"Verified {date}: {len(rows)} unique works across all eight Janpads.")
+          PY
